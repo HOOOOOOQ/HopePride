@@ -178,7 +178,7 @@ YCMD:ahelp(playerid, params[], help)
     if (AccountData[playerid][pAdminDuty] == false)
         return PermissionErrorDuty(playerid);
 
-    Dialog_Show(playerid, "AdminHelp", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Admin Help",
+    Dialog_Show(playerid, "AdminHelp", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Admin Help",
     ""GRAY"Founder\nCo Founder\n"GRAY"Management\nAdmin IV\n"GRAY"Admin III\nAdmin II\n"GRAY"Admin I\nHelper\n"GRAY"Vlounter\nAdmin Girl\n"GRAY"Handle Badside\nHandle Goodside",
     "Pilih", "Batal");
     return 1;
@@ -231,9 +231,9 @@ YCMD:takeoutveh(playerid, params[], help)
         }
     }
     if (found)
-        Dialog_Show(playerid, "AdmTakeoutVeh", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Keluarkan Kendaraan", msg2, "Pilih", "Tutup");
+        Dialog_Show(playerid, "AdmTakeoutVeh", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Keluarkan Kendaraan", msg2, "Pilih", "Tutup");
     else
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Keluarkan Kendaraan", "Tidak ada kendaraan milik pemain tersebut yang dapat dikeluarkan!", "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Keluarkan Kendaraan", "Tidak ada kendaraan milik pemain tersebut yang dapat dikeluarkan!", "Tutup", "");
 
     AccountData[playerid][pTempValue] = otherid;
     return 1;
@@ -958,11 +958,11 @@ YCMD:jaillist(playerid, params[], help)
     }
     if (count > 0)
     {
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Jail Player", line3, "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Jail Player", line3, "Tutup", "");
     }
     else
     {
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Jail Player", "No players currently jailed!", "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Jail Player", "No players currently jailed!", "Tutup", "");
     }
 
     return 1;
@@ -2039,9 +2039,9 @@ YCMD:avehlist(playerid, params[], help)
 		}
 	}
 	if(found)
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Vehicle Ownership", msg2, "Tutup", "");
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Vehicle Ownership", msg2, "Tutup", "");
 	else
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Vehicle Ownership", "You do not own any vehicles!", "Tutup", "");
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Vehicle Ownership", "You do not own any vehicles!", "Tutup", "");
 	
 	return 1;
 }
@@ -2162,11 +2162,11 @@ YCMD:fixes(playerid, params[], help)
 
     if (count > 0)
     {
-        Dialog_Show(playerid, "FixesRequests", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Fix Request", string, "Pilih", "Batal");
+        Dialog_Show(playerid, "FixesRequests", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Fix Request", string, "Pilih", "Batal");
     }
     else
     {
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Fix Request", "No active fix requests!", "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Fix Request", "No active fix requests!", "Tutup", "");
     }
     return 1;
 }

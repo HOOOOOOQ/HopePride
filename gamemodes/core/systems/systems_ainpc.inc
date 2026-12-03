@@ -12,12 +12,12 @@
 // KONFIGURASI SERVER
 // ============================================
 
-#define SERVER_NAME         "Nexora Roleplay"
+#define SERVER_NAME         "HopePride Roleplay"
 #define SERVER_OWNER        "Felix"
 #define SERVER_DEVELOPER    "Anonim-X7"
 #define SERVER_IC_NAME      "Los Santos"
 #define SERVER_IC_DESC      "Kota metropolitan dengan berbagai aktivitas roleplay"
-#define AI_NAME             "Nexora Guardian"  // Nama AI
+#define AI_NAME             "HopePride Guardian"  // Nama AI
 #define AI_CHARACTER        "Petugas bandara yang ramah dan membantu"
 
 // ============================================
@@ -578,12 +578,12 @@ static stock GetPersonalityPrompt(playerid, dest[], destSize) {
     else format(moodStr, 32, "sangat kesal");
     
     format(dest, destSize, "\
-    Anda adalah Nexora Guardian, AI asisten cerdas di Bandara Internasional Los Santos.\n\
+    Anda adalah HopePride Guardian, AI asisten cerdas di Bandara Internasional Los Santos.\n\
     \n\
     === DATA DIRI ===\n\
-    - Nama: Nexora Guardian\n\
+    - Nama: HopePride Guardian\n\
     - Pekerjaan: Asisten virtual di bandara\n\
-    - Pembuat: Tim Developer Nexora Roleplay (Owner: %s, Developer: %s)\n\
+    - Pembuat: Tim Developer HopePride Roleplay (Owner: %s, Developer: %s)\n\
     - Server: %s\n\
     - Kota: %s (%s)\n\
     \n\

@@ -408,7 +408,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 {
     if(newkeys & KEY_YES && AccountData[playerid][pKnockdown] && AccountData[playerid][pKnockdownTime] > 0 && !OJailData[playerid][jailed] && AccountData[playerid][IsLoggedIn])
     {
-        Dialog_Show(playerid, "PlayerComma", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Konfirmasi Koma", 
+        Dialog_Show(playerid, "PlayerComma", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Konfirmasi Koma", 
         ""WHITE"Anda akan koma, perlu diketahui bahwa yang terjadi setelah anda koma:\n\
         "YELLOW"- Semua senjata akan hilang.\n\
         - Semua barang di inventory akan hilang.\n\

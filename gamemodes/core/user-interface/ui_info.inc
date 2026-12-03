@@ -793,7 +793,7 @@ CreateJobCenterTD()
     TextDrawFont(JobCenterTD[11], 4);
     TextDrawSetProportional(JobCenterTD[11], 1);
 
-    JobCenterTD[12] = TextDrawCreate(428.000, 110.500, "DISNAKER Nexora");
+    JobCenterTD[12] = TextDrawCreate(428.000, 110.500, "DISNAKER HopePride");
     TextDrawLetterSize(JobCenterTD[12], 0.187, 0.999);
     TextDrawAlignment(JobCenterTD[12], 2);
     TextDrawColor(JobCenterTD[12], -1);

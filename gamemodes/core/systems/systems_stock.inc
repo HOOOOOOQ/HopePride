@@ -1,5 +1,5 @@
 /*
- * NEXORA EX - Trading Terminal
+ * HOPEPRIDE EX - Trading Terminal
  * Port textdraw dari mockup HTML (chart candlestick, order book,
  * panel order market/limit, open orders, recent trades).
  */
@@ -304,7 +304,7 @@ Stock_Init()
 	StockG_Box(358.0, 324.0, 280.0, 15.0, ST_PANEL2);
 
 	// Header
-	StockG_Text(10.0, 3.0, "NEXORA", 0.24, 1.15, -1, 2, 1);
+	StockG_Text(10.0, 3.0, "HOPEPRIDE", 0.24, 1.15, -1, 2, 1);
 	StockG_Text(56.0, 3.0, "EX", 0.24, 1.15, ST_PURPLE, 2, 1);
 	StockG_Text(10.0, 16.0, "TRADING TERMINAL", 0.07, 0.45, ST_MUTED, 1, 1);
 	StockG_Text(292.0, 7.0, "EXCHANGE", 0.11, 0.70, -1, 1, 1);
@@ -1177,14 +1177,14 @@ Stock_OnClickPlayerTD(playerid, PlayerText:clickedid)
 
 	if(clickedid == pS_PriceBox[playerid])
 	{
-		Dialog_Show(playerid, "StockPriceInput", DIALOG_STYLE_INPUT, ""Nexora"Nexora EX "WHITE"- Harga Order",
+		Dialog_Show(playerid, "StockPriceInput", DIALOG_STYLE_INPUT, ""HopePride"HopePride EX "WHITE"- Harga Order",
 			"Masukkan harga order (USD):", "Set", "Batal");
 		return 1;
 	}
 
 	if(clickedid == pS_QtyBox[playerid])
 	{
-		Dialog_Show(playerid, "StockQtyInput", DIALOG_STYLE_INPUT, ""Nexora"Nexora EX "WHITE"- Jumlah NXTC",
+		Dialog_Show(playerid, "StockQtyInput", DIALOG_STYLE_INPUT, ""HopePride"HopePride EX "WHITE"- Jumlah NXTC",
 			"Masukkan jumlah NXTC yang ingin di-order:", "Set", "Batal");
 		return 1;
 	}

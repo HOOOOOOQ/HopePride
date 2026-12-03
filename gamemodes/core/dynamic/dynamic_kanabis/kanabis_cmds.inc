@@ -327,7 +327,7 @@ YCMD:cekanabis(playerid, params[], help)
 
 	if(count == 0) return ShowTDN(playerid, NOTIFICATION_INFO, "Anda belum menanam kanabis satupun.");
 
-	Dialog_Show(playerid, "KanabisPlantList", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Kanabis "WHITE"- Tanaman Anda", string, "Tutup", "");
+	Dialog_Show(playerid, "KanabisPlantList", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"Kanabis "WHITE"- Tanaman Anda", string, "Tutup", "");
 	return 1;
 }
 

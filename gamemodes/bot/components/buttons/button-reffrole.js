@@ -23,9 +23,9 @@ module.exports = {
                     interaction.member.setNickname(`WARGA | ${row[0].ucp}`);
                 }
 
-                IntSucces(interaction, `**REFF ROLE | Nexora ROLEPLAY**\n:white_check_mark: **Berhasil!**\n\n> Akun Discord Anda berhasil kami verifikasi sebagai pemain di **Nexora Roleplay**.\n> Mohon untuk tidak keluar lagi dari Discord **Nexora Roleplay**.\n\n**#NexoraRoleplay**`);
+                IntSucces(interaction, `**REFF ROLE | HopePride ROLEPLAY**\n:white_check_mark: **Berhasil!**\n\n> Akun Discord Anda berhasil kami verifikasi sebagai pemain di **HopePride Roleplay**.\n> Mohon untuk tidak keluar lagi dari Discord **HopePride Roleplay**.\n\n**#HopePrideRoleplay**`);
             } else {
-                IntError(interaction, `**REFF ROLE | EXERCISE ROLEPLAY**\n:x: **ERROR!** \n\n> Anda belum pernah mendaftar/ambil tiket di **Nexora Roleplay**. Silakan ambil tiket terlebih dahulu.\n\n**#NexoraRoleplay**`);
+                IntError(interaction, `**REFF ROLE | EXERCISE ROLEPLAY**\n:x: **ERROR!** \n\n> Anda belum pernah mendaftar/ambil tiket di **HopePride Roleplay**. Silakan ambil tiket terlebih dahulu.\n\n**#HopePrideRoleplay**`);
             }
         });
     }

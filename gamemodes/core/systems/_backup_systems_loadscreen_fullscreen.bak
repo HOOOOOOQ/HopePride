@@ -129,7 +129,7 @@ CreateLoadScreenTD(playerid)
 
 	// Kolom info (kanan)
 	LoadScreen_CreateText(playerid, LOAD_TD_TAG, 312.000, 40.000, "01  //  CHARACTER PREVIEW", 0.090, 0.620, 0x2DD4BFBB, 1, 1);
-	LoadScreen_CreateText(playerid, LOAD_TD_TITLE, 310.000, 52.000, "NEXORA", 0.620, 2.800, -1, 2, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_TITLE, 310.000, 52.000, "HOPEPRIDE", 0.620, 2.800, -1, 2, 1);
 	LoadScreen_CreateText(playerid, LOAD_TD_ROLEPLAY, 312.000, 80.000, "R O L E P L A Y", 0.200, 0.950, LOAD_COLOR_TEAL, 1, 1);
 	LoadScreen_CreateBox(playerid, LOAD_TD_DIV1, 312.000, 104.000, 292.000, 1.000, 0x1E293BFF);
 
@@ -167,7 +167,7 @@ CreateLoadScreenTD(playerid)
 
 	LoadScreen_CreateText(playerid, LOAD_TD_LBL_TIPS, 312.000, 300.000, "TIPS", 0.110, 0.700, 0xF59E0BFF, 1, 1);
 	LoadScreen_CreateText(playerid, LOAD_TD_TIPS, 340.000, 300.000, "-", 0.120, 0.820, 0xCBD5E1FF, 1, 1);
-	LoadScreen_CreateText(playerid, LOAD_TD_FOOTER, 312.000, 440.000, "NEXORA ROLEPLAY  -  nexora-roleplay", 0.090, 0.600, 0x475569FF, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_FOOTER, 312.000, 440.000, "HOPEPRIDE ROLEPLAY  -  hopepride-roleplay", 0.090, 0.600, 0x475569FF, 1, 1);
 
 	// Garis progres tipis di tepi bawah layar
 	LoadScreen_CreateBox(playerid, LOAD_TD_BOT_LINE_BG, 0.000, 474.000, 640.000, 2.000, 0x1E293BFF);

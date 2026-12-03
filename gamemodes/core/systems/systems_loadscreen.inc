@@ -1,4 +1,4 @@
-/* Spawn / loading screen setelah login - desain Nexora (versi index.html) */
+/* Spawn / loading screen setelah login - desain HopePride (versi index.html) */
 
 #define LOAD_TD_COUNT        44
 
@@ -38,9 +38,9 @@
 #define LOAD_SCREEN_TICK_MS  50
 #define LOAD_SCREEN_BAR_W    352.0
 
-#define LOAD_SERVER_NAME     "Nexora Roleplay"
-#define LOAD_SERVER_IP       "play.nexorarp.com"
-#define LOAD_SERVER_DISCORD  "discord.gg/nexorarp"
+#define LOAD_SERVER_NAME     "HopePride Roleplay"
+#define LOAD_SERVER_IP       "play.hopepriderp.com"
+#define LOAD_SERVER_DISCORD  "discord.gg/hopepriderp"
 
 #define LOAD_COLOR_BG          0x080910F2
 #define LOAD_COLOR_CARD        0x100F1DFF
@@ -119,7 +119,7 @@ CreateLoadScreenTD(playerid)
 	/* header */
 	LoadTD_Box(playerid, LOAD_TD_LOGO_BOX, 144.0, 78.0, 44.0, 44.0, LOAD_COLOR_PURPLE);
 	LoadTD_Text(playerid, LOAD_TD_LOGO_TEXT, 166.0, 90.0, "N", LOAD_COLOR_WHITE, 2, 0.300, 1.300, 2);
-	LoadTD_Text(playerid, LOAD_TD_BRAND, 198.0, 80.0, "NEXORA {B17AFF}RP", LOAD_COLOR_WHITE, 2, 0.200, 0.900, 1);
+	LoadTD_Text(playerid, LOAD_TD_BRAND, 198.0, 80.0, "HOPEPRIDE {B17AFF}RP", LOAD_COLOR_WHITE, 2, 0.200, 0.900, 1);
 	LoadTD_Text(playerid, LOAD_TD_BRAND_SUB, 198.0, 98.0, "ROLEPLAY COMMUNITY", LOAD_COLOR_MUTED, 1, 0.085, 0.450, 1);
 
 	LoadTD_Box(playerid, LOAD_TD_LIVE_BG, 446.0, 84.0, 50.0, 14.0, 0x153328FF);
@@ -175,7 +175,7 @@ CreateLoadScreenTD(playerid)
 	LoadTD_Text(playerid, LOAD_TD_BOTTOM_VALUE + 0, 154.0, 370.0, LOAD_SERVER_IP, LOAD_COLOR_WHITE, 1, 0.080, 0.440, 1);
 	LoadTD_Text(playerid, LOAD_TD_BOTTOM_VALUE + 1, 334.0, 370.0, LOAD_SERVER_DISCORD, LOAD_COLOR_WHITE, 1, 0.080, 0.440, 1);
 
-	LoadTD_Text(playerid, LOAD_TD_WATERMARK, 496.0, 392.0, "NEXORA ROLEPLAY 2026", LOAD_COLOR_MUTED, 1, 0.065, 0.380, 3);
+	LoadTD_Text(playerid, LOAD_TD_WATERMARK, 496.0, 392.0, "HOPEPRIDE ROLEPLAY 2026", LOAD_COLOR_MUTED, 1, 0.065, 0.380, 3);
 }
 
 UpdateLoadScreen(playerid)

@@ -18,7 +18,7 @@ module.exports = {
         const createdAt = new Date(interaction.user.createdAt).getTime()
         const detectDays = Date.now() - createdAt;
 
-        if(detectDays < timeAccount) return IntError(interaction, "Umur akun anda tidak mencukupi untuk mendaftar Akun UCP di server Nexora Roleplay!");
+        if(detectDays < timeAccount) return IntError(interaction, "Umur akun anda tidak mencukupi untuk mendaftar Akun UCP di server HopePride Roleplay!");
         g_SQL.query(`SELECT * FROM whitelists WHERE discordid = '${userid}'`, async (err, row) => {
             if(err)
             {
@@ -45,7 +45,7 @@ module.exports = {
                 
                 await interaction.showModal(modal);   
             }
-            else return IntError(interaction, `**PENDAFTARAN AKUN | Nexora ROLEPLAY**\n:x: Error!\n\n> Anda sudah pernah mendaftar dengan nama **_${row[0].ucp}_** dan tidak bisa lagi mengambil tiket\n\n**#NexoraRoleplay**\n_~ MenyatukanSemua ~_`);
+            else return IntError(interaction, `**PENDAFTARAN AKUN | HopePride ROLEPLAY**\n:x: Error!\n\n> Anda sudah pernah mendaftar dengan nama **_${row[0].ucp}_** dan tidak bisa lagi mengambil tiket\n\n**#HopePrideRoleplay**\n_~ MenyatukanSemua ~_`);
         });
     }
 };

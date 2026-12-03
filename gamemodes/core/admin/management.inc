@@ -230,7 +230,7 @@ static GiveWeap_ShowPlayers(playerid)
 	if(!GiveWeapPlayerCount[playerid])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Tidak ada pemain yang bisa dipilih.");
 
-	Dialog_Show(playerid, "GiveWeapPlayer", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Give Weapon", string, "Pilih", "Batal");
+	Dialog_Show(playerid, "GiveWeapPlayer", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Give Weapon", string, "Pilih", "Batal");
 	return 1;
 }
 
@@ -268,20 +268,20 @@ static GiveWeap_ShowWeapons(playerid)
 		}
 	}
 
-	Dialog_Show(playerid, "GiveWeapWeapon", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Pilih Senjata", string, "Pilih", "Kembali");
+	Dialog_Show(playerid, "GiveWeapWeapon", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Pilih Senjata", string, "Pilih", "Kembali");
 	return 1;
 }
 
 static GiveWeap_ShowType(playerid)
 {
-	Dialog_Show(playerid, "GiveWeapType", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Tipe Senjata",
+	Dialog_Show(playerid, "GiveWeapType", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Tipe Senjata",
 		"Admin "GRAY"(tidak bisa di-drop)\nFaction "GRAY"(tidak bisa di-drop)\nPlayer "GRAY"(bisa di-drop / dijual)", "Pilih", "Kembali");
 	return 1;
 }
 
 static GiveWeap_ShowAmmoType(playerid)
 {
-	Dialog_Show(playerid, "GiveWeapAmmoType", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Tipe Amunisi",
+	Dialog_Show(playerid, "GiveWeapAmmoType", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Tipe Amunisi",
 		"Standard "GRAY"(damage normal)\nSUR+ "GRAY"(+20% damage)\nJHP "GRAY"(+40% tanpa armor, -20% dengan armor)\nMM "GRAY"(+10% damage, tembus armor)", "Pilih", "Kembali");
 	return 1;
 }
@@ -297,7 +297,7 @@ static GiveWeap_ShowAmmo(playerid)
 		strcat(string, line, sizeof(string));
 	}
 
-	Dialog_Show(playerid, "GiveWeapAmmo", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Jumlah Ammo", string, "Beri", "Kembali");
+	Dialog_Show(playerid, "GiveWeapAmmo", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Jumlah Ammo", string, "Beri", "Kembali");
 	return 1;
 }
 
@@ -511,7 +511,7 @@ YCMD:apoint(playerid, params[], help)
 		format(lstr,sizeof(lstr), "%d\t%s\t%s\t%d Admin Point\n", i, AccountData[i][pAdminname], GetAdminLevel(i), AccountData[i][pApoint]);
 		strcat(location,lstr,sizeof(location));
 	}
-	Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Admin Point", location, "Tutup", "");
+	Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Admin Point", location, "Tutup", "");
 	return 1;
 }
 

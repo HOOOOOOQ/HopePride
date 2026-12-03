@@ -1501,7 +1501,7 @@ Sln_RunFeature(playerid, idx)
 			hh = (gettime() / 3600) % 24;
 			mm = (gettime() / 60) % 60;
 
-			format(body, sizeof(body), "Mode: Nexora Roleplay\nPlayers online: %d/%d\nStaff on duty: %d\nWaktu server: %02d:%02d\nUptime: %d menit",
+			format(body, sizeof(body), "Mode: HopePride Roleplay\nPlayers online: %d/%d\nStaff on duty: %d\nWaktu server: %02d:%02d\nUptime: %d menit",
 				Sln_CountPlayers(), MAX_PLAYERS, Sln_CountStaff(), hh, mm, (gettime() - SlnBoot) / 60);
 			Sln_ShowInfo(playerid, "Server Info", body);
 		}
@@ -1529,7 +1529,7 @@ Sln_RunFeature(playerid, idx)
 		}
 		case 5:
 		{
-			Sln_ShowInfo(playerid, "Script Management", "Mode: Nexora Roleplay\nBahasa: Pawn (SA-MP)\nPanel: Starline Administration v1.0\n\nSemua modul panel berjalan di dalam script utama.");
+			Sln_ShowInfo(playerid, "Script Management", "Mode: HopePride Roleplay\nBahasa: Pawn (SA-MP)\nPanel: Starline Administration v1.0\n\nSemua modul panel berjalan di dalam script utama.");
 		}
 		case 6:
 		{

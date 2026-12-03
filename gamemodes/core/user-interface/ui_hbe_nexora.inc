@@ -1,5 +1,5 @@
 /*
- * HBE Nexora - dipilih lewat /hbe -> "HBE Nexora"
+ * HBE HopePride - dipilih lewat /hbe -> "HBE HopePride"
  * Bar atas = armor, bar bawah = health.
  * Angka di bawah ikon: kuning = hunger, biru = thirst, ungu = stress.
  * TextDraw dibuat saat pertama kali dipakai.
@@ -26,7 +26,7 @@ static CreateHBEN_GlobalTD()
 {
 	if(HBEN_GlobalCreated) return 1;
 
-	HBEN_G[0] = TextDrawCreate(627.000, 9.000, "NEXORA");
+	HBEN_G[0] = TextDrawCreate(627.000, 9.000, "HOPEPRIDE");
 	TextDrawLetterSize(HBEN_G[0], 0.2800, 1.2500);
 	TextDrawAlignment(HBEN_G[0], 3);
 	TextDrawColor(HBEN_G[0], -1);
@@ -794,7 +794,7 @@ HBEN_Hide(playerid)
 
 HBEN_Update(playerid)
 {
-	if(HBEStyle[playerid] != HBE_STYLE_NEXORA) return 1;
+	if(HBEStyle[playerid] != HBE_STYLE_HOPEPRIDE) return 1;
 	if(!HBEN_Created[playerid] || HBETDHidden[playerid]) return 1;
 	if(!AccountData[playerid][IsLoggedIn] || !AccountData[playerid][pSpawned]) return 1;
 

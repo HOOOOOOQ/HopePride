@@ -1,4 +1,4 @@
-RemoveNexoraSignBuilding(playerid)
+RemoveHopePrideSignBuilding(playerid)
 {
     RemoveBuildingForPlayer(playerid, 13831, 1413.410, -804.742, 83.437, 0.250);
     RemoveBuildingForPlayer(playerid, 13759, 1413.410, -804.742, 83.437, 0.250);
@@ -6,55 +6,55 @@ RemoveNexoraSignBuilding(playerid)
     RemoveBuildingForPlayer(playerid, 13759, 1413.410, -804.742, 83.437, 0.250);
 }
 
-CreateNexoraSignExt()
+CreateHopePrideSignExt()
 {
     new STREAMER_TAG_OBJECT:arvntxt;
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.767089, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.757080, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.747070, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.737060, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.727050, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.717041, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.707031, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.697021, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.687011, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.677001, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.666992, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.656982, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.646972, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.636962, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.626953, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.616943, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.606933, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.596923, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.586914, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.576904, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.566894, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.556884, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(19481, 1420.380981, -807.546875, 79.734504, -0.000037, 0.000000, -89.999885, 0, 0, -1, 300.00, 300.00); 
-    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}Nexora", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
+    SetDynamicObjectMaterialText(arvntxt, 0, "{ffffff}HopePride", 130, "Arial", 125, 1, 0x00000000, 0x00000000, 1);
     arvntxt = CreateDynamicObject(18766, 1418.366943, -812.395019, 71.679611, 0.000000, 90.000045, 0.000000, 0, 0, -1, 300.00, 300.00); 
     SetDynamicObjectMaterial(arvntxt, 0, 3922, "bistro", "Marble2", 0x00000000);
     arvntxt = CreateDynamicObject(18766, 1415.330810, -812.540222, 70.170326, 0.000000, 0.000000, 90.000000, 0, 0, -1, 300.00, 300.00); 

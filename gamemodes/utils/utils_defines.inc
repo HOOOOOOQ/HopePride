@@ -78,9 +78,9 @@
 #define BAN_MASK \
 	(-1<<(32-(26))) // 26 = this is the CIDR ip detection range
 
-#define TEXT_HOSTNAME   "Nexora Roleplay"
+#define TEXT_HOSTNAME   "HopePride Roleplay"
 #define TEXT_GAMEMODE	"N:RP V0.1.5"
-#define TEXT_WEBURL		"discord.gg/Nexora"
+#define TEXT_WEBURL		"discord.gg/HopePride"
 #define TEXT_LANGUAGE	"Indonesia"
 #define TEXT_IPADDRESS	"165.101.18.130"
 #define TEXT_IPPORT		":7005"

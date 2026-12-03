@@ -372,7 +372,7 @@ public LoadCharacterData(playerid)
 	}
 	else
 	{
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Problem", 
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Problem", 
 		"Karkater anda tidak dapat kami temukan, database error!", "Tutup", "");
 		KickEx(playerid);
 	}

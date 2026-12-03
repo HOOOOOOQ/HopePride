@@ -34,13 +34,13 @@ static AddFamily_ShowLeaders(playerid)
 	if(!AddFamilyPlayerCount[playerid])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Tidak ada pemain yang eligible (belum punya family/faction).");
 
-	Dialog_Show(playerid, "AddFamilyLeader", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Add Family", string, "Pilih", "Batal");
+	Dialog_Show(playerid, "AddFamilyLeader", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Add Family", string, "Pilih", "Batal");
 	return 1;
 }
 
 static AddFamily_ShowName(playerid)
 {
-	Dialog_Show(playerid, "AddFamilyName", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Nama Family",
+	Dialog_Show(playerid, "AddFamilyName", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Nama Family",
 		"Masukkan nama family/badside (maksimal 31 karakter):", "Lanjut", "Kembali");
 	return 1;
 }
@@ -56,7 +56,7 @@ static AddFamily_ShowType(playerid)
 		strcat(string, line, sizeof(string));
 	}
 
-	Dialog_Show(playerid, "AddFamilyType", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Tipe Family", string, "Buat", "Kembali");
+	Dialog_Show(playerid, "AddFamilyType", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Tipe Family", string, "Buat", "Kembali");
 	return 1;
 }
 

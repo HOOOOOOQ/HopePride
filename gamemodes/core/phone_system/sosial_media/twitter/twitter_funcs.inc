@@ -204,7 +204,7 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText:playertextid)
     if(playertextid == LoginTwittNSRP[playerid][23]) //login twitt
     {
         Dialog_Show(playerid, "TwitterRegister", DIALOG_STYLE_INPUT, 
-        ""Nexora"Nexora Roleplay "WHITE"- Daftar Twitter", 
+        ""HopePride"HopePride Roleplay "WHITE"- Daftar Twitter", 
         "Hai, selamat datang di Twitter!\n\
         Silakan masukkan username Twitter kamu, ini akan ditampilkan pada setiap tweet yang kamu buat:\n\
         Ingat: Username hanya dapat berupa huruf dan angka, tidak menggunakan simbol!\n\
@@ -213,7 +213,7 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText:playertextid)
     else if(playertextid == LoginTwittNSRP[playerid][22]) //register twitt
     {
         Dialog_Show(playerid, "TwitterLogin", DIALOG_STYLE_INPUT, 
-        ""Nexora"Nexora Roleplay "WHITE"- Login Twitter", 
+        ""HopePride"HopePride Roleplay "WHITE"- Login Twitter", 
         "Hai, selamat datang di Twitter!\n\
         Silakan masukkan username Twitter kamu yang telah terdaftar:", "Input", "Batal");
     }
@@ -226,7 +226,7 @@ hook ClickDynPlayerTextdraw(playerid, PlayerText:playertextid)
     else if(playertextid == HomeTwittNSRP[playerid][23]) //post tweet
     {
         Dialog_Show(playerid, "TwitterTweeting", DIALOG_STYLE_INPUT,
-        ""Nexora"Nexora Roleplay "WHITE"- Twitter",
+        ""HopePride"HopePride Roleplay "WHITE"- Twitter",
         "Silahkan masukkan tweet yang ingin kamu buat:", "Tweet", "Batal");
     }
     else if(playertextid == HomeTwittNSRP[playerid][27]) //logout

@@ -612,12 +612,12 @@ Show_JDMRankManage(playerid)
             strcat(string, "\n");
         }
 
-        Dialog_Show(playerid, "JDMSetRank", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Manage Rank JDM", string, "Pilih", "Batal");
+        Dialog_Show(playerid, "JDMSetRank", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Manage Rank JDM", string, "Pilih", "Batal");
     }
     else
     {
         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Manage Rank JDM", "Anda tidak memiliki member di JDM ini!", "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Manage Rank JDM", "Anda tidak memiliki member di JDM ini!", "Tutup", "");
     }
     return 1;
 }
@@ -678,12 +678,12 @@ Show_JDMKick(playerid)
             strcat(string, "\n");
         }
 
-        Dialog_Show(playerid, "JDMKickMember", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Kick Member JDM", string, "Pilih", "Batal");
+        Dialog_Show(playerid, "JDMKickMember", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Kick Member JDM", string, "Pilih", "Batal");
     }
     else
     {
         PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Kick Member JDM", "Anda tidak memiliki member di JDM ini!", "Tutup", "");
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Kick Member JDM", "Anda tidak memiliki member di JDM ini!", "Tutup", "");
     }
     return 1;
 }
@@ -715,7 +715,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 
         if(count > 0) 
         {
-            Dialog_Show(playerid, "JDMPanel", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- JDM Panel", 
+            Dialog_Show(playerid, "JDMPanel", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- JDM Panel", 
             str, "Pilih", "Batal");
         }
     }
@@ -728,7 +728,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         if(IsPlayerInRangeOfPoint(playerid, 1.0, JDMData[jid][jdmVaultPos][0], JDMData[jid][jdmVaultPos][1], JDMData[jid][jdmVaultPos][2]))
         {
             AccountData[playerid][pMenuShowed] = true;
-            Dialog_Show(playerid, "JDMChest", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Brankas JDM", 
+            Dialog_Show(playerid, "JDMChest", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Brankas JDM", 
             "Brankas\n"GRAY"Weapon Brankas", "Pilih", "Kembali");
         }
 
@@ -762,7 +762,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
         {
             if(IsPlayerInRangeOfPoint(playerid, 1.0, JDMData[jid][jdmDeskPos][0], JDMData[jid][jdmDeskPos][1], JDMData[jid][jdmDeskPos][2]))
             {
-                Dialog_Show(playerid, "JDMBosDesk", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Bos Desk JDM", 
+                Dialog_Show(playerid, "JDMBosDesk", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Bos Desk JDM", 
                 "Invite\n\
                 "GRAY"Kelola Jabatan\n\
                 Kick\n\

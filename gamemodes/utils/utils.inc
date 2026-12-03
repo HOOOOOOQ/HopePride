@@ -1,7 +1,7 @@
-#define Nexora                   "{FF4300}"
+#define HopePride                   "{FF4300}"
 #define CMDEA                     "{00FFFF}"
 
-#define Y_Nexora                   0xFF4300FF
+#define Y_HopePride                   0xFF4300FF
 #define Y_SERVER                    0xFF4300FF
 #define Y_LIGHTRED                  0xFF6347FF
 

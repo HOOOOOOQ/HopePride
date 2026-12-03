@@ -1,4 +1,4 @@
-// UI Auth Nexora Roleplay: Verify PIN -> Create Password -> Sign In
+// UI Auth HopePride Roleplay: Verify PIN -> Create Password -> Sign In
 
 #define MAX_AUTH_TD           (64)
 #define AUTHTD_TITLE         (18)
@@ -60,7 +60,7 @@ static CreateAuthTD(playerid)
     PlayerTextDrawSetOutline(playerid, AuthTD[playerid][3], 0);
 
     // nama server
-    AuthTD[playerid][4] = CreatePlayerTextDraw(playerid, 108.00, 157.63, "Nexora Roleplay");
+    AuthTD[playerid][4] = CreatePlayerTextDraw(playerid, 108.00, 157.63, "HopePride Roleplay");
     PlayerTextDrawFont(playerid, AuthTD[playerid][4], 1);
     PlayerTextDrawLetterSize(playerid, AuthTD[playerid][4], 0.37, 1.75);
     PlayerTextDrawAlignment(playerid, AuthTD[playerid][4], 1);
@@ -661,9 +661,9 @@ static ShowAuthInputDialog(playerid)
 {
     switch(gAuthMode[playerid])
     {
-        case AUTH_PIN: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "Nexora Roleplay - Verify PIN", "Masukkan PIN (kode verifikasi) yang dikirim bot Discord:", "OK", "Batal");
-        case AUTH_CREATE: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "Nexora Roleplay - Create Password", "Buat password baru (7 - 32 karakter):", "OK", "Batal");
-        case AUTH_SIGNIN: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "Nexora Roleplay - Sign In", "Masukkan password akun kamu:", "OK", "Batal");
+        case AUTH_PIN: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "HopePride Roleplay - Verify PIN", "Masukkan PIN (kode verifikasi) yang dikirim bot Discord:", "OK", "Batal");
+        case AUTH_CREATE: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "HopePride Roleplay - Create Password", "Buat password baru (7 - 32 karakter):", "OK", "Batal");
+        case AUTH_SIGNIN: Dialog_Show(playerid, "AuthInput", DIALOG_STYLE_PASSWORD, "HopePride Roleplay - Sign In", "Masukkan password akun kamu:", "OK", "Batal");
     }
     return 1;
 }

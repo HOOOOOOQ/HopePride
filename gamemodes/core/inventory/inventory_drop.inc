@@ -336,7 +336,7 @@ hook OnPlayerKeyStateChange(playerid, newkeys, oldkeys)
 			}
 			else
 			{ 
-				Dialog_Show(playerid, "ItemPickup", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Ambil Item", string, "Ambil", "Batal");
+				Dialog_Show(playerid, "ItemPickup", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Ambil Item", string, "Ambil", "Batal");
 			}
 		}
 	}

@@ -34,7 +34,7 @@ module.exports = {
             .setThumbnail(def.icon.thumbnail)
             .setDescription(descriptioni)
             .setColor('Grey')
-            .setFooter({ text: "Copyright (c) 2026 Noroshi Roleplay (All rights reserved).", iconURL: def.icon.thumbnail })
+            .setFooter({ text: "Copyright (c) 2026 HopePride Roleplay (All rights reserved).", iconURL: def.icon.thumbnail })
             .setTimestamp();
 
         chennelembed.send({ embeds: [msgEmbed] });

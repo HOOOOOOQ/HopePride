@@ -163,7 +163,7 @@ YCMD:ammo(playerid, params[], help)
 
 	ShowTDN(playerid, NOTIFICATION_INFO, sprintf("Tipe amunisi %s: %s", ReturnWeaponName(weaponid), name));
 
-	Dialog_Show(playerid, "AmmoTypeMenu", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Samp Logic Ammo",
+	Dialog_Show(playerid, "AmmoTypeMenu", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Samp Logic Ammo",
 		"Standard "GRAY"- damage normal\n\
 		"ORANGE"SUR+ "GRAY"- damage 20 persen lebih besar\n\
 		"RED"JHP "GRAY"- 40 persen lebih sakit tanpa armor, 20 persen lebih lemah ke armor\n\

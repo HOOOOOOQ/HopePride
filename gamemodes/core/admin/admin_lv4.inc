@@ -410,7 +410,7 @@ static SetFamily_ShowPlayers(playerid)
 	if(!SetFamilyPlayerCount[playerid])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Tidak ada pemain yang bisa dipilih.");
 
-	Dialog_Show(playerid, "SetFamilyPlayer", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Set Family", string, "Pilih", "Batal");
+	Dialog_Show(playerid, "SetFamilyPlayer", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Set Family", string, "Pilih", "Batal");
 	return 1;
 }
 
@@ -432,13 +432,13 @@ static SetFamily_ShowFamilies(playerid)
 	if(!SetFamilyCount[playerid])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Belum ada family official.");
 
-	Dialog_Show(playerid, "SetFamilyFamily", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Pilih Family", string, "Pilih", "Kembali");
+	Dialog_Show(playerid, "SetFamilyFamily", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Pilih Family", string, "Pilih", "Kembali");
 	return 1;
 }
 
 static SetFamily_ShowRank(playerid)
 {
-	Dialog_Show(playerid, "SetFamilyRank", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Pilih Rank",
+	Dialog_Show(playerid, "SetFamilyRank", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Pilih Rank",
 		"1 - Prospek\n2 - Junior\n3 - Senior\n4 - Penasihat\n5 - Wakil\n6 - Ketua", "Tetapkan", "Kembali");
 	return 1;
 }
@@ -597,7 +597,7 @@ YCMD:setname(playerid, params[], help)
         return ShowTDN(playerid, NOTIFICATION_ERROR, "Pemain tersebut tidak terkoneksi ke server!");
 
     AccountData[playerid][pTempSQLFactMemberID] = targetid;
-    Dialog_Show(playerid, "AdmSetName", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Change Name", ""WHITE"Mohon masukkan nama baru karakter di bawah ini (Kultur Server ini adalah Indonesia)\n\
+    Dialog_Show(playerid, "AdmSetName", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Change Name", ""WHITE"Mohon masukkan nama baru karakter di bawah ini (Kultur Server ini adalah Indonesia)\n\
     Nama bisa apa saja asalkan tidak mengandung kata kotor, singkatan, atau nama publik figur/terkenal\n\n\
     Contoh nama yang baik: Asep_Sutanto, Christina_Agnes, Iskak_Syueb, Fadil_Siregar:", "Input", "Kembali");
 

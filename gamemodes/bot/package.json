@@ -1,5 +1,5 @@
 {
-  "name": "Nexorabot",
+  "name": "HopePridebot",
   "version": "1.0.0",
   "description": "Script Ini Di Buat Oleh Noroshi Dari 0 , Dan di share agar orang lain bisa memanfaatkan dan menggunakan script ini juga dengan bijak",
   "main": "index.js",
@@ -8,7 +8,7 @@
     "start": "node ."
   },
   "keywords": [],
-  "author": "Nexora Drvelopment",
+  "author": "HopePride Drvelopment",
   "license": "ISC",
   "dependencies": {
     "chalk": "^2.4.2",

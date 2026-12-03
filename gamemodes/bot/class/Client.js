@@ -37,7 +37,7 @@ module.exports = class extends Client {
                 activities: [{
                     name: 'something goes here',
                     type: 4,
-                    state: 'Nexora Roleplay | Indonesia'
+                    state: 'HopePride Roleplay | Indonesia'
                 }]
             }
         });

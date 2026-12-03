@@ -51,7 +51,7 @@ ShowLockerTD(playerid)
     {
         TextDrawShowForPlayer(playerid, LockerRoomTD[x]);
     }
-    SelectTextDraw(playerid, Y_Nexora);
+    SelectTextDraw(playerid, Y_HopePride);
 }
 
 HideLockerTD(playerid)

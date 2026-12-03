@@ -1,4 +1,4 @@
-# NOROSHI BOT
+# HOPEPRIDE BOT
 
 Bot Discord berbasis Node.js yang dibuat dari nol untuk kebutuhan komunitas Roleplay, khususnya server SA-MP Roleplay.
 
