@@ -659,7 +659,7 @@ new gpsZone;
 main()
 {
 	print("|----------------------------------|");
-	print("| HopePride Roleplay | N:RP   |");
+	print("| HopePride Roleplay | H:RP   |");
 	print("|----------------------------------|");
 }
 
