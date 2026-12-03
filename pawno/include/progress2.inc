@@ -17,12 +17,8 @@
 	#endinput
 #endif
 
-#if !defined _samp_included
-	#tryinclude <a_samp>
-	#if !defined _samp_included
-		#error could not locate a_samp.inc file, please check your server includes
-	#endif
-#endif
+// Guard auto-include a_samp dihapus: main.pwn selalu meng-include <a_samp> duluan;
+// guard ini pernah memicu fatal error 111 pada tree include yang stale/mixed.
 
 #if !defined PB_DEBUG
 	#define PB_DEBUG (false)
