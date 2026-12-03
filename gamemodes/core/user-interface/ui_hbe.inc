@@ -1,7 +1,7 @@
 #define HBE_STYLE_DEFAULT  (0) /* HBE bawaan server */
 #define HBE_STYLE_CIRCLE   (1) /* HBE circle bar */
 #define HBE_STYLE_AGUSSAMP (2) /* HBE panel mini AgusSamp */
-#define HBE_STYLE_NEXORA   (3) /* HBE Nexora */
+#define HBE_STYLE_HOPEPRIDE   (3) /* HBE HopePride */
 
 new Text:HBE[20],
     PlayerText:PHBE[MAX_PLAYERS][10],
@@ -778,7 +778,7 @@ CreatePlayerSpeedoTD(playerid)
 //V1
 ShowHBETD(playerid)
 {
-	if(HBEStyle[playerid] == HBE_STYLE_NEXORA)
+	if(HBEStyle[playerid] == HBE_STYLE_HOPEPRIDE)
 	{
 		HBETDHidden[playerid] = false;
 		HBEN_Show(playerid);

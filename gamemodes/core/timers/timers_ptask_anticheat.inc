@@ -148,7 +148,7 @@ task AntiCheatVehSlap[1000]()
                                         AccountData[i][g_CarstealIcon][x] = STREAMER_TAG_MAP_ICON: INVALID_STREAMER_ID;
                                 }
 
-                                ShowFivemNotify(i, "Nexora Roleplay~n~CAR STEAL", "Kendaraan carsteal telah hancur, misi dinyatakan gagal!", "hud:radar_qmark", 25);
+                                ShowFivemNotify(i, "HopePride Roleplay~n~CAR STEAL", "Kendaraan carsteal telah hancur, misi dinyatakan gagal!", "hud:radar_qmark", 25);
                             }
                         }
                     }

@@ -181,7 +181,7 @@ task UpdateDatabase[3600000]()
             UpdateAccountData(pid);
 		}
 	}
-	SendClientMessageToAll(Y_LIGHTRED, "BotCmd: Bot Nexora telah menyimpan database semua player online.");
+	SendClientMessageToAll(Y_LIGHTRED, "BotCmd: Bot HopePride telah menyimpan database semua player online.");
 	return 1;
 }
 
@@ -453,7 +453,7 @@ task ServerGMXMTUpdate[60000]()
             GM[MTTime] = 0;
 
             SendRconCommand("password 404");
-            SendRconCommand("hostname Nexora Roleplay | Under Maintenance");
+            SendRconCommand("hostname HopePride Roleplay | Under Maintenance");
 
             foreach(new i : Player) if(AccountData[i][pSpawned])
             {
@@ -534,7 +534,7 @@ ptask TaxCutting[60000](playerid)
         }
         static Float:GrandTotal;
         GrandTotal = RoundNegativeToPositive(RumusPajakTabungan[playerid]) + floatround(RumusPajakKendaraan[playerid]);
-        SendClientMessage(playerid, X11_YELLOW, "========== [Pemerintah Nexora] ==========");
+        SendClientMessage(playerid, X11_YELLOW, "========== [Pemerintah HopePride] ==========");
         SendClientMessageEx(playerid, -1, "-> Pajak Tabungan: "RED"$%s", FormatMoney(floatround(RumusPajakTabungan[playerid])));
         SendClientMessageEx(playerid, -1, "-> Pajak Kendaraan: "RED"$%s", FormatMoney(floatround(RumusPajakKendaraan[playerid])));
         SendClientMessageEx(playerid, -1, "-> Total Pajak: "RED"$%s", FormatMoney(floatround(GrandTotal)));
@@ -663,38 +663,38 @@ task updateHostname[5000]()
 		{
 			hostnamestep = 1;
 
-			SendRconCommand("hostname Nexora Roleplay | #KotaDamai");
+			SendRconCommand("hostname HopePride Roleplay | #KotaDamai");
 		}
 		case 1:
 		{
 			hostnamestep = 2;
 
-            SendRconCommand("hostname Nexora Roleplay | N:RP V0.1.5 S");
+            SendRconCommand("hostname HopePride Roleplay | N:RP V0.1.5 S");
 		}
 		case 2:
 		{
 			hostnamestep = 3;
 
-            SendRconCommand("hostname Nexora Roleplay | #RoadToGlory");
+            SendRconCommand("hostname HopePride Roleplay | #RoadToGlory");
 		}
 		case 3:
 		{
 			hostnamestep = 4;
 
-			format(gmtxt, sizeof(gmtxt), "hostname Nexora Roleplay | %d pemain online!", Iter_Count(Player));
+			format(gmtxt, sizeof(gmtxt), "hostname HopePride Roleplay | %d pemain online!", Iter_Count(Player));
 			SendRconCommand(gmtxt);
 		}
         case 4:
 		{
 			hostnamestep = 5;
 
-			SendRconCommand("hostname Nexora Roleplay");
+			SendRconCommand("hostname HopePride Roleplay");
 		}
         case 5:
 		{
 			hostnamestep = 0;
 
-			SendRconCommand("hostname Nexora Roleplay | S1");
+			SendRconCommand("hostname HopePride Roleplay | S1");
 		}
 	}
     return 1;

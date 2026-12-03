@@ -208,7 +208,7 @@ YCMD:usetable(playerid, params[], help)
     }
 
     pCraftTableID[playerid] = id;
-    Dialog_Show(playerid, "CraftingTable", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Craft Table", string, "Craft", "Batal");
+    Dialog_Show(playerid, "CraftingTable", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Craft Table", string, "Craft", "Batal");
     return 1;
 }
 
@@ -305,7 +305,7 @@ static CraftItem_ShowTables(playerid)
 	if(!CraftItemTableCount[playerid])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Belum ada craft table! Buat terlebih dahulu dengan /addcrafttable.");
 
-	Dialog_Show(playerid, "CraftItemPickTable", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Add Craft Item", string, "Pilih", "Batal");
+	Dialog_Show(playerid, "CraftItemPickTable", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Add Craft Item", string, "Pilih", "Batal");
 	return 1;
 }
 
@@ -334,7 +334,7 @@ static CraftItem_ShowItems(playerid, page)
 	CraftItemPage[playerid] = page;
 	CraftItemSelected[playerid] = -1;
 
-	Dialog_Show(playerid, "CraftItemPickItem", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Pilih Item Craft", string, "Pilih", "Kembali");
+	Dialog_Show(playerid, "CraftItemPickItem", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Pilih Item Craft", string, "Pilih", "Kembali");
 	return 1;
 }
 
@@ -345,7 +345,7 @@ static CraftItem_ShowAmount(playerid)
 		return CraftItem_ShowItems(playerid, CraftItemPage[playerid]);
 
 	format(body, sizeof(body), "Item: %s (ID %d)\n\nMasukkan jumlah item yang dihasilkan:", g_aInventoryItems[itemid][e_InventoryItem], itemid);
-	Dialog_Show(playerid, "CraftItemInputAmount", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Jumlah Item", body, "Lanjut", "Kembali");
+	Dialog_Show(playerid, "CraftItemInputAmount", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Jumlah Item", body, "Lanjut", "Kembali");
 	return 1;
 }
 
@@ -353,7 +353,7 @@ static CraftItem_ShowMoney(playerid)
 {
 	new body[192];
 	format(body, sizeof(body), "Jumlah item: %d\n\nMasukkan dirty money yang dibutuhkan (0 jika gratis):", CraftItemAmount[playerid]);
-	Dialog_Show(playerid, "CraftItemInputMoney", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Dirty Money", body, "Lanjut", "Kembali");
+	Dialog_Show(playerid, "CraftItemInputMoney", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Dirty Money", body, "Lanjut", "Kembali");
 	return 1;
 }
 
@@ -361,7 +361,7 @@ static CraftItem_ShowName(playerid)
 {
 	new body[224];
 	format(body, sizeof(body), "Item: %s x%d\nDirty money: $%d\n\nMasukkan nama resep (maks. 31 karakter):", g_aInventoryItems[CraftItemSelected[playerid]][e_InventoryItem], CraftItemAmount[playerid], CraftItemMoney[playerid]);
-	Dialog_Show(playerid, "CraftItemInputName", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Nama Resep", body, "Buat", "Kembali");
+	Dialog_Show(playerid, "CraftItemInputName", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Nama Resep", body, "Buat", "Kembali");
 	return 1;
 }
 

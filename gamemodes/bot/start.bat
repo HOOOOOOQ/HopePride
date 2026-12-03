@@ -1,5 +1,5 @@
 @echo off
-title Nexora DISCORD BOT
+title HopePride DISCORD BOT
 color 0C
 
 echo ========================================
@@ -29,10 +29,10 @@ if not exist node_modules (
 :restart
 cls
 echo ========================================
-echo          Nexora BOT ONLINE
+echo          HopePride BOT ONLINE
 echo ========================================
 echo.
-echo [INFO] Starting Nexora.js...
+echo [INFO] Starting HopePride.js...
 echo.
 
 node noroshi.js

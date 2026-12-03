@@ -1,5 +1,5 @@
 ==============================================================
-  NEXORA ROLEPLAY - DAFTAR UPDATE
+  HOPEPRIDE ROLEPLAY - DAFTAR UPDATE
   Dicatat: 20 November 2026
 ==============================================================
 
@@ -105,7 +105,7 @@ Perbaikan:
 --------------------------------------------------------------
   - index.html (di folder "gm order", root server)
       Versi web dari desain identitas server:
-      kartu gelap + aksen ungu, logo N, brand NEXORA RP,
+      kartu gelap + aksen ungu, logo N, brand HOPEPRIDE RP,
       pill ONLINE, grid info, progress bar animasi 0-100,
       status bertahap, tips berputar, kartu IP + Discord,
       watermark. Responsif (mode kompak untuk layar pendek).
@@ -113,7 +113,7 @@ Perbaikan:
       Ditulis ulang total menjadi 44 Player TextDraw dengan
       desain yang sama:
         - latar gelap + kartu ungu terpusat
-        - logo N, brand NEXORA RP, ONLINE pill
+        - logo N, brand HOPEPRIDE RP, ONLINE pill
         - SERVER NAME, PLAYERS ONLINE (dinamis: jumlah
           pemain online / GetMaxPlayers()), CHARACTER NAME,
           PLAYER ID (#%03d)
@@ -123,7 +123,7 @@ Perbaikan:
         - persen, progress bar, 4 dot checkpoint, tips
         - footer SERVER CONNECTION: CONNECTED
         - kartu SERVER IP dan COMMUNITY
-        - watermark NEXORA ROLEPLAY 2026
+        - watermark HOPEPRIDE ROLEPLAY 2026
       API tetap: CreateLoadScreenTD / ShowLoadScreen /
       HideLoadScreen, timer tick 50 ms.
       IP, Discord, dan nama server dibuat sebagai #define

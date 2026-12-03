@@ -5,8 +5,8 @@ public CheckingWhitelistLogin(playerid)
 	rows = cache_num_rows();
 	if(!rows)
 	{
-		format(strba, sizeof(strba), ""WHITE"Mohon baca pesan ini sebelum melanjutkan, "RED"%s\n\n"WHITE"UCP yang anda gunakan saat ini belum terdaftar, segera ke discord untuk membuat akun UCP\nLink Discord: "YELLOW"discord.gg/Nexora", AccountData[playerid][pUCP]);
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Tiket Theater", strba, "Quit", "");
+		format(strba, sizeof(strba), ""WHITE"Mohon baca pesan ini sebelum melanjutkan, "RED"%s\n\n"WHITE"UCP yang anda gunakan saat ini belum terdaftar, segera ke discord untuk membuat akun UCP\nLink Discord: "YELLOW"discord.gg/HopePride", AccountData[playerid][pUCP]);
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Tiket Theater", strba, "Quit", "");
 
 		//CallLocalFunction("PlayerKickedNotWhitelistedLog", "i", playerid);
 		KickEx(playerid);
@@ -26,9 +26,9 @@ public CheckingWhitelistLogin(playerid)
 		{
 			if(temprecovery[playerid] != -1)
 			{
-				format(strba, sizeof(strba), "Selamat datang di "Nexora"Nexora Roleplay\nNama UCP: %s\n\
+				format(strba, sizeof(strba), "Selamat datang di "HopePride"HopePride Roleplay\nNama UCP: %s\n\
 				Anda telah meminta layanan lupa password.\nKami telah mengirimkan anda kode recovery melalui DM discord anda.\n"YELLOW"(Mohon masukkan kode tersebut di bawah ini):", AccountData[playerid][pUCP]);
-				Dialog_Show(playerid, "VerifPW", DIALOG_STYLE_PASSWORD, ""Nexora"Nexora Roleplay "WHITE"- Lupa Sandi", strba, "Input", "Batal");
+				Dialog_Show(playerid, "VerifPW", DIALOG_STYLE_PASSWORD, ""HopePride"HopePride Roleplay "WHITE"- Lupa Sandi", strba, "Input", "Batal");
 			}
 			else
 			{
@@ -47,8 +47,8 @@ public CheckingWhitelistRegist(playerid)
 	
 	if(!rows)
 	{
-		format(strba, sizeof(strba), ""WHITE"Mohon baca pesan ini sebelum melanjutkan, "RED"%s\n\n"WHITE"UCP yang anda gunakan saat ini belum terdaftar, segera ke discord untuk membuat akun UCP\nLink Discord: "YELLOW"discord.gg/Nexora", AccountData[playerid][pUCP]);
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Tiket Theater", strba, "Quit", "");
+		format(strba, sizeof(strba), ""WHITE"Mohon baca pesan ini sebelum melanjutkan, "RED"%s\n\n"WHITE"UCP yang anda gunakan saat ini belum terdaftar, segera ke discord untuk membuat akun UCP\nLink Discord: "YELLOW"discord.gg/HopePride", AccountData[playerid][pUCP]);
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Tiket Theater", strba, "Quit", "");
 
 		//CallLocalFunction("PlayerKickedNotWhitelistedLog", "i", playerid);
 		KickEx(playerid);
@@ -107,7 +107,7 @@ public CheckPlayerUCP(playerid, race_check)
 				{
 					PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
 					new lstr[512];
-					format(lstr, sizeof(lstr), ""WHITE"UCP Anda diblokir dari Nexora!\n\n\
+					format(lstr, sizeof(lstr), ""WHITE"UCP Anda diblokir dari HopePride!\n\n\
 					Berdasarkan Informasi:\n\
 					"ORANGE"Nama UCP: "WHITE"%s\n\
 					"ORANGE"IP Address: "WHITE"%s\n\
@@ -115,19 +115,19 @@ public CheckPlayerUCP(playerid, race_check)
 					"ORANGE"Tanggal diblokir: "WHITE"%s\n\
 					"ORANGE"Reason: "WHITE"%s\n\
 					"ORANGE"Durasi Blokir: "WHITE"Permanent\n\n\
-					"YELLOW"INGAT: "WHITE"Jika anda ingin bermain lagi dan bertobat, masuk ke Discord: "YELLOW"discord.gg/Nexora "WHITE"kemudian pilih channel #buka-blokir", 
+					"YELLOW"INGAT: "WHITE"Jika anda ingin bermain lagi dan bertobat, masuk ke Discord: "YELLOW"discord.gg/HopePride "WHITE"kemudian pilih channel #buka-blokir", 
 					AccountData[playerid][pUCP], 
 					AccountData[playerid][pIP], 
 					ucpblockadminname, 
 					ucpissueddate,
 					ucpblockreason);
-					Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- UCP Blocked", lstr, "Quit", "");
+					Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- UCP Blocked", lstr, "Quit", "");
 				}
 				else
 				{
 					PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
 					new lstr[512];
-					format(lstr, sizeof(lstr), ""WHITE"UCP Anda diblokir dari Nexora!\n\n\
+					format(lstr, sizeof(lstr), ""WHITE"UCP Anda diblokir dari HopePride!\n\n\
 					Berdasarkan Informasi:\n\
 					"ORANGE"Nama UCP: "WHITE"%s\n\
 					"ORANGE"IP Address: "WHITE"%s\n\
@@ -135,14 +135,14 @@ public CheckPlayerUCP(playerid, race_check)
 					"ORANGE"Tanggal diblokir: "WHITE"%s\n\
 					"ORANGE"Reason: "WHITE"%s\n\
 					"ORANGE"Durasi Blokir: "WHITE"%s\n\n\
-					"YELLOW"INGAT: "WHITE"Jika anda ingin bermain lagi dan bertobat, masuk ke Discord: "YELLOW"discord.gg/Nexora "WHITE"kemudian pilih channel #buka-blokir", 
+					"YELLOW"INGAT: "WHITE"Jika anda ingin bermain lagi dan bertobat, masuk ke Discord: "YELLOW"discord.gg/HopePride "WHITE"kemudian pilih channel #buka-blokir", 
 					AccountData[playerid][pUCP], 
 					AccountData[playerid][pIP], 
 					ucpblockadminname, 
 					ucpissueddate,
 					ucpblockreason,
 					ReturnTimelapse(gettime(), ucpblockdur), ""DARKGREEN"Selesai");
-					Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- UCP Blocked", lstr, "Quit", "");
+					Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- UCP Blocked", lstr, "Quit", "");
 				}
 
 				//CallLocalFunction("PlayerKickedBlockedUCPLog", "i", playerid);
@@ -186,7 +186,7 @@ public CheckBan(playerid)
 			mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `player_bans` WHERE `name` = '%e'", AccountData[playerid][pName]);
 			mysql_pquery(g_SQL, query);
 
-			SendAdm(playerid, "Selamat datang di Nexora, status ban sudah selesai sejak %s.", ReturnTimelapse(banTime_Int, gettime()));
+			SendAdm(playerid, "Selamat datang di HopePride, status ban sudah selesai sejak %s.", ReturnTimelapse(banTime_Int, gettime()));
 
 			mysql_format(g_SQL, cQuery, sizeof(cQuery), "SELECT * FROM `player_characters` WHERE `Char_Name` = '%e' LIMIT 1", AccountData[playerid][pName]);
 			mysql_pquery(g_SQL, cQuery, "LoadCharacterData", "i", playerid);
@@ -204,15 +204,15 @@ public CheckBan(playerid)
 			{
 				PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
 				new lstr[512];
-				format(lstr, sizeof(lstr), ""WHITE"Anda dibanned dari server!\n\nInformasi:\nNama: %s\nIP: %s\nAdmin: %s\nTanggal dibanned: %s\nReason: %s\nDurasi Banned: Permanent\n\nMerasa tidak bersalah terkena banned? Appeal di "YELLOW"discord.gg/Nexora", BannedName, banIP, PlayerName, ReturnDate(banDate), Reason);
-				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Banned", lstr, "Quit", "");
+				format(lstr, sizeof(lstr), ""WHITE"Anda dibanned dari server!\n\nInformasi:\nNama: %s\nIP: %s\nAdmin: %s\nTanggal dibanned: %s\nReason: %s\nDurasi Banned: Permanent\n\nMerasa tidak bersalah terkena banned? Appeal di "YELLOW"discord.gg/HopePride", BannedName, banIP, PlayerName, ReturnDate(banDate), Reason);
+				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Banned", lstr, "Quit", "");
 			}
 			else
 			{
 				PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
 				new lstr[512];
-				format(lstr, sizeof(lstr), ""WHITE"Anda dibanned dari server!\n\nInformasi:\nNama: %s\nIP: %s\nAdmin: %s\nTanggal dibanned: %s\nReason: %s\nDurasi Banned: %s\n\nMerasa tidak bersalah terkena banned? Appeal di "YELLOW"discord.gg/Nexora", BannedName, banIP, PlayerName, ReturnDate(banDate), Reason, ReturnTimelapse(gettime(), banTime_Int));
-				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Banned", lstr, "Quit", "");
+				format(lstr, sizeof(lstr), ""WHITE"Anda dibanned dari server!\n\nInformasi:\nNama: %s\nIP: %s\nAdmin: %s\nTanggal dibanned: %s\nReason: %s\nDurasi Banned: %s\n\nMerasa tidak bersalah terkena banned? Appeal di "YELLOW"discord.gg/HopePride", BannedName, banIP, PlayerName, ReturnDate(banDate), Reason, ReturnTimelapse(gettime(), banTime_Int));
+				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Banned", lstr, "Quit", "");
 			}
 			KickEx(playerid);
   		}
@@ -327,7 +327,7 @@ public InsertPlayerName(playerid, name[])
 	new query[145];
 	if(cache_num_rows() > 0)
 	{
-        Dialog_Show(playerid, MakeNewChar, DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Pembuatan Karakter", ""RED"ERROR: "WHITE"Nama sudah digunakan!\nMohon masukkan kembali\n\nCth: Udin_Ahmad, Jefri_Sianturi", "Input", "Kembali");
+        Dialog_Show(playerid, MakeNewChar, DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Pembuatan Karakter", ""RED"ERROR: "WHITE"Nama sudah digunakan!\nMohon masukkan kembali\n\nCth: Udin_Ahmad, Jefri_Sianturi", "Input", "Kembali");
 	}
 	else
 	{
@@ -348,7 +348,7 @@ public InsertPlayerName(playerid, const name[])
 	if(cache_num_rows() > 0)
 	{
 		if(CharSelect_IsCreating(playerid)) return CharSelect_NameTaken(playerid);
-        Dialog_Show(playerid, "MakeNewChar", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Pembuatan Karakter", ""RED"Error: "WHITE"Nama sudah digunakan!\nMohon masukkan kembali\n\nCth: Udin_Ahmad, Jefri_Sianturi", "Input", "Kembali");
+        Dialog_Show(playerid, "MakeNewChar", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Pembuatan Karakter", ""RED"Error: "WHITE"Nama sudah digunakan!\nMohon masukkan kembali\n\nCth: Udin_Ahmad, Jefri_Sianturi", "Input", "Kembali");
 	}
 	else
 	{
@@ -599,7 +599,7 @@ public OnPlayerRegister(playerid)
 	else
 	{
 		SavePlayerRegister(playerid);
-		Dialog_Show(playerid, "NewCharAge", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Birthday", "Please insert the birthday with following format hh/bb/tttt cth: (25/08/2001)", "Input", "");
+		Dialog_Show(playerid, "NewCharAge", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Birthday", "Please insert the birthday with following format hh/bb/tttt cth: (25/08/2001)", "Input", "");
 	}
 
 	ShowItemBox(playerid, "Cash", sprintf("Received $%sx", FormatMoney(AccountData[playerid][pMoney])), 1212, 5);

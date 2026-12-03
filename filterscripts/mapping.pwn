@@ -95,7 +95,7 @@ public OnPlayerConnect(playerid)
 	RemoveShowroomBuilding(playerid);
 	RemoveBoxingBuilding(playerid);
 
-	RemoveNexoraSignBuilding(playerid);
+	RemoveHopePrideSignBuilding(playerid);
 	RemoveBaliVibesBuilding(playerid);
 	RemoveCaffeBuilding(playerid);
 	RemoveBuildingHouseExt(playerid);
@@ -255,7 +255,7 @@ public OnFilterScriptInit()
 	CreateShowroomExt();
 	CreateBandaraExt();
 
-	CreateNexoraSignExt();
+	CreateHopePrideSignExt();
 	CreateBaliVibesExt();
 	CreateKonserExt();
 

@@ -786,7 +786,7 @@ YCMD:box(playerid, params[], help)
 
 	AccountData[playerid][pTempVehIterID] = carid;
 	AccountData[playerid][pMenuShowed] = true;
-	Dialog_Show(playerid, "BoxStorage", DIALOG_STYLE_LIST, sprintf("Box Motor "YELLOW"%s "Nexora"- %s", GetVehicleModelName(PlayerVehicle[carid][pVehModelID]), PlayerVehicle[carid][pVehPlate]), "Simpan Barang\nAmbil Barang", "Pilih", "Batal");
+	Dialog_Show(playerid, "BoxStorage", DIALOG_STYLE_LIST, sprintf("Box Motor "YELLOW"%s "HopePride"- %s", GetVehicleModelName(PlayerVehicle[carid][pVehModelID]), PlayerVehicle[carid][pVehPlate]), "Simpan Barang\nAmbil Barang", "Pilih", "Batal");
 	return 1;
 }
 
@@ -879,12 +879,12 @@ Dialog:BoxStorage(playerid, response, listitem, inputtext[])
 
 			if(count == 0)
 			{
-				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, sprintf("Box Motor "YELLOW"%s "Nexora"- %s", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]),
+				Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, sprintf("Box Motor "YELLOW"%s "HopePride"- %s", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]),
 				"Anda tidak memiliki barang yang dapat disimpan!", "Tutup", "");
 			}
 			else
 			{
-				Dialog_Show(playerid, "VehicleStorageDeposit", DIALOG_STYLE_TABLIST_HEADERS, sprintf("Box Motor "YELLOW"%s "Nexora"- %s", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]), string, "Pilih", "Batal");
+				Dialog_Show(playerid, "VehicleStorageDeposit", DIALOG_STYLE_TABLIST_HEADERS, sprintf("Box Motor "YELLOW"%s "HopePride"- %s", GetVehicleModelName(PlayerVehicle[vehid][pVehModelID]), PlayerVehicle[vehid][pVehPlate]), string, "Pilih", "Batal");
 			}
 		}
 		case 1:

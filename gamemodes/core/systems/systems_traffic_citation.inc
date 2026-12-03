@@ -261,7 +261,7 @@ CreateTrafficTicketTD()
 	TextDrawFont(TktG[TKT_G_BRAND], 2);
 	TextDrawSetProportional(TktG[TKT_G_BRAND], 1);
 
-	TktG[TKT_G_BRAND_SUB] = TextDrawCreate(112.000, 68.000, "TRAFFIC DIVISION  |  NEXORA ROLEPLAY");
+	TktG[TKT_G_BRAND_SUB] = TextDrawCreate(112.000, 68.000, "TRAFFIC DIVISION  |  HOPEPRIDE ROLEPLAY");
 	TextDrawLetterSize(TktG[TKT_G_BRAND_SUB], 0.085, 0.550);
 	TextDrawAlignment(TktG[TKT_G_BRAND_SUB], 1);
 	TextDrawColor(TktG[TKT_G_BRAND_SUB], TKT_C_BLUE);
@@ -1243,7 +1243,7 @@ Tkt_ShowList(playerid)
 		strcat(str, line, sizeof(str));
 	}
 
-	Dialog_Show(playerid, "TktMyList", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Surat Tilang", str, "Lihat", "Tutup");
+	Dialog_Show(playerid, "TktMyList", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Surat Tilang", str, "Lihat", "Tutup");
 	return 1;
 }
 
@@ -1368,7 +1368,7 @@ YCMD:tilang(playerid, params[], help)
 	}
 
 	if(AccountData[playerid][pFaction] != FACTION_LSPD)
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian Nexora!");
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Kepolisian HopePride!");
 
 	if(!AccountData[playerid][pOnDuty])
 		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda harus on duty terlebih dahulu!");
@@ -1403,7 +1403,7 @@ YCMD:tilang(playerid, params[], help)
 	GetPlayerPos(targetid, x, y, z);
 	strcopy(pTktLocation[playerid], GetLocation(x, y, z), 32);
 
-	Dialog_Show(playerid, "TktViolation", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Traffic Citation",
+	Dialog_Show(playerid, "TktViolation", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Traffic Citation",
 		"Speeding (TRF-001) - suggested $5,000\n\
 		Illegal Parking (TRF-002) - suggested $2,500\n\
 		Running Red Light (TRF-003) - suggested $3,500\n\
@@ -1458,7 +1458,7 @@ Dialog:TktViolation(playerid, response, listitem, inputtext[])
 
 	format(money, sizeof(money), "$%s", FormatMoney(pTktFine[playerid]));
 	format(info, sizeof(info), "Pelanggaran: %s (%s)\nDenda disarankan: %s\n\nMasukkan nominal denda dalam dollar (tanpa titik atau koma):", pTktViolation[playerid], pTktCode[playerid], money);
-	Dialog_Show(playerid, "TktFine", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Fine Amount", info, "Input", "Cancel");
+	Dialog_Show(playerid, "TktFine", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Fine Amount", info, "Input", "Cancel");
 	return 1;
 }
 
@@ -1472,14 +1472,14 @@ Dialog:TktFine(playerid, response, listitem, inputtext[])
 	new amount;
 	if(sscanf(inputtext, "d", amount) || amount < 1 || amount > 1000000)
 	{
-		Dialog_Show(playerid, "TktFine", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Fine Amount",
+		Dialog_Show(playerid, "TktFine", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Fine Amount",
 			"Error: Nominal denda tidak valid!\nMasukkan nominal antara $1 - $1,000,000 (tanpa titik atau koma):", "Input", "Cancel");
 		return 1;
 	}
 
 	pTktFine[playerid] = amount;
 
-	Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Violation Reason",
+	Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Violation Reason",
 		"Masukkan alasan / kronologi pelanggaran:\n(Maksimal 110 karakter)", "Input", "Cancel");
 	return 1;
 }
@@ -1493,14 +1493,14 @@ Dialog:TktReason(playerid, response, listitem, inputtext[])
 
 	if(isnull(inputtext) || strlen(inputtext) < 3)
 	{
-		Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Violation Reason",
+		Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Violation Reason",
 			"Error: Alasan tidak boleh kosong!\nMasukkan alasan / kronologi pelanggaran:", "Input", "Cancel");
 		return 1;
 	}
 
 	if(strlen(inputtext) > 110)
 	{
-		Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Violation Reason",
+		Dialog_Show(playerid, "TktReason", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Violation Reason",
 			"Error: Alasan terlalu panjang (maksimal 110 karakter)!\nMasukkan kembali alasan / kronologi pelanggaran:", "Input", "Cancel");
 		return 1;
 	}

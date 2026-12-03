@@ -385,7 +385,7 @@ CreateWargaBaruTD()
     TextDrawFont(WARGABARU[37], 4);
     TextDrawSetProportional(WARGABARU[37], 1);
 
-    WARGABARU[38] = TextDrawCreate(519.839, 389.468, "NEXORA ROLEPLAY");
+    WARGABARU[38] = TextDrawCreate(519.839, 389.468, "HOPEPRIDE ROLEPLAY");
     TextDrawLetterSize(WARGABARU[38], 0.1193, 0.5630);
     TextDrawTextSize(WARGABARU[38], 1280.000, 1280.000);
     TextDrawAlignment(WARGABARU[38], 3);

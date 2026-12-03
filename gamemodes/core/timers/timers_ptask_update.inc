@@ -279,7 +279,7 @@ ptask PlayerVehicleUpdate[1000](playerid)
 
                     ResetAllRaceCP(playerid);
 
-                    ShowFivemNotify(playerid, "Nexora Roleplay~n~CAR STEAL", "Kendaraan carsteal telah hancur, misi dinyatakan gagal!", "hud:radar_qmark", 25);
+                    ShowFivemNotify(playerid, "HopePride Roleplay~n~CAR STEAL", "Kendaraan carsteal telah hancur, misi dinyatakan gagal!", "hud:radar_qmark", 25);
                 }
             }
 
@@ -695,17 +695,17 @@ ptask UpdatePlayerPaycheck[900000](playerid)
             //     case 0, 1:
             //     {
             //         AccountData[playerid][pSlipSalary] += 2015;
-            //         ShowFivemNotify(playerid, "Nexora Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah Nexora senilai ~g~$20.15", "hud:radar_cash", 11);
+            //         ShowFivemNotify(playerid, "HopePride Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah HopePride senilai ~g~$20.15", "hud:radar_cash", 11);
             //     }
             //     case 2:
             //     {
             //         AccountData[playerid][pSlipSalary] += (2015*2);
-            //         ShowFivemNotify(playerid, "Nexora Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah Nexora senilai ~g~$40.30", "hud:radar_cash", 11);
+            //         ShowFivemNotify(playerid, "HopePride Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah HopePride senilai ~g~$40.30", "hud:radar_cash", 11);
             //     }
             //     case 3:
             //     {
             //         AccountData[playerid][pSlipSalary] += (2015*3);
-            //         ShowFivemNotify(playerid, "Nexora Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah Nexora senilai ~g~$60.45", "hud:radar_cash", 11);
+            //         ShowFivemNotify(playerid, "HopePride Roleplay~n~TUNJANGAN", "Anda telah menerima tunjangan dari Pemerintah HopePride senilai ~g~$60.45", "hud:radar_cash", 11);
             //     }
             // }
 
@@ -2418,7 +2418,7 @@ ptask UpdateTimeActivity2[1000](playerid)
                 pDrugSellChosen[playerid] = random(sizeof(g_DrugsSellActorPos));
 			    pDrugSellActor[playerid] = CreateDynamicActor(randskin, g_DrugsSellActorPos[pDrugSellChosen[playerid]][0], g_DrugsSellActorPos[pDrugSellChosen[playerid]][1], g_DrugsSellActorPos[pDrugSellChosen[playerid]][2], g_DrugsSellActorPos[pDrugSellChosen[playerid]][3], 1, 100.0, 0, 0, -1, 300.00, -1, 0);
 			    pDrugSellIcon[playerid] = CreateDynamicMapIcon(g_DrugsSellActorPos[pDrugSellChosen[playerid]][0], g_DrugsSellActorPos[pDrugSellChosen[playerid]][1], g_DrugsSellActorPos[pDrugSellChosen[playerid]][2], 23, -1, 0, 0, playerid, 155.55, MAPICON_LOCAL, -1, 0);
-			    pDrugSellLabel[playerid] = CreateDynamic3DTextLabel("[Y] "WHITE"Jual", Y_Nexora, g_DrugsSellActorPos[pDrugSellChosen[playerid]][0], g_DrugsSellActorPos[pDrugSellChosen[playerid]][1], g_DrugsSellActorPos[pDrugSellChosen[playerid]][2]+0.85, 30.00, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 0, 0, playerid, 30.00, -1, 0);
+			    pDrugSellLabel[playerid] = CreateDynamic3DTextLabel("[Y] "WHITE"Jual", Y_HopePride, g_DrugsSellActorPos[pDrugSellChosen[playerid]][0], g_DrugsSellActorPos[pDrugSellChosen[playerid]][1], g_DrugsSellActorPos[pDrugSellChosen[playerid]][2]+0.85, 30.00, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 0, 0, 0, playerid, 30.00, -1, 0);
             }
         }
         else
@@ -8939,7 +8939,7 @@ ptask OnPlayerFallFromInterior[1000](playerid)
 		{
             AccountData[playerid][pIsFallFromInterior] = true;
             TogglePlayerControllable(playerid, false);
-            Dialog_Show(playerid, "InteriorFall", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Fall from Interior", 
+            Dialog_Show(playerid, "InteriorFall", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Fall from Interior", 
             ""ORANGE"Sistem kami mendeteksi bahwa karakter anda dalam masalah, yaitu terjatuh dari map.\n\
             Kami akan mencoba untuk mengembalikan ke posisi yang benar. Mohon pilih salah satu dari pilihan berikut\n\
             untuk menyelesaikan masalah yang anda alami, interior artinya karakter akan dikembalikan ke dalam map/bangunan\n\

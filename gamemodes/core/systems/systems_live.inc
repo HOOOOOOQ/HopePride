@@ -111,7 +111,7 @@ YCMD:live(playerid, params[], help)
 	if(!AccountData[playerid][IsLoggedIn] || !AccountData[playerid][pSpawned])
 		return 1;
 
-	Dialog_Show(playerid, "LivePlatform", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Live Streaming",
+	Dialog_Show(playerid, "LivePlatform", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Live Streaming",
 		"YouTube\nTikTok", "Pilih", "Batal");
 	return 1;
 }
@@ -131,7 +131,7 @@ Dialog:LivePlatform(playerid, response, listitem, inputtext[])
 		(LivePlatform[playerid] == LIVE_PLATFORM_YOUTUBE) ? ("YouTube") : ("TikTok"),
 		(LivePlatform[playerid] == LIVE_PLATFORM_YOUTUBE) ? ("YouTube") : ("TikTok"));
 
-	Dialog_Show(playerid, "LiveName", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Live Streaming", caption, "Mulai Live", "Batal");
+	Dialog_Show(playerid, "LiveName", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Live Streaming", caption, "Mulai Live", "Batal");
 	return 1;
 }
 

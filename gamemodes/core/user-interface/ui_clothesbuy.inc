@@ -209,7 +209,7 @@ ShowClothesTD(playerid)
     {
         TextDrawShowForPlayer(playerid, ClothesTD[x]);
     }
-    SelectTextDraw(playerid, Y_Nexora);
+    SelectTextDraw(playerid, Y_HopePride);
 }
 
 HideClothesTD(playerid)

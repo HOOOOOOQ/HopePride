@@ -1316,7 +1316,7 @@ YCMD:medreport(playerid, params[], help)
 	}
 
 	if(AccountData[playerid][pFaction] != FACTION_LSFD)
-		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Paramedis Nexora!");
+		return ShowTDN(playerid, NOTIFICATION_ERROR, "Anda bukan bagian dari Paramedis HopePride!");
 
 	if(help)
 	{
@@ -1340,7 +1340,7 @@ YCMD:medreport(playerid, params[], help)
 
 	pMedRpTarget[playerid] = targetid;
 
-	Dialog_Show(playerid, "MedRpCondition", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Medical Examination",
+	Dialog_Show(playerid, "MedRpCondition", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Medical Examination",
 		"Stable\nNeeds Treatment\nCritical\nUnder Observation", "Pilih", "Batal");
 	return 1;
 }
@@ -1354,7 +1354,7 @@ Dialog:MedRpCondition(playerid, response, listitem, inputtext[])
 
 	strcopy(pMedRpCond[playerid], inputtext);
 
-	Dialog_Show(playerid, "MedRpStatus", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Medical Examination",
+	Dialog_Show(playerid, "MedRpStatus", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Medical Examination",
 		"Healthy\nMinor Injury\nInjured\nRequires Hospitalization", "Pilih", "Batal");
 	return 1;
 }
@@ -1368,7 +1368,7 @@ Dialog:MedRpStatus(playerid, response, listitem, inputtext[])
 
 	strcopy(pMedRpStatus[playerid], inputtext);
 
-	Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Diagnosis",
+	Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Diagnosis",
 		"Masukkan hasil diagnosis / temuan pemeriksaan pasien:\n(Maksimal 110 karakter)", "Input", "Batal");
 	return 1;
 }
@@ -1382,14 +1382,14 @@ Dialog:MedRpDiagnosis(playerid, response, listitem, inputtext[])
 
 	if(isnull(inputtext) || strlen(inputtext) < 3)
 	{
-		Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Diagnosis",
+		Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Diagnosis",
 			"Error: Diagnosis tidak boleh kosong!\nMasukkan hasil diagnosis / temuan pemeriksaan pasien:", "Input", "Batal");
 		return 1;
 	}
 
 	if(strlen(inputtext) > 110)
 	{
-		Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Diagnosis",
+		Dialog_Show(playerid, "MedRpDiagnosis", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Diagnosis",
 			"Error: Diagnosis terlalu panjang (maksimal 110 karakter)!\nMasukkan kembali hasil diagnosis:", "Input", "Batal");
 		return 1;
 	}
@@ -1398,7 +1398,7 @@ Dialog:MedRpDiagnosis(playerid, response, listitem, inputtext[])
 
 	new info[256];
 	format(info, sizeof(info), "Diagnosis: %s\n\nMasukkan tindakan / rekomendasi penanganan:\n(Maksimal 110 karakter)", pMedRpDiag[playerid]);
-	Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Treatment", info, "Input", "Batal");
+	Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Treatment", info, "Input", "Batal");
 	return 1;
 }
 
@@ -1411,14 +1411,14 @@ Dialog:MedRpTreatmentInput(playerid, response, listitem, inputtext[])
 
 	if(isnull(inputtext) || strlen(inputtext) < 3)
 	{
-		Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Treatment",
+		Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Treatment",
 			"Error: Tindakan tidak boleh kosong!\nMasukkan tindakan / rekomendasi penanganan:", "Input", "Batal");
 		return 1;
 	}
 
 	if(strlen(inputtext) > 110)
 	{
-		Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Treatment",
+		Dialog_Show(playerid, "MedRpTreatmentInput", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Treatment",
 			"Error: Tindakan terlalu panjang (maksimal 110 karakter)!\nMasukkan kembali tindakan / rekomendasi:", "Input", "Batal");
 		return 1;
 	}
@@ -1435,7 +1435,7 @@ Dialog:MedRpTreatmentInput(playerid, response, listitem, inputtext[])
 	PlayerPlaySound(targetid, 1057, 0.0, 0.0, 0.0);
 
 	ShowTDN(playerid, NOTIFICATION_SUCCESS, "Surat laporan pemeriksaan berhasil dibuat.");
-	ShowTDN(targetid, NOTIFICATION_INFO, "Anda menerima surat laporan pemeriksaan dari Paramedis Nexora.");
+	ShowTDN(targetid, NOTIFICATION_INFO, "Anda menerima surat laporan pemeriksaan dari Paramedis HopePride.");
 
 	SendClientMessage(playerid, 0x37D6E8FF, "Surat terbuka. Ketik /medreport untuk menutup surat.");
 	SendClientMessage(targetid, 0x37D6E8FF, "Surat terbuka. Ketik /medreport untuk menutup surat.");

@@ -16,12 +16,12 @@ module.exports = {
      */
     run: async (client, interaction) => {
         const msgEmbed = new EmbedBuilder()
-            .setTitle("Noroshi Panel Account")
+            .setTitle("HopePride Panel Account")
             .setThumbnail(def.icon.thumbnail)
             .setImage(def.icon.image)
-            .setDescription(`:information_source: Di channel ini, kamu bisa mengatur akun UCP kamu. Berikut beberapa fitur yang tersedia:\n\n**__📮 Create UCP__**\n Tombol ini digunakan untuk mengambil Tiket (membuat akun UCP). Sebelum bermain di Noroshi Roleplay, kamu harus memiliki Tiket ini.\n\n**__🕵️ Cek UCP__**\n Kamu bisa melihat status Tiketmu, apakah sudah terverifikasi atau belum. Kamu juga bisa melihat kode verifikasi jika belum menerima DM dari BOT.\n\n**__🧑‍💼 Profil Karakter__**\n Lihat profil karakter in-game kamu (level, uang, bank, pekerjaan, faction, family, VIP, warning, dan terakhir login) langsung dari Discord.\n\n**__♻️ Reff UCP__**\n Jika sudah mengambil Tiket tetapi tidak mendapatkan role <@&${def.idrole.ucp}>, gunakan tombol ini. Juga gunakan ini jika kamu keluar dari Discord Noroshi dan ingin kembali bermain, untuk mengambil kembali role <@&${def.idrole.ucp}>!\n\n**__❓ Reset Password__**\nTombol ini digunakan ketika kamu lupa password kamu dan ingin segera mereset password kamu`)
+            .setDescription(`:information_source: Di channel ini, kamu bisa mengatur akun UCP kamu. Berikut beberapa fitur yang tersedia:\n\n**__📮 Create UCP__**\n Tombol ini digunakan untuk mengambil Tiket (membuat akun UCP). Sebelum bermain di HopePride Roleplay, kamu harus memiliki Tiket ini.\n\n**__🕵️ Cek UCP__**\n Kamu bisa melihat status Tiketmu, apakah sudah terverifikasi atau belum. Kamu juga bisa melihat kode verifikasi jika belum menerima DM dari BOT.\n\n**__🧑‍💼 Profil Karakter__**\n Lihat profil karakter in-game kamu (level, uang, bank, pekerjaan, faction, family, VIP, warning, dan terakhir login) langsung dari Discord.\n\n**__♻️ Reff UCP__**\n Jika sudah mengambil Tiket tetapi tidak mendapatkan role <@&${def.idrole.ucp}>, gunakan tombol ini. Juga gunakan ini jika kamu keluar dari Discord HopePride dan ingin kembali bermain, untuk mengambil kembali role <@&${def.idrole.ucp}>!\n\n**__❓ Reset Password__**\nTombol ini digunakan ketika kamu lupa password kamu dan ingin segera mereset password kamu`)
             .setColor('Grey')
-            .setFooter({ text: "Copyright (c) 2026 Nexora Roleplay (All rights reserved).", iconURL: def.icon.thumbnail })
+            .setFooter({ text: "Copyright (c) 2026 HopePride Roleplay (All rights reserved).", iconURL: def.icon.thumbnail })
             .setTimestamp();
 
         const buttons = new ActionRowBuilder()

@@ -489,12 +489,12 @@ static CharSelect_ShowNameDialog(playerid)
     else
         strcopy(current, "-", sizeof(current));
     format(info, sizeof(info), "Nama saat ini: %s\n\nGunakan format Nama_Nama dengan huruf kapital di awal.\nContoh: Udin_Ahmad, Jefri_Sianturi", current);
-    return Dialog_Show(playerid, "CharSelectName", DIALOG_STYLE_INPUT, "Nexora Roleplay - Full Name", info, "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectName", DIALOG_STYLE_INPUT, "HopePride Roleplay - Full Name", info, "Simpan", "Batal");
 }
 
 static CharSelect_ShowBirthdayDialog(playerid)
 {
-    return Dialog_Show(playerid, "CharSelectBirthday", DIALOG_STYLE_INPUT, "Nexora Roleplay - Date of Birth", "Masukkan tanggal lahir dengan format DD/MM/YYYY.\nContoh: 25/08/2001", "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectBirthday", DIALOG_STYLE_INPUT, "HopePride Roleplay - Date of Birth", "Masukkan tanggal lahir dengan format DD/MM/YYYY.\nContoh: 25/08/2001", "Simpan", "Batal");
 }
 
 static CharSelect_ShowOriginDialog(playerid)
@@ -502,26 +502,26 @@ static CharSelect_ShowOriginDialog(playerid)
     static list[4096];
     list[0] = EOS;
     for(new i; i < sizeof(_g_originName); i++) format(list, sizeof(list), "%s%s\n", list, _g_originName[i]);
-    return Dialog_Show(playerid, "CharSelectOrigin", DIALOG_STYLE_LIST, "Nexora Roleplay - Ethnicity", list, "Pilih", "Batal");
+    return Dialog_Show(playerid, "CharSelectOrigin", DIALOG_STYLE_LIST, "HopePride Roleplay - Ethnicity", list, "Pilih", "Batal");
 }
 
 static CharSelect_ShowHairDialog(playerid)
 {
     static info[192];
     format(info, sizeof(info), "Gaya rambut saat ini: %s\n\nMasukkan nama gaya rambut, maksimal 31 karakter.", CharSelectDraft[playerid][CharDraftHair]);
-    return Dialog_Show(playerid, "CharSelectHair", DIALOG_STYLE_INPUT, "Nexora Roleplay - Hair Style", info, "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectHair", DIALOG_STYLE_INPUT, "HopePride Roleplay - Hair Style", info, "Simpan", "Batal");
 }
 
 static CharSelect_ShowPantsDialog(playerid)
 {
     static info[192];
     format(info, sizeof(info), "Warna celana saat ini: %s\n\nMasukkan nama warna, maksimal 31 karakter.", CharSelectDraft[playerid][CharDraftPants]);
-    return Dialog_Show(playerid, "CharSelectPants", DIALOG_STYLE_INPUT, "Nexora Roleplay - Pants Color", info, "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectPants", DIALOG_STYLE_INPUT, "HopePride Roleplay - Pants Color", info, "Simpan", "Batal");
 }
 
 static CharSelect_ShowHeightDialog(playerid)
 {
-    return Dialog_Show(playerid, "CharSelectHeight", DIALOG_STYLE_INPUT, "Nexora Roleplay - Height", "Masukkan tinggi badan dalam cm.\nRentang yang diizinkan: 140 - 200 cm.", "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectHeight", DIALOG_STYLE_INPUT, "HopePride Roleplay - Height", "Masukkan tinggi badan dalam cm.\nRentang yang diizinkan: 140 - 200 cm.", "Simpan", "Batal");
 }
 
 static CharSelect_ShowDescDialog(playerid)
@@ -532,7 +532,7 @@ static CharSelect_ShowDescDialog(playerid)
     else
         strcopy(current, "-", sizeof(current));
     format(info, sizeof(info), "Deskripsi saat ini: %s\n\nMasukkan deskripsi fisik, 3 - 128 karakter.", current);
-    return Dialog_Show(playerid, "CharSelectDescription", DIALOG_STYLE_INPUT, "Nexora Roleplay - Description", info, "Simpan", "Batal");
+    return Dialog_Show(playerid, "CharSelectDescription", DIALOG_STYLE_INPUT, "HopePride Roleplay - Description", info, "Simpan", "Batal");
 }
 
 Dialog:CharSelectName(playerid, response, listitem, inputtext[])
@@ -804,7 +804,7 @@ public CharSelect_OnProfileSaved(playerid)
     SetPlayerCameraLookAt(playerid, 523.445556, -1929.099853, 0.045935);
     InterpolateCameraPos(playerid, 642.535644, -2237.217285, 143.806137, 523.445556, -1929.099853, 143.806137, 50000, CAMERA_MOVE);
 
-    Dialog_Show(playerid, "SelectionRegSpawn", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Pilih Lokasi Spawn",
+    Dialog_Show(playerid, "SelectionRegSpawn", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Pilih Lokasi Spawn",
         "Titik spawn\tDetail\tLokasi\nLos Santos International Airport\tAnda spawn di bandara\tLos Santos (LS)", "Pilih", "");
     return 1;
 }

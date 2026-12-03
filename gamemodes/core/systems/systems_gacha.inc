@@ -616,7 +616,7 @@ CreateUiGacha(playerid)
     PlayerTextDrawFont(playerid, GachaNSRP[playerid][17], 1);
     PlayerTextDrawSetProportional(playerid, GachaNSRP[playerid][17], 1);
 
-    GachaNSRP[playerid][18] = CreatePlayerTextDraw(playerid, 322.000, 125.000, "Nexora GACHA");
+    GachaNSRP[playerid][18] = CreatePlayerTextDraw(playerid, 322.000, 125.000, "HopePride GACHA");
     PlayerTextDrawLetterSize(playerid, GachaNSRP[playerid][18], 0.219, 1.299);
     PlayerTextDrawAlignment(playerid, GachaNSRP[playerid][18], 2);
     PlayerTextDrawColor(playerid, GachaNSRP[playerid][18], -1);

@@ -24,13 +24,13 @@ module.exports = {
                 }
 
                 if (!results || results.length < 1) {
-                    return IntError(interaction, ":x: **ERROR**\nAnda belum pernah mengambil tiket di Nexora Roleplay.");
+                    return IntError(interaction, ":x: **ERROR**\nAnda belum pernah mengambil tiket di HopePride Roleplay.");
                 }
 
                 const data = results[0];
 
                 const msgEmbed = new EmbedBuilder()
-                    .setAuthor({ name: "PEMULIHAN AKUN | Nexora ROLEPLAY" })
+                    .setAuthor({ name: "PEMULIHAN AKUN | HopePride ROLEPLAY" })
                     .setDescription(`:warning: **Peringatan!**\nAnda telah meminta reset password.\n\n**Kode Pemulihan**\n\`\`\`${randCode}\`\`\`\nMasuklah ke server dan gunakan kode ini untuk membuat password baru.`)
                     .setColor('Green')
                     .setFooter({ text: interaction.guild.name })
@@ -49,7 +49,7 @@ module.exports = {
                 await g_SQL.query(`UPDATE whitelists SET password = '' WHERE ucp = '${data.ucp}'`);
                 await g_SQL.query(`UPDATE whitelists SET verify = '${randCode}' WHERE discordid = '${userId}'`);
 
-                return IntSucces(interaction, "**PEMULIHAN AKUN | Nexora ROLEPLAY**\n:white_check_mark: Berhasil! Kode pemulihan telah dikirim ke DM Anda.");
+                return IntSucces(interaction, "**PEMULIHAN AKUN | HopePride ROLEPLAY**\n:white_check_mark: Berhasil! Kode pemulihan telah dikirim ke DM Anda.");
             });
 
         } catch (error) {

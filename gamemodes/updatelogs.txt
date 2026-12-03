@@ -1,4 +1,4 @@
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
 [+] Add Admin Trial Volunteer (akses di /ahelp)
@@ -34,7 +34,7 @@
 
 
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
 [+] Add UI TextDraw Handphone Twitter Login
@@ -48,7 +48,7 @@
 [~] Change Ui TextDraw Handphone Bagian Aplikasi Mbanking
 [~] Change Mappingan Exterior Benny
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 **#__ADD__**
 `[+]` Add Textdraw UI Spotify — tampilan baru
@@ -66,7 +66,7 @@
 `[~]` Change label "Warga" menjadi "Rakyat" saat berhasil membuat akun UCP
 
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
 [+] Add Phone Kontak UI new
@@ -87,7 +87,7 @@
 [!] Fix Helper & vlounter bisa dengan bebas mengunakan jetpack tanpa harus dikick Bot
 
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 #__ADD__
 [+] Add fitur ticket untuk bot Discord
@@ -114,7 +114,7 @@
 [~] Improve skin karakter baru diperbarui menjadi Skin ID 2
 
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
 **[+] Dynamic Job Sawit**
@@ -135,7 +135,7 @@
 **[~] Command `/veh`, `/givemoney`, `/givemoneyall`, `/setmoney`**
 - Akses command dibatasi khusus untuk **Admin Level 5** ke atas
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __CHANGE__
 [~] Change skin female saat pertama kali regis menjadi skinid 193
@@ -148,7 +148,7 @@
 [-] Remove Command `/stopeating` berhenti makan
 [-] Remove command `/stopdrinking` berhenti minum
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
 [+] Add Mapping eksterior area Chicago ditambahkan
@@ -165,10 +165,10 @@
 # __REMOVE__ 
 [-] Remove Faction Bintang Kejora (Restoran Ganton) telah dihapus
 
-# **Nexora ROLEPLAY — UPDATE LOGS**
+# **HopePride ROLEPLAY — UPDATE LOGS**
 
 # __ADD__
-[+] Add command `/setskinex` only khusus client Nexoras!
+[+] Add command `/setskinex` only khusus client HopePrides!
 
 # __REMOVE__
 [-] Remove lagu pada saat onplayerconnect

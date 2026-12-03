@@ -63,7 +63,7 @@ static Cctv_ShowManager(playerid)
         strcat(string, line, sizeof(string));
     }
 
-    Dialog_Show(playerid, "CctvManage", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Manajemen CCTV", string, "Pilih", "Tutup");
+    Dialog_Show(playerid, "CctvManage", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Manajemen CCTV", string, "Pilih", "Tutup");
     return 1;
 }
 
@@ -266,7 +266,7 @@ Dialog:CctvManage(playerid, response, listitem, inputtext[])
         if(CctvCount >= MAX_CCTV_CAMERAS)
             return ShowTDN(playerid, NOTIFICATION_ERROR, "Slot kamera CCTV sudah penuh!");
 
-        Dialog_Show(playerid, "CctvAddName", DIALOG_STYLE_INPUT, ""Nexora"CCTV "WHITE"- Tambah Kamera",
+        Dialog_Show(playerid, "CctvAddName", DIALOG_STYLE_INPUT, ""HopePride"CCTV "WHITE"- Tambah Kamera",
             "Masukkan nama kamera.\n\nBerdiri di titik tempat kamera dipasang dan hadapkan badan ke arah yang ingin direkam, lalu simpan.", "Tambah", "Batal");
         return 1;
     }
@@ -372,7 +372,7 @@ Dialog:CctvEdit(playerid, response, listitem, inputtext[])
             if(CctvData[idx][cctvID] <= 0)
                 return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamera bawaan tidak tersimpan di database. Tambahkan kamera baru untuk mengeditnya.");
 
-            Dialog_Show(playerid, "CctvRename", DIALOG_STYLE_INPUT, ""Nexora"CCTV "WHITE"- Ubah Nama",
+            Dialog_Show(playerid, "CctvRename", DIALOG_STYLE_INPUT, ""HopePride"CCTV "WHITE"- Ubah Nama",
                 "Masukkan nama baru untuk kamera ini:", "Simpan", "Batal");
         }
         case 1: // atur POV kamera (tinggi & arah)
@@ -402,7 +402,7 @@ Dialog:CctvEdit(playerid, response, listitem, inputtext[])
                 return ShowTDN(playerid, NOTIFICATION_ERROR, "Kamera bawaan tidak tersimpan di database.");
 
             CctvPendingID[playerid] = CctvData[idx][cctvID];
-            Dialog_Show(playerid, "CctvDeleteConfirm", DIALOG_STYLE_MSGBOX, ""Nexora"CCTV "WHITE"- Hapus Kamera",
+            Dialog_Show(playerid, "CctvDeleteConfirm", DIALOG_STYLE_MSGBOX, ""HopePride"CCTV "WHITE"- Hapus Kamera",
                 "Hapus kamera ini dari database? Tindakan ini tidak dapat dibatalkan.", "Hapus", "Batal");
         }
         default:

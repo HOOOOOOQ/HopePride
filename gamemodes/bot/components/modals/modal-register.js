@@ -24,7 +24,7 @@ module.exports = {
             if (row.length < 1) {
                 await g_SQL.query(`INSERT INTO whitelists SET ucp = '${inputName}', discordid = '${userid}', verify = '${randCode}'`);
                 const msgEmbed = new EmbedBuilder()
-                    .setAuthor({ name: "PENGAMBILAN TIKET UCP | Nexora ROLEPLAY", iconURL: def.icon.thumbnail })
+                    .setAuthor({ name: "PENGAMBILAN TIKET UCP | HopePride ROLEPLAY", iconURL: def.icon.thumbnail })
                     .setDescription(`Yang terhormat, **${inputName}**,\n\nPengambilan Tiket berhasil. Gunakan UCP untuk login ke dalam server! Masuklah ke dalam server dan masukkan kode verifikasi di bawah!\n\n**UCP**: ${inputName}\n\n**Kode Verifikasi**: ${randCode}\n\n**Waktu Pendaftaran**: <t:${Math.round(Date.now() / 1000)}:R>`)
                     .setColor('Green')
                     .setImage(def.icon.image)
@@ -39,7 +39,7 @@ module.exports = {
                 });
 
                 console.log(`[BOT]: User (${interaction.user.tag}) berhasil mendaftarkan akun UCP dengan nama (${inputName}) dan pin (${randCode})`);
-                IntSucces(interaction, `**PENGAMBILAN TIKET UCP | Nexora ROLEPLAY**\n:white_check_mark: **Berhasil!**\n\n> Pendaftaran akun UCP berhasil, silakan buka DM dari bot Nexora Roleplay!\n\n**#NexoraRoleplay**\n_~Menyatukan Semua~_`);
+                IntSucces(interaction, `**PENGAMBILAN TIKET UCP | HopePride ROLEPLAY**\n:white_check_mark: **Berhasil!**\n\n> Pendaftaran akun UCP berhasil, silakan buka DM dari bot HopePride Roleplay!\n\n**#HopePrideRoleplay**\n_~Menyatukan Semua~_`);
 
                 const rUCP = await interaction.guild.roles.cache.get(def.idrole.ucp);
 

@@ -243,7 +243,7 @@ Dialog:MenuAddContact(playerid, response, listitem, inputtext[])
     {
         case 0:
         {
-            Dialog_Show(playerid, "ContactAddName", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Add Contact", "Please insert the contact name that will be saved below:", "Input", "Kembali");
+            Dialog_Show(playerid, "ContactAddName", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Add Contact", "Please insert the contact name that will be saved below:", "Input", "Kembali");
         }
         case 1:
         {
@@ -263,10 +263,10 @@ Dialog:MenuAddContact(playerid, response, listitem, inputtext[])
             if(count == 0) 
             {
                 PlayerPlaySound(playerid, 5206, 0.0, 0.0, 0.0);
-                return Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Airdrop", "Tidak ada pemain terdekat!", "Tutup", "");
+                return Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Airdrop", "Tidak ada pemain terdekat!", "Tutup", "");
             }
 
-            Dialog_Show(playerid, "PhoneAirdrop", DIALOG_STYLE_TABLIST, ""Nexora"Nexora Roleplay "WHITE"- Airdrop", frmxt, "Pilih", "Batal");
+            Dialog_Show(playerid, "PhoneAirdrop", DIALOG_STYLE_TABLIST, ""HopePride"HopePride Roleplay "WHITE"- Airdrop", frmxt, "Pilih", "Batal");
         }
     }
     return 1;

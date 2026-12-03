@@ -305,11 +305,11 @@ HBECircle_Update(playerid)
 
 HBEStyle_Set(playerid, style)
 {
-	if(style != HBE_STYLE_DEFAULT && style != HBE_STYLE_CIRCLE && style != HBE_STYLE_AGUSSAMP && style != HBE_STYLE_NEXORA) return 0;
+	if(style != HBE_STYLE_DEFAULT && style != HBE_STYLE_CIRCLE && style != HBE_STYLE_AGUSSAMP && style != HBE_STYLE_HOPEPRIDE) return 0;
 
 	if(style == HBE_STYLE_CIRCLE) HBECircle_Ensure(playerid);
 	if(style == HBE_STYLE_AGUSSAMP) HBEA_Ensure(playerid);
-	if(style == HBE_STYLE_NEXORA) HBEN_Ensure(playerid);
+	if(style == HBE_STYLE_HOPEPRIDE) HBEN_Ensure(playerid);
 
 	for(new i; i < 20; i++)
 		TextDrawHideForPlayer(playerid, HBE[i]);
@@ -346,8 +346,8 @@ YCMD:hbe(playerid, params[], help)
 	if(!AccountData[playerid][IsLoggedIn])
 		return 1;
 
-	Dialog_Show(playerid, "HBEStyleMenu", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- Tampilan HBE",
-		"HBE bawaan server\nHBE circle bar\nHBE AgusSamp (panel mini)\nHBE Nexora", "Pilih", "Batal");
+	Dialog_Show(playerid, "HBEStyleMenu", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- Tampilan HBE",
+		"HBE bawaan server\nHBE circle bar\nHBE AgusSamp (panel mini)\nHBE HopePride", "Pilih", "Batal");
 	return 1;
 }
 
@@ -376,8 +376,8 @@ Dialog:HBEStyleMenu(playerid, response, listitem, inputtext[])
 		}
 		case 3:
 		{
-			HBEStyle_Set(playerid, HBE_STYLE_NEXORA);
-			ShowTDN(playerid, NOTIFICATION_SUCCESS, "Tampilan HBE diganti ke HBE Nexora.");
+			HBEStyle_Set(playerid, HBE_STYLE_HOPEPRIDE);
+			ShowTDN(playerid, NOTIFICATION_SUCCESS, "Tampilan HBE diganti ke HBE HopePride.");
 		}
 	}
 	return 1;

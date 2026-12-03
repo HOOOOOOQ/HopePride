@@ -1009,7 +1009,7 @@ public NextRoundPrepare(playerid)
     if(!AccountData[playerid][pSpawned]) return 1;
     if(!PlayerBlackJack[playerid][Seated]) return 1;
 
-    Dialog_Show(playerid, "BlackjackEnd", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Blackjack", "We have finished our round, would you like to continue?", "Continue", "Stand Out");
+    Dialog_Show(playerid, "BlackjackEnd", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Blackjack", "We have finished our round, would you like to continue?", "Continue", "Stand Out");
     return 1;
 }
 
@@ -3039,30 +3039,30 @@ hook OnPlayerClickTextDraw(playerid, Text:clickedid)
 {
     if(clickedid == BlackJackTD[3]) //hit
     {
-        Dialog_Show(playerid, "HittBJ", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Hit", "Apakah anda yakin ingin hit?", "Hit", "Batal");
+        Dialog_Show(playerid, "HittBJ", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Hit", "Apakah anda yakin ingin hit?", "Hit", "Batal");
     }
     else if(clickedid == BlackJackTD[4]) //stand
     {
         if(PlayerBlackJack[playerid][ForbiddenB2]) return 1;
         HidePlayerBlackJackTD(playerid);
 
-        Dialog_Show(playerid, "StandBJ", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Stand", "Apakah anda yakin ingin stand?", "Stand", "Batal");
+        Dialog_Show(playerid, "StandBJ", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Stand", "Apakah anda yakin ingin stand?", "Stand", "Batal");
     }
     else if(clickedid == BlackJackTD[5]) //double
     {   
-        Dialog_Show(playerid, "DoubleBJ", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Double", "Apakah anda yakin ingin double?", "Double", "Batal");
+        Dialog_Show(playerid, "DoubleBJ", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Double", "Apakah anda yakin ingin double?", "Double", "Batal");
     }
     else if(clickedid == BlackJackTD[6]) //insurance
     {
         if(PlayerBlackJack[playerid][InsuranceTaken]) return 1;
 
-        Dialog_Show(playerid, "InsuranceBJ", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Insurance", "Apakah anda yakin ingin membeli insurance?", "Insurance", "Batal");
+        Dialog_Show(playerid, "InsuranceBJ", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Insurance", "Apakah anda yakin ingin membeli insurance?", "Insurance", "Batal");
     }
     else if(clickedid == BlackJackTD[7]) //split
     {
         if(PlayerBlackJack[playerid][Splited]) return 1;
         
-        Dialog_Show(playerid, "SplitBJ", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Split", "Apakah anda yakin ingin split?", "Split", "Batal");
+        Dialog_Show(playerid, "SplitBJ", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Split", "Apakah anda yakin ingin split?", "Split", "Batal");
     }
     return 1;
 }
@@ -3699,32 +3699,32 @@ Dialog:BlackjackBet(playerid, response, listitem, inputtext[])
 
     if(isnull(inputtext))
     {
-        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "ERROR: You can't let this section empty!\nPlease place your bets:", "Place", "Batal");
+        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "ERROR: You can't let this section empty!\nPlease place your bets:", "Place", "Batal");
     }
 
     if(!IsNumericEx(inputtext))
     {
         PlayerPlayNearbySound(playerid, 5809);
-        Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "ERROR: You can only input numbers!\nPlease place your bets:", "Place", "Batal");
+        Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "ERROR: You can only input numbers!\nPlease place your bets:", "Place", "Batal");
         return 1;
     }
 
     if(strval(inputtext) < 1)
     {
         PlayerPlayNearbySound(playerid, 5809);
-        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "ERROR: Invalid ammount of bets!\nPlease place your bets:", "Place", "Batal");
+        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "ERROR: Invalid ammount of bets!\nPlease place your bets:", "Place", "Batal");
     }
 
     if(RoundNegativeToPositive(strval(inputtext)) > AccountData[playerid][pCasinoChip]) 
     {
         PlayerPlayNearbySound(playerid, 5823);
-        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "ERROR: Anda tidak memiliki cukup funds!\nPlease place your bets:", "Place", "Batal");
+        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "ERROR: Anda tidak memiliki cukup funds!\nPlease place your bets:", "Place", "Batal");
     }
 
     if(RoundNegativeToPositive(strval(inputtext)) > BlackJackTable[id][MaxBet] || RoundNegativeToPositive(strval(inputtext)) < BlackJackTable[id][MinBet]) 
     {
         PlayerPlayNearbySound(playerid, 5809);
-        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "ERROR: Your bet has more/less than the limit!\nPlease place your bets:", "Place", "Batal");
+        return Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "ERROR: Your bet has more/less than the limit!\nPlease place your bets:", "Place", "Batal");
     }
 
     PlayerBlackJack[playerid][Bet][0] = strval(inputtext);
@@ -3813,7 +3813,7 @@ Dialog:BlackjackEnd(playerid, response, listitem, inputtext[])
     TogglePlayerControllable(playerid, false);
 
     PlayerPlayNearbySound(playerid, 5810);
-    Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""Nexora"Nexora Roleplay "WHITE"- Your Bets", "Welcome to your table, please place your bets:", "Place", "Batal");
+    Dialog_Show(playerid, "BlackjackBet", DIALOG_STYLE_INPUT, ""HopePride"HopePride Roleplay "WHITE"- Your Bets", "Welcome to your table, please place your bets:", "Place", "Batal");
     return 1;
 }
 

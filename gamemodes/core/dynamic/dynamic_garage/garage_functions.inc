@@ -81,7 +81,7 @@ ShowAllGarageListGPS(playerid)
     }
     
     SetPVarInt(playerid, "GPSListType", 4);
-    Dialog_Show(playerid, "GPSBizList", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- GPS - Garasi Kota", garage_string, "Pilih", "Kembali");
+    Dialog_Show(playerid, "GPSBizList", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- GPS - Garasi Kota", garage_string, "Pilih", "Kembali");
     return 1;
 }
 

@@ -145,7 +145,7 @@ YCMD:checknetwork(playerid, params[], help)
 		;
 
 		GetNetworkStats(stats, sizeof(stats));
-		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""Nexora"Nexora Roleplay "WHITE"- Network Stats", stats, "Close", "");
+		Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_MSGBOX, ""HopePride"HopePride Roleplay "WHITE"- Network Stats", stats, "Close", "");
 	}
 	return 1;
 }
@@ -3036,7 +3036,7 @@ GetRankName(playerid)
         {
             format(rnnrt, sizeof(rnnrt), JayaAbadiRank[AccountData[playerid][pFactionRank]]);
         }
-		case FACTION_SRIMERSING: //+Nexora
+		case FACTION_SRIMERSING: //+HopePride
         {
             format(rnnrt, sizeof(rnnrt), PARVRank[AccountData[playerid][pFactionRank]]);
         }
@@ -4328,7 +4328,7 @@ ShowPlayerStats(playerid, targetid)
 	AccountData[targetid][pRegisterDate],
 	UCPRegisterDate[targetid]);
 
-	Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""Nexora"Nexora Roleplay "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]), spstr, "Tutup", "");
+	Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, sprintf(""HopePride"HopePride Roleplay "WHITE"- %s(%d) - (%s)", AccountData[targetid][pName], targetid, AccountData[targetid][pUCP]), spstr, "Tutup", "");
 }
 //---------------------------------//
 GetBodyPartName(partid) 
@@ -4812,9 +4812,9 @@ ConvertFloatColor(Float:value, defcolor)
 
 ShowPlayerSpawnSelection(playerid)
 {
-	Dialog_Show(playerid, "SpawnSelection", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Select Spawn", 
+	Dialog_Show(playerid, "SpawnSelection", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Select Spawn", 
 	"Titik spawn\tDetail\tLokasi\n\
-	Bandara Nexora\tAnda akan spawn di bandara\tLos Santos (LS)\n\
+	Bandara HopePride\tAnda akan spawn di bandara\tLos Santos (LS)\n\
 	"GRAY"Apartment\t"GRAY"Anda spawn di dalam apartment yang anda sewa\t"GRAY"-\n\
 	House\tAnda spawn di dalam rumah yang anda miliki\t-\n\
 	"GRAY"Faction Headquarter (HQ)\t"GRAY"Anda spawn di depan bangunan faction\t"GRAY"-\n\
@@ -5349,7 +5349,7 @@ Dialog:GPSBizList(playerid, response, listitem, inputtext[])
 {
     if(!response)
     {
-        Dialog_Show(playerid, "GPSMenu", DIALOG_STYLE_LIST, ""Nexora"Nexora Roleplay "WHITE"- GPS", 
+        Dialog_Show(playerid, "GPSMenu", DIALOG_STYLE_LIST, ""HopePride"HopePride Roleplay "WHITE"- GPS", 
         "Lokasi Umum\n\
         "GRAY"Lokasi Kerja\n\
         Lokasi Hobi\n\

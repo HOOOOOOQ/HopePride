@@ -405,7 +405,7 @@ Inventory_Show(playerid)
 
 	PlayerTextDrawShow(playerid, InventWeightTD[playerid][3]);
 
-	SelectTextDraw(playerid, Y_Nexora);
+	SelectTextDraw(playerid, Y_HopePride);
 	return 1;
 }
 

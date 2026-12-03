@@ -15,13 +15,13 @@ YCMD:dlog(playerid, params[], help)
             cache_get_value_name(x, "BodyPart", tempLogPart);
             format(lists, sizeof(lists), "%s%s\t%s\t%.2f - %s\n", lists, tempLogDate, tempLogWeapon, tempLogDamage, tempLogPart);
         }
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Damage Log", 
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Damage Log", 
         lists, "Tutup", "");
         return 1;
     }
     else
     {
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Damage Log", 
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Damage Log", 
         "Tanggal\tSenjata\tDamage\nThere are no damage logs to be shown!", "Tutup", "");
     }
     return 1;
@@ -55,13 +55,13 @@ YCMD:adlog(playerid, params[], help)
             cache_get_value_name(x, "IssuerName", tempLogIssuer);
             format(lists, sizeof(lists), "%s%s\t%s\t%.2f - %s\t%s\n", lists, tempLogDate, tempLogWeapon, tempLogDamage, tempLogPart, tempLogIssuer);
         }
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Damage Log", 
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Damage Log", 
         lists, "Tutup", "");
         return 1;
     }
     else
     {
-        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""Nexora"Nexora Roleplay "WHITE"- Damage Log", 
+        Dialog_Show(playerid, "UnusedDialog", DIALOG_STYLE_TABLIST_HEADERS, ""HopePride"HopePride Roleplay "WHITE"- Damage Log", 
         "Tanggal\tSenjata\tDamage\nThere are no damage logs to be shown!", "Tutup", "");
     }
     return 1;
