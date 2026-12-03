@@ -387,12 +387,6 @@
 #define MIN_VEHICLE_COMPONENT_ID					1000
 #define MAX_VEHICLE_COMPONENT_ID					1193
 
-#define GetVehicleBoot(%0,%1,%2,%3) \
-	(GetVehicleOffset((%0), VEHICLE_OFFSET_BOOT, %1, %2, %3))
-
-#define GetVehicleHood(%0,%1,%2,%3) \
-	(GetVehicleOffset((%0), VEHICLE_OFFSET_HOOD, %1, %2, %3))
-
 enum EVF::VehicleProperties {
 	e_VEHICLE_PAINTJOB,
 	e_VEHICLE_INTERIOR,
