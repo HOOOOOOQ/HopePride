@@ -5,6 +5,9 @@
 
 
 #include <a_samp>
+#include <colour-manipulation>
+
+
 #define SetPlayerScreenColor SetPlayerScreenColour
 #define GetPlayerScreenColor GetPlayerScreenColour
 #define FadePlayerScreenColor FadePlayerScreenColour

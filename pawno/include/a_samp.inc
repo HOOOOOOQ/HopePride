@@ -1,18 +1,271 @@
 /*  SA-MP Functions
  *
- *  (c) Copyright 2005-2015, SA-MP Team
+ *  (c) Copyright 2005-2017, SA-MP Team
  *
  */
 
-#if defined _samp_included
+#if defined _INC_a_samp
 	#endinput
 #endif
+#if defined _INC_a_npc
+	#error Include `<a_samp>` or `<a_npc>`, not both.
+#endif
+#define _INC_a_samp
 #define _samp_included
-#pragma library samp
+
+#define SAMP_CONST_CORRECT
 
 #pragma tabsize 4
 // Ignores warning 217 for properly indented PAWNO code
 // It's tab size is 4 and often uses 4 spaces instead, PAWNCC's is 8
+
+// --------------------------------------------------
+// Defines
+// --------------------------------------------------
+
+// Limits
+#if !defined MAX_PLAYER_NAME
+	#define MAX_PLAYER_NAME                    (24)
+#endif
+
+#if !defined MAX_PLAYERS
+	#define MAX_PLAYERS                        (1000)
+#endif
+
+#if !defined MAX_VEHICLES
+	#define MAX_VEHICLES                       (2000)
+#endif
+
+#if !defined MAX_ACTORS
+	#define MAX_ACTORS                         (1000)
+#endif
+
+#if !defined MAX_OBJECTS
+	#define MAX_OBJECTS                        (2000)
+#endif
+
+#if !defined MAX_GANG_ZONES
+	#define MAX_GANG_ZONES                     (1024)
+#endif
+
+#if !defined MAX_TEXT_DRAWS
+	#define MAX_TEXT_DRAWS                     (Text:2048)
+#endif
+
+#if !defined MAX_PLAYER_TEXT_DRAWS
+	#define MAX_PLAYER_TEXT_DRAWS              (PlayerText:256)
+#endif
+
+#if !defined MAX_MENUS
+	#define MAX_MENUS                          (Menu:128)
+#endif
+
+#if !defined MAX_3DTEXT_GLOBAL
+	#define MAX_3DTEXT_GLOBAL                  (Text3D:1024)
+#endif
+
+#if !defined MAX_3DTEXT_PLAYER
+	#define MAX_3DTEXT_PLAYER                  (PlayerText3D:1024)
+#endif
+
+#if !defined MAX_PICKUPS
+	#define MAX_PICKUPS                        (4096)
+#endif
+
+// Invalids
+#define NO_TEAM                                (255)
+
+#define INVALID_PLAYER_ID                      (0xFFFF)
+#define INVALID_VEHICLE_ID                     (0xFFFF)
+#define INVALID_ACTOR_ID                       (0xFFFF)
+#define INVALID_OBJECT_ID                      (0xFFFF)
+#define INVALID_MENU                           (Menu:0xFF)
+#define INVALID_TEXT_DRAW                      (Text:0xFFFF)
+#define INVALID_PLAYER_TEXT_DRAW               (PlayerText:0xFFFF)
+#define INVALID_GANG_ZONE                      (-1)
+#define INVALID_3DTEXT_ID                      (Text3D:0xFFFF)
+#define INVALID_PLAYER_3DTEXT_ID               (PlayerText3D:0xFFFF)
+
+// States
+#define PLAYER_STATE_NONE                      (0)
+#define PLAYER_STATE_ONFOOT                    (1)
+#define PLAYER_STATE_DRIVER                    (2)
+#define PLAYER_STATE_PASSENGER                 (3)
+#define PLAYER_STATE_EXIT_VEHICLE              (4) // (used internally)
+#define PLAYER_STATE_ENTER_VEHICLE_DRIVER      (5) // (used internally)
+#define PLAYER_STATE_ENTER_VEHICLE_PASSENGER   (6) // (used internally)
+#define PLAYER_STATE_WASTED                    (7)
+#define PLAYER_STATE_SPAWNED                   (8)
+#define PLAYER_STATE_SPECTATING                (9)
+
+// Marker modes used by ShowPlayerMarkers()
+#define PLAYER_MARKERS_MODE_OFF                (0)
+#define PLAYER_MARKERS_MODE_GLOBAL             (1)
+#define PLAYER_MARKERS_MODE_STREAMED           (2)
+
+// Weapons
+#define UNKNOWN_WEAPON	                       (-1)
+#define WEAPON_FIST	                       (0)
+#define WEAPON_BRASSKNUCKLE                    (1)
+#define WEAPON_GOLFCLUB                        (2)
+#define WEAPON_NITESTICK                       (3)
+#define WEAPON_KNIFE                           (4)
+#define WEAPON_BAT                             (5)
+#define WEAPON_SHOVEL                          (6)
+#define WEAPON_POOLSTICK                       (7)
+#define WEAPON_KATANA                          (8)
+#define WEAPON_CHAINSAW                        (9)
+#define WEAPON_DILDO                           (10)
+#define WEAPON_DILDO2                          (11)
+#define WEAPON_VIBRATOR                        (12)
+#define WEAPON_VIBRATOR2                       (13)
+#define WEAPON_FLOWER                          (14)
+#define WEAPON_CANE                            (15)
+#define WEAPON_GRENADE                         (16)
+#define WEAPON_TEARGAS                         (17)
+#define WEAPON_MOLTOV                          (18)
+#define WEAPON_COLT45                          (22)
+#define WEAPON_SILENCED                        (23)
+#define WEAPON_DEAGLE                          (24)
+#define WEAPON_SHOTGUN                         (25)
+#define WEAPON_SAWEDOFF                        (26)
+#define WEAPON_SHOTGSPA                        (27)
+#define WEAPON_UZI                             (28)
+#define WEAPON_MP5                             (29)
+#define WEAPON_AK47                            (30)
+#define WEAPON_M4                              (31)
+#define WEAPON_TEC9                            (32)
+#define WEAPON_RIFLE                           (33)
+#define WEAPON_SNIPER                          (34)
+#define WEAPON_ROCKETLAUNCHER                  (35)
+#define WEAPON_HEATSEEKER                      (36)
+#define WEAPON_FLAMETHROWER                    (37)
+#define WEAPON_MINIGUN                         (38)
+#define WEAPON_SATCHEL                         (39)
+#define WEAPON_BOMB                            (40)
+#define WEAPON_SPRAYCAN                        (41)
+#define WEAPON_FIREEXTINGUISHER                (42)
+#define WEAPON_CAMERA                          (43)
+#define WEAPON_PARACHUTE                       (46)
+#define WEAPON_VEHICLE                         (49)
+#define WEAPON_DROWN                           (53)
+#define WEAPON_COLLISION                       (54)
+
+// Keys
+#define KEY_ACTION                             (1)
+#define KEY_CROUCH                             (2)
+#define KEY_FIRE                               (4)
+#define KEY_SPRINT                             (8)
+#define KEY_SECONDARY_ATTACK                   (16)
+#define KEY_JUMP                               (32)
+#define KEY_LOOK_RIGHT                         (64)
+#define KEY_HANDBRAKE                          (128)
+#define KEY_LOOK_LEFT                          (256)
+#define KEY_SUBMISSION                         (512)
+#define KEY_LOOK_BEHIND                        (512)
+#define KEY_WALK                               (1024)
+#define KEY_ANALOG_UP                          (2048)
+#define KEY_ANALOG_DOWN                        (4096)
+#define KEY_ANALOG_LEFT                        (8192)
+#define KEY_ANALOG_RIGHT                       (16384)
+#define KEY_YES                                (65536)
+#define KEY_NO                                 (131072)
+#define KEY_CTRL_BACK                          (262144)
+
+#define KEY_UP                                 (-128)
+#define KEY_DOWN                               (128)
+#define KEY_LEFT                               (-128)
+#define KEY_RIGHT                              (128)
+
+// Player GUI Dialog
+#define DIALOG_STYLE_MSGBOX                    (0)
+#define DIALOG_STYLE_INPUT                     (1)
+#define DIALOG_STYLE_LIST                      (2)
+#define DIALOG_STYLE_PASSWORD                  (3)
+#define DIALOG_STYLE_TABLIST                   (4)
+#define DIALOG_STYLE_TABLIST_HEADERS           (5)
+
+// Text Draw
+#define TEXT_DRAW_FONT_SPRITE_DRAW             (4)
+#define TEXT_DRAW_FONT_MODEL_PREVIEW           (5)
+
+// SVar enumeration
+#define	SERVER_VARTYPE_NONE                    (0)
+#define SERVER_VARTYPE_INT                     (1)
+#define SERVER_VARTYPE_STRING                  (2)
+#define SERVER_VARTYPE_FLOAT                   (3)
+
+// Artwork/NetModels
+#define DOWNLOAD_REQUEST_EMPTY                 (0)
+#define DOWNLOAD_REQUEST_MODEL_FILE            (1)
+#define DOWNLOAD_REQUEST_TEXTURE_FILE          (2)
+
+#define CLICK_SOURCE_SCOREBOARD                (0)
+
+#define EDIT_RESPONSE_CANCEL                   (0)
+#define EDIT_RESPONSE_FINAL                    (1)
+#define EDIT_RESPONSE_UPDATE                   (2)
+
+#define SELECT_OBJECT_GLOBAL_OBJECT            (1)
+#define SELECT_OBJECT_PLAYER_OBJECT            (2)
+
+#define BULLET_HIT_TYPE_NONE                   (0)
+#define BULLET_HIT_TYPE_PLAYER                 (1)
+#define BULLET_HIT_TYPE_VEHICLE                (2)
+#define BULLET_HIT_TYPE_OBJECT                 (3)
+#define BULLET_HIT_TYPE_PLAYER_OBJECT          (4)
+
+// Limits
+#if MAX_PLAYER_NAME < 3 || MAX_PLAYER_NAME > 24
+	#error MAX_PLAYER_NAME must be >= 3 and <= 24
+#endif
+
+#if MAX_PLAYERS < 1 || MAX_PLAYERS > 1000
+	#error MAX_PLAYERS must be >= 1 and <= 1000
+#endif
+
+#if MAX_VEHICLES < 1 || MAX_VEHICLES > 2000
+	#error MAX_VEHICLES must be >= 1 and <= 2000
+#endif
+
+#if MAX_ACTORS < 1 || MAX_ACTORS > 1000
+	#error MAX_ACTORS must be >= 1 and <= 1000
+#endif
+
+#if MAX_OBJECTS < 1 || MAX_OBJECTS > 2000
+	#error MAX_OBJECTS must be >= 1 and <= 2000
+#endif
+
+#if MAX_GANG_ZONES < 1 || MAX_GANG_ZONES > 1024
+	#error MAX_GANG_ZONES must be >= 1 and <= 1024
+#endif
+
+#if MAX_TEXT_DRAWS < Text:1 || MAX_TEXT_DRAWS > Text:2048
+	#error MAX_TEXT_DRAWS must be >= 1 and <= 2048
+#endif
+
+#if MAX_PLAYER_TEXT_DRAWS < PlayerText:1 || MAX_PLAYER_TEXT_DRAWS > PlayerText:256
+	#error MAX_PLAYER_TEXT_DRAWS must be >= 1 and <= 256
+#endif
+
+#if MAX_MENUS < Menu:1 || MAX_MENUS > Menu:128
+	#error MAX_MENUS must be >= 1 and <= 128
+#endif
+
+#if MAX_3DTEXT_GLOBAL < Text3D:1 || MAX_3DTEXT_GLOBAL > Text3D:1024
+	#error MAX_3DTEXT_GLOBAL must be >= 1 and <= 1024
+#endif
+
+#if MAX_3DTEXT_PLAYER < PlayerText3D:1 || MAX_3DTEXT_PLAYER > PlayerText3D:1024
+	#error MAX_3DTEXT_PLAYER must be >= 1 and <= 1024
+#endif
+
+#if MAX_PICKUPS < 1 || MAX_PICKUPS > 4096
+	#error MAX_PICKUPS must be >= 1 and <= 4096
+#endif
+
+public const SAMP_INCLUDES_VERSION = 0x037030;
+#pragma unused SAMP_INCLUDES_VERSION
 
 #include <core>
 #include <float>
@@ -20,34 +273,64 @@
 #include <file>
 #include <time>
 #include <datagram>
+#tryinclude <console>
 #include <a_players>
 #include <a_vehicles>
 #include <a_objects>
 #include <a_actor>
 #include <a_sampdb>
+#include <a_http>
 
-// Limits and internal constants
-#define MAX_PLAYER_NAME							(24)
-#define MAX_PLAYERS								(1000)
-#define MAX_VEHICLES							(2000)
-#define MAX_ACTORS								(1000)
-#define INVALID_PLAYER_ID						(0xFFFF)
-#define INVALID_VEHICLE_ID						(0xFFFF)
-#define INVALID_ACTOR_ID						(0xFFFF)
-#define NO_TEAM									(255)
-#define MAX_OBJECTS								(1000)
-#define INVALID_OBJECT_ID						(0xFFFF)
-#define MAX_GANG_ZONES							(1024)
-#define MAX_TEXT_DRAWS							(2048)
-#define MAX_PLAYER_TEXT_DRAWS					(256)
-#define MAX_MENUS								(128)
-#define MAX_3DTEXT_GLOBAL						(1024)
-#define MAX_3DTEXT_PLAYER						(1024)
-#define MAX_PICKUPS								(4096)
-#define INVALID_MENU							(0xFF)
-#define INVALID_TEXT_DRAW						(0xFFFF)
-#define INVALID_GANG_ZONE						(-1)
-#define INVALID_3DTEXT_ID						(0xFFFF)
+/*
+
+Version examples:
+
+0.3.DL R1       - 03D010
+
+0.3.7 R3        - 037030
+0.3.7 R2-2      - 037022
+0.3.7 R1-2      - 037012
+0.3.7           - 037000
+
+0.3z R4         - 030700
+0.3z R3         - 030700
+0.3z R2-1       - 030700
+0.3z R1-2       - 030700
+0.3z            - 030700
+0.3x R2 patch 1 - 030621
+0.3x R2         - 030620
+0.3x R1-2       - 030612
+0.3x            - 030600
+0.3e            - 030500
+0.3d            - 030400
+0.3c            - 030300
+0.3b            - 030200
+0.3a            - 030100
+
+0.2X            - 02A000
+0.2.2 R3        - 022300
+
+Rough rules:
+
+Uses (roughtly) BCD.  Special versions are denoted outside 0-9.
+
+0.1.2c R4-5
+| | ||  | |
+0 1 23  4 5
+=
+0x012345
+
+(assuming c is the third revision)
+
+0.2X becomes 02A000 because it is basically 0.2.3, but not, while higher than
+0.2.2 so can't be 020400 (for example).  Also, its a capital letter, so doesn't
+use the revision method.
+
+P.S.  Making a consistent scheme for SA:MP versions is REALLY hard.
+
+open.mp releases can use `A` as the first digit.
+
+*/
 
 // --------------------------------------------------
 // Natives
@@ -55,37 +338,39 @@
 
 // Util
 
-/// <summary>Prints a string to the server console (not in-game chat) and logs (server_log.txt).</summary>
-/// <param name="string">The string to print</param>
-/// <seealso name="printf"/>
-native print(const string[]);
+#if !defined _console_included
+	#define _console_included
 
-/// <summary>Outputs a formatted string on the console (the server window, not the in-game chat).</summary>
-/// <param name="format">The format string</param>
-/// <param name="">Indefinite number of arguments of any tag</param>
-/// <seealso name="print"/>
-/// <seealso name="format"/>
-/// <remarks>The format string or its output should not exceed 1024 characters. Anything beyond that length can lead to a server to crash.</remarks>
-/// <remarks>This function doesn't support <a href="#strpack">packed</a> strings.</remarks>
-/// <remarks>
-///   <b>Format Specifiers:</b>
-///   <ul>
-///     <li><b><c>%i</c></b> - integer (whole number)</li>
-///     <li><b><c>%d</c></b> - integer (whole number).</li>
-///     <li><b><c>%s</c></b> - string</li>
-///     <li><b><c>%f</c></b> - floating-point number (Float: tag)</li>
-///     <li><b><c>%c</c></b> - ASCII character</li>
-///     <li><b><c>%x</c></b> - hexadecimal number</li>
-///     <li><b><c>%b</c></b> - binary number</li>
-///     <li><b><c>%%</c></b> - literal <b><c>%</c></b></li>
-///     <li><b><c>%q</c></b> - escape a text for SQLite. (Added in <b>0.3.7 R2</b>)</li>
-///   </ul>
-/// </remarks>
-/// <remarks>The values for the placeholders follow in the exact same order as parameters in the call. For example, <b><c>"I am %i years old"</c></b> - the <b><c>%i</c></b> will be replaced with an Integer variable, which is the person's age.</remarks>
-/// <remarks>You may optionally put a number between the <b><c>%</c></b> and the letter of the placeholder code. This number indicates the field width; if the size of the parameter to print at the position of the placeholder is smaller than the field width, the field is expanded with spaces. Add a <b><c>0</c></b> before the number to pad using zeros.</remarks>
-/// <remarks>To cut the number of decimal places beeing shown of a float, you can add <b><c>.&lt;max number&gt;</c></b> between the <b><c>%</c></b> and the <b><c>f</c></b>. (example: <b><c>%.2f</c></b>) (this also works on strings)</remarks>
-/// <remarks>The padding and cutoff amount can be specified in the arguments if you write a <b><c>*</c></b> in its place.</remarks>
-native printf(const format[], {Float,_}:...);
+	/// <summary>Prints a string to the server console (not in-game chat) and logs (server_log.txt).</summary>
+	/// <param name="string">The string to print</param>
+	/// <seealso name="printf"/>
+	native print(const string[]);
+
+	/// <summary>Outputs a formatted string on the console (the server window, not the in-game chat).</summary>
+	/// <param name="format">The format string</param>
+	/// <param name="">Indefinite number of arguments of any tag</param>
+	/// <seealso name="print"/>
+	/// <seealso name="format"/>
+	/// <remarks>The format string or its output should not exceed 1024 characters. Anything beyond that length can lead to a server to crash.</remarks>
+	/// <remarks>This function doesn't support <a href="#strpack">packed</a> strings.</remarks>
+	/// <remarks>
+	///   <b>Format Specifiers:</b><p/>
+	///   <ul>
+	///     <li><b><c>%i</c></b> - integer (whole number)</li>
+	///     <li><b><c>%d</c></b> - integer (whole number).</li>
+	///     <li><b><c>%s</c></b> - string</li>
+	///     <li><b><c>%f</c></b> - floating-point number (Float: tag)</li>
+	///     <li><b><c>%c</c></b> - ASCII character</li>
+	///     <li><b><c>%x</c></b> - hexadecimal number</li>
+	///     <li><b><c>%b</c></b> - binary number</li>
+	///     <li><b><c>%%</c></b> - literal <b><c>%</c></b></li>
+	///     <li><b><c>%q</c></b> - escape a text for SQLite. (Added in <b>0.3.7 R2</b>)</li>
+	///   </ul>
+	/// </remarks>
+	/// <remarks>The values for the placeholders follow in the exact same order as parameters in the call. For example, <b><c>"I am %i years old"</c></b> - the <b><c>%i</c></b> will be replaced with an Integer variable, which is the person's age.</remarks>
+	/// <remarks>You may optionally put a number between the <b><c>%</c></b> and the letter of the placeholder code. This number indicates the field width; if the size of the parameter to print at the position of the placeholder is smaller than the field width, the field is expanded with spaces. To cut the number of decimal places beeing shown of a float, you can add <b><c>.&lt;max number&gt;</c></b> between the <b><c>%</c></b> and the <b><c>f</c></b>. (example: <b><c>%.2f</c></b>)</remarks>
+	native printf(const format[], {Float,_}:...);
+#endif
 
 /// <summary>Formats a string to include variables and other strings inside it.</summary>
 /// <param name="output">The string to output the result to</param>
@@ -96,7 +381,7 @@ native printf(const format[], {Float,_}:...);
 /// <seealso name="printf"/>
 /// <remarks>This function doesn't support <a href="#strpack">packed strings</a>.</remarks>
 /// <remarks>
-///   <b>Format Specifiers:</b>
+///   <b>Format Specifiers:</b><p/>
 ///   <ul>
 ///     <li><b><c>%i</c></b> - integer (whole number)</li>
 ///     <li><b><c>%d</c></b> - integer (whole number).</li>
@@ -110,10 +395,8 @@ native printf(const format[], {Float,_}:...);
 ///   </ul>
 /// </remarks>
 /// <remarks>The values for the placeholders follow in the exact same order as parameters in the call. For example, <b><c>"I am %i years old"</c></b> - the <b><c>%i</c></b> will be replaced with an Integer variable, which is the person's age.</remarks>
-/// <remarks>You may optionally put a number between the <b><c>%</c></b> and the letter of the placeholder code. This number indicates the field width; if the size of the parameter to print at the position of the placeholder is smaller than the field width, the field is expanded with spaces. Add a <b><c>0</c></b> before the number to pad using zeros.</remarks>
-/// <remarks>To cut the number of decimal places beeing shown of a float, you can add <b><c>.&lt;max number&gt;</c></b> between the <b><c>%</c></b> and the <b><c>f</c></b>. (example: <b><c>%.2f</c></b>) (this also works on strings)</remarks>
-/// <remarks>The padding and cutoff amount can be specified in the arguments if you write a <b><c>*</c></b> in its place.</remarks>
-native format(output[], len, const format[], {Float,_}:...);
+/// <remarks>You may optionally put a number between the <b><c>%</c></b> and the letter of the placeholder code. This number indicates the field width; if the size of the parameter to print at the position of the placeholder is smaller than the field width, the field is expanded with spaces. To cut the number of decimal places beeing shown of a float, you can add <b><c>.&lt;max number&gt;</c></b> between the <b><c>%</c></b> and the <b><c>f</c></b>. (example: <b><c>%.2f</c></b>)</remarks>
+native format(output[], len = sizeof output, const format[], {Float,_}:...);
 
 /// <summary>This function sends a message to a specific player with a chosen color in the chat. The whole line in the chatbox will be in the set color unless color embedding is used (since <b><c>0.3c</c></b>).</summary>
 /// <param name="playerid">The ID of the player to display the message to</param>
@@ -126,7 +409,7 @@ native format(output[], len, const format[], {Float,_}:...);
 /// <remarks>Avoid using the percent sign (or format specifiers) in the actual message text without properly escaping it (like <b><c>%%</c></b>). It will result in crashes otherwise. </remarks>
 /// <remarks>You can use color embedding for multiple colors in the message. </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is reported when the string is over 144 characters, but the message won't be sent.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is reported when the string is over 144 characters, but the message won't be sent.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player is not connected.
 /// </returns>
 native SendClientMessage(playerid, color, const message[]);
@@ -181,7 +464,7 @@ native SendDeathMessage(killer, killee, weapon);
 /// <seealso name="OnPlayerDeath"/>
 /// <remarks>This Function was added in <b>SA-MP 0.3z R2-2</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
 native SendDeathMessageToPlayer(playerid, killer, killee, weapon);
@@ -189,24 +472,24 @@ native SendDeathMessageToPlayer(playerid, killer, killee, weapon);
 /// <summary>Shows 'game text' (on-screen text) for a certain length of time for all players.</summary>
 /// <param name="string">The text to be displayed</param>
 /// <param name="time">The duration of the text being shown in milliseconds</param>
-/// <param name="style">The <a href="http://wiki.sa-mp.com/wiki/GameTextStyle">style</a> of text to be displayed</param>
+/// <param name="style">The style of text to be displayed</param>
 /// <seealso name="GameTextForPlayer"/>
 /// <seealso name="TextDrawShowForAll"/>
 /// <returns>This function always returns <b><c>1</c></b>.</returns>
-native GameTextForAll(const string[],time,style);
+native GameTextForAll(const string[], time, style);
 
 /// <summary>Shows 'game text' (on-screen text) for a certain length of time for a specific player.</summary>
 /// <param name="playerid">The ID of the player to show the gametext for</param>
 /// <param name="string">The text to be displayed</param>
 /// <param name="time">The duration of the text being shown in milliseconds</param>
-/// <param name="style">The <a href="http://wiki.sa-mp.com/wiki/GameTextStyle">style</a> of text to be displayed</param>
+/// <param name="style">The style of text to be displayed</param>
 /// <seealso name="GameTextForAll"/>
 /// <seealso name="TextDrawShowForPlayer"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is reported when the style and/or time is invalid. Nothing will happen though (no text displayed). May also cause game crashes.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is reported when the style and/or time is invalid. Nothing will happen though (no text displayed). May also cause game crashes.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means either the string is null or the player is not connected.
 /// </returns>
-native GameTextForPlayer(playerid,const string[],time,style);
+native GameTextForPlayer(playerid, const string[], time, style);
 
 /// <summary>Sets a 'timer' to call a function after some time. Can be set to repeat.</summary>
 /// <param name="funcname">Name of the function to call as a string. This must be a public function (forwarded). A null string here will crash the server</param>
@@ -219,7 +502,7 @@ native GameTextForPlayer(playerid,const string[],time,style);
 /// <remarks>The function that should be called must be public. </remarks>
 /// <remarks>The use of many timers will result in increased memory/cpu usage. </remarks>
 /// <returns>The ID of the timer that was started. Timer IDs start at <b><c>1</c></b>.</returns>
-native SetTimer(funcname[], interval, repeating);
+native SetTimer(const funcname[], interval, repeating);
 
 /// <summary>Sets a timer to call a function after the specified interval. This variant ('Ex') can pass parameters (such as a player ID) to the function.</summary>
 /// <param name="funcname">The name of a public function to call when the timer expires</param>
@@ -236,7 +519,7 @@ native SetTimer(funcname[], interval, repeating);
 /// <remarks>The function that should be called must be public. </remarks>
 /// <remarks>The use of many timers will result in increased memory/cpu usage. </remarks>
 /// <remarks>
-///   <b>Format syntax:</b>
+///   <b>Format syntax:</b><p/>
 ///   <ul>
 ///     <li><b><c>i</c></b> - integer</li>
 ///     <li><b><c>d</c></b> - integer</li>
@@ -247,7 +530,7 @@ native SetTimer(funcname[], interval, repeating);
 ///   </ul>
 /// </remarks>
 /// <returns>The ID of the timer that was started. Timer IDs start at <b><c>1</c></b> and are never reused. There are no internal checks to verify that the parameters passed are valid (e.g. duration not a minus value).</returns>
-native SetTimerEx(funcname[], interval, repeating, const format[], {Float,_}:...);
+native SetTimerEx(const funcname[], interval, repeating, const format[], {Float,_}:...);
 
 /// <summary>Kills (stops) a running timer.</summary>
 /// <param name="timerid">The ID of the timer to kill (returned by <a href="#SetTimer">SetTimer</a> or <a href="#SetTimerEx">SetTimerEx</a>)</param>
@@ -278,7 +561,7 @@ native GetMaxPlayers();
 /// <returns>The value that the last public function returned.</returns>
 /// <remarks>CallRemoteFunction crashes the server if it's passing an empty string.</remarks>
 /// <remarks>
-///   <b>Format string placeholders:</b>
+///   Format string placeholders:<p/>
 ///   <ul>
 ///     <li><b><c>c</c></b> - a single character</li>
 ///     <li><b><c>d</c></b> - an integer (whole) number</li>
@@ -298,7 +581,7 @@ native CallRemoteFunction(const function[], const format[], {Float,_}:...);
 /// <returns>The value that the <b>only</b> public function returned.</returns>
 /// <remarks>CallLocalFunction crashes the server if it's passing an empty string.</remarks>
 /// <remarks>
-///   <b>Format string placeholders:</b>
+///   Format string placeholders:<p/>
 ///   <ul>
 ///     <li><b><c>c</c></b> - a single character</li>
 ///     <li><b><c>d</c></b> - an integer (whole) number</li>
@@ -381,7 +664,7 @@ native GetActorPoolSize();
 /// <remarks>This function was added in <b>SA-MP 0.3.7-R1</b> and will not work in earlier versions!</remarks>
 /// <remarks>The salt is appended to the end of the password, meaning password 'foo' and salt 'bar' would form 'foobar'. </remarks>
 /// <remarks>The salt should be random, unique for each player and at least as long as the hashed password. It is to be stored alongside the actual hash in the player's account. </remarks>
-native SHA256_PassHash(password[], salt[], ret_hash[], ret_hash_len); // SHA256 for password hashing
+native SHA256_PassHash(const password[], const salt[], ret_hash[], ret_hash_len = sizeof ret_hash); // SHA256 for password hashing
 
 // Server wide persistent variable system (SVars)
 
@@ -396,10 +679,10 @@ native SHA256_PassHash(password[], salt[], ret_hash[], ret_hash_len); // SHA256 
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The variable name is null or over 40 characters.
 /// </returns>
-native SetSVarInt(varname[], int_value);
+native SetSVarInt(const varname[], int_value);
 
 /// <summary>Gets an integer server variable's value.</summary>
 /// <param name="varname">The name of the server variable (case-insensitive). Assigned in SetSVarInt</param>
@@ -411,7 +694,7 @@ native SetSVarInt(varname[], int_value);
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>The integer value of the specified server variable. It will still return <b><c>0</c></b> if the variable is not set.</returns>
-native GetSVarInt(varname[]);
+native GetSVarInt(const varname[]);
 
 /// <summary>Set a string server variable.</summary>
 /// <param name="varname">The name of the server variable</param>
@@ -424,10 +707,10 @@ native GetSVarInt(varname[]);
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The variable name is null or over 40 characters.
 /// </returns>
-native SetSVarString(varname[], string_value[]);
+native SetSVarString(const varname[], const string_value[]);
 
 /// <summary>Gets a string server variable's value.</summary>
 /// <param name="varname">The name of the server variable (case-insensitive). Assigned in <a href="#SetSVarString">SetSVarString</a></param>
@@ -441,7 +724,7 @@ native SetSVarString(varname[], string_value[]);
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>The length of the string.</returns>
-native GetSVarString(varname[], string_return[], len);
+native GetSVarString(const varname[], string_return[], len = sizeof string_return);
 
 /// <summary>Set a float server variable.</summary>
 /// <param name="varname">The name of the server variable</param>
@@ -454,10 +737,10 @@ native GetSVarString(varname[], string_return[], len);
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The variable name is null or over 40 characters.
 /// </returns>
-native SetSVarFloat(varname[], Float:float_value);
+native SetSVarFloat(const varname[], Float:float_value);
 
 /// <summary>Gets a float server variable's value.</summary>
 /// <param name="varname">The name of the server variable (case-insensitive). Assigned in <a href="#SetSVarFloat">SetSVarFloat</a></param>
@@ -469,7 +752,7 @@ native SetSVarFloat(varname[], Float:float_value);
 /// <seealso name="DeleteSVar"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7 R2</b> and will not work in earlier versions!</remarks>
 /// <returns>The float value of the specified server variable. It will still return <b><c>0</c></b> if the variable is not set.</returns>
-native Float:GetSVarFloat(varname[]);
+native Float:GetSVarFloat(const varname[]);
 
 /// <summary>Deletes a previously set server variable.</summary>
 /// <param name="varname">The name of the server variable to delete</param>
@@ -481,17 +764,10 @@ native Float:GetSVarFloat(varname[]);
 /// <seealso name="GetSVarFloat"/>
 /// <remarks>Once a variable is deleted, attempts to retrieve the value will return <b><c>0</c></b> (for integers and floats and <b><c>NULL</c></b> for strings.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. There is no variable set with the given name.
 /// </returns>
-native DeleteSVar(varname[]);
-
-// SVar enumeration
-#define	SERVER_VARTYPE_NONE			0
-#define SERVER_VARTYPE_INT			1
-#define SERVER_VARTYPE_STRING		2
-#define SERVER_VARTYPE_FLOAT		3
-
+native DeleteSVar(const varname[]);
 
 /// <summary>Each SVar (server-variable) has its own unique identification number for lookup, this function returns the highest ID.</summary>
 /// <seealso name="GetSVarNameAtIndex"/>
@@ -502,12 +778,12 @@ native GetSVarsUpperIndex();
 /// <summary>Retrieve the name of a sVar via the index.</summary>
 /// <param name="index">The index of the sVar</param>
 /// <param name="ret_varname">A string to store the sVar's name in, passed by reference</param>
-/// <param name="ret_len">The max length of the returned string, use sizeof()</param>
+/// <param name="ret_len">The max length of the returned string</param>
 /// <seealso name="GetSVarType"/>
 /// <seealso name="GetSVarInt"/>
 /// <seealso name="GetSVarFloat"/>
 /// <seealso name="GetSVarString"/>
-native GetSVarNameAtIndex(index, ret_varname[], ret_len);
+native GetSVarNameAtIndex(index, ret_varname[], ret_len = sizeof ret_varname);
 
 /// <summary>Gets the type (integer, float or string) of a server variable.</summary>
 /// <param name="varname">The name of the server variable to get the type of</param>
@@ -519,7 +795,7 @@ native GetSVarNameAtIndex(index, ret_varname[], ret_len);
 /// <seealso name="GetSVarFloat"/>
 /// <seealso name="DeleteSVar"/>
 /// <remarks>
-///   <b>Variable types:</b>
+///   <b>Variable types:</b><p/>
 ///   <ul>
 ///     <li><b><c>SERVER_VARTYPE_NONE</c></b> (sVar with name given does not exist)</li>
 ///     <li><b><c>SERVER_VARTYPE_INT</c></b></li>
@@ -528,7 +804,7 @@ native GetSVarNameAtIndex(index, ret_varname[], ret_len);
 ///   </ul>
 /// </remarks>
 /// <returns>Returns the type of the SVar. See table below.</returns>
-native GetSVarType(varname[]);
+native GetSVarType(const varname[]);
 
 // Game
 
@@ -611,7 +887,6 @@ native AddPlayerClassEx(teamid, modelid, Float:spawn_x, Float:spawn_y, Float:spa
 ///   </ul>
 /// </returns>
 /// <remarks>Can only be used when the server first starts (under <a href="#OnGameModeInit">OnGameModeInit</a>).</remarks>
-/// <remarks>When creating a train/tram, the direction (clockwise or counter-clockwise) depends on the <paramref name="z_angle"/> (less than or greater than <c>180.0</c>).</remarks>
 /// <seealso name="AddStaticVehicleEx"/>
 /// <seealso name="CreateVehicle"/>
 /// <seealso name="DestroyVehicle"/>
@@ -634,7 +909,6 @@ native AddStaticVehicle(modelid, Float:spawn_x, Float:spawn_y, Float:spawn_z, Fl
 ///   </ul>
 /// </returns>
 /// <remarks>Can only be used when the server first starts (under <a href="#OnGameModeInit">OnGameModeInit</a>).</remarks>
-/// <remarks>When creating a train/tram, the direction (clockwise or counter-clockwise) depends on the <paramref name="z_angle"/> (less than or greater than <c>180.0</c>).</remarks>
 /// <seealso name="AddStaticVehicle"/>
 /// <seealso name="CreateVehicle"/>
 /// <seealso name="DestroyVehicle"/>
@@ -648,7 +922,8 @@ native AddStaticVehicleEx(modelid, Float:spawn_x, Float:spawn_y, Float:spawn_z, 
 /// <param name="Z">The Z coordinate to create the pickup at</param>
 /// <param name="virtualworld">The virtual world ID to put the pickup in. Use -1 to show the pickup in all worlds</param>
 /// <returns>
-///   <b><c>1</c></b> if the pickup is successfully created.<br/>
+///   <b><c>1</c></b> if the pickup is successfully created.
+///   <p/>
 ///   <b><c>0</c></b> if failed to create.
 /// </returns>
 /// <remarks>This function doesn't return a pickup ID that you can use in, for example, <a href="#OnPlayerPickUpPickup">OnPlayerPickUpPickup</a>. Use <a href="#CreatePickup">CreatePickup</a> if you'd like to assign IDs.</remarks>
@@ -668,16 +943,17 @@ native AddStaticPickup(model, type, Float:X, Float:Y, Float:Z, virtualworld = 0)
 /// <seealso name="DestroyPickup"/>
 /// <seealso name="OnPlayerPickUpPickup"/>
 /// <remarks>
+///   <b>Known Bugs:</b><p/>
 ///   Pickups that have a X or Y lower than <b><c>-4096.0</c></b> or bigger than <b><c>4096.0</c></b> won't show up and won't trigger <a href="#OnPlayerPickUpPickup">OnPlayerPickUpPickup</a> either.
 /// </remarks>
 /// <remarks>
 ///   The only type of pickup that can be picked up from inside a vehicle is <b><c>14</c></b> (except for special pickups such as bribes).<p/>
 ///   Pickups are shown to, and can be picked up by all players.<p/>
 ///   It is possible that if <a href="#DestroyPickup">DestroyPickup</a> is used when a pickup is picked up, more than one player can pick up the pickup, due to lag. This can be circumvented through the use of variables.<p/>
-///   Certain pickup types come with 'automatic responses', for example using an M4 model in the pickup will automatically give the player the weapon and some ammo. For fully scripted pickups, type <b><c>1</c></b> should be used.
+///   Certain pickup types come with 'automatic responses', for example using an M4 model in the pickup will automatically give the player the weapon and some ammo. For fully scripted pickups, type <b><c>1</c></b> should be used. <p/>
 /// </remarks>
 /// <remarks>
-///   <b>Available Pickup Types</b>
+///   <b>Available Pickup Types</b><p/>
 ///   Most other IDs are either undocumented or are similar to type <b><c>1</c></b> (but do not use them just because they seem similar to ID <b><c>1</c></b>, they might have side-effects like ID <b><c>18</c></b> and <b><c>20</c></b>).
 ///   <ul>
 ///     <li><b><c>0</c></b> - The pickup does not always display. If displayed, it can't be picked up and does not trigger <a href="#OnPlayerPickUpPickup">OnPlayerPickUpPickup</a> and it will stay after server shutdown.</li>
@@ -721,7 +997,7 @@ native ShowNameTags(show);
 /// <seealso name="ShowNameTags"/>
 /// <seealso name="SetPlayerColor"/>
 /// <remarks>
-///   <b>Marker modes:</b>
+///   <b>Marker modes:</b><p/>
 ///   <ul>
 ///     <li><b><c>PLAYER_MARKERS_MODE_OFF</c></b> 0</li>
 ///     <li><b><c>PLAYER_MARKERS_MODE_GLOBAL</c></b> 1</li>
@@ -747,18 +1023,18 @@ native SetWorldTime(hour);
 /// <summary>Get the name of a weapon.</summary>
 /// <param name="weaponid">The ID of the weapon to get the name of</param>
 /// <param name="weapon">An array to store the weapon's name in, passed by reference</param>
-/// <param name="len">The maximum length of the weapon name to store. Should be <c>sizeof(name)</c></param>
+/// <param name="len">The maximum length of the weapon name to store.</param>
 /// <seealso name="GetPlayerWeapon"/>
 /// <seealso name="AllowInteriorWeapons"/>
 /// <seealso name="GivePlayerWeapon"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The weapon specified does not exist.
 /// </returns>
-native GetWeaponName(weaponid, const weapon[], len);
+native GetWeaponName(weaponid, weapon[], len = sizeof weapon);
 
 /// <param name="enable"><b><c>1</c></b> to enable, <b><c>0</c></b> to disable tire popping</param>
-/// <remarks>This function was removed in <b>SA-MP 0.3</b>. Tire popping is enabled by default. If you want to disable tire popping, you'll have to manually script it using <a href="#OnVehicleDamageStatusUpdate">OnVehicleDamageStatusUpdate</a> and <a href="#UpdateVehicleDamageStatus">UpdateVehicleDamageStatus</a>.</remarks>
+/// <remarks>This function was removed in <b>SA-MP 0.3</b>. Tire popping is enabled by default. If you want to disable tire popping, you'll have to manually script it using <a href="#OnVehicleDamageStatusUpdate">OnVehicleDamageStatusUpdate</a>.</remarks>
 native EnableTirePopping(enable); // deprecated function
 
 /// <summary>Enable friendly fire for team vehicles. Players will be unable to damage teammates' vehicles (<a href="#SetPlayerTeam">SetPlayerTeam</a> must be used!).</summary>
@@ -785,7 +1061,7 @@ native SetWeather(weatherid);
 /// <summary>Get the currently set gravity.</summary>
 /// <seealso name="SetGravity"/>
 /// <returns>The current set gravity (as a float).</returns>
-native GetGravity();
+native Float:GetGravity();
 
 /// <summary>Set the gravity for all players.</summary>
 /// <param name="gravity">The value that the gravity should be set to (between -50 and 50)</param>
@@ -830,7 +1106,7 @@ native EnableZoneNames(enable);
 /// <seealso name="ClearAnimations"/>
 /// <remarks>Only works when placed under <a href="#OnGameModeInit">OnGameModeInit</a>.</remarks>
 /// <remarks>Not using this function causes two-handed weapons (not dual-handed - a single weapon that is held by both hands) to be held in only one hand.</remarks>
-native UsePlayerPedAnims();		// Will cause the players to use CJ running/walking animations
+native UsePlayerPedAnims(); // Will cause the players to use CJ running/walking animations
 
 /// <summary>Disable all the interior entrances and exits in the game (the yellow arrows at doors).</summary>
 /// <seealso name="AllowInteriorWeapons"/>
@@ -880,7 +1156,7 @@ native LimitPlayerMarkerRadius(Float:marker_radius);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>NPCs do not have nametags. These can be scripted with <a href="#Attach3DTextLabelToPlayer">Attach3DTextLabelToPlayer</a>.</remarks>
 /// <returns>This function always return <b><c>1</c></b>.</returns>
-native ConnectNPC(name[], script[]);
+native ConnectNPC(const name[], const script[]);
 
 /// <summary>Check if a player is an actual player or an NPC.</summary>
 /// <param name="playerid">The ID of the player to check</param>
@@ -889,6 +1165,13 @@ native ConnectNPC(name[], script[]);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <returns><b><c>1</c></b> if the player is an NPC, <b><c>0</c></b> if not.</returns>
 native IsPlayerNPC(playerid);
+
+native AddCharModel(baseid, newid, const dffname[], const txdname[]);
+native AddSimpleModel(virtualworld, baseid, newid, const dffname[], const txdname[]);
+native AddSimpleModelTimed(virtualworld, baseid, newid, const dffname[], const txdname[], timeon, timeoff);
+native FindModelFileNameFromCRC(crc, retstr[], retstr_size = sizeof retstr);
+native FindTextureFileNameFromCRC(crc, retstr[], retstr_size = sizeof retstr);
+native RedirectDownload(playerid, const url[]);
 
 // Admin
 
@@ -933,7 +1216,7 @@ native BanEx(playerid, const reason[]);
 /// <remarks>'password 0' will remove the server's password if one is set.</remarks>
 /// <returns>This function always returns <b><c>1</c></b>.</returns>
 /// <remarks>This function will result in <a href="#OnRconCommand">OnRconCommand</a> being called.</remarks>
-native SendRconCommand(command[]);
+native SendRconCommand(const command[]);
 
 /// <summary>Gets a player's network stats and saves them into a string.</summary>
 /// <param name="playerid">The ID of the player you want to get the networkstats of</param>
@@ -951,7 +1234,7 @@ native SendRconCommand(command[]);
 /// <seealso name="NetStats_GetIpPort"/>
 /// <remarks>This function was added in <b>SA-MP 0.3c R4</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function may not return accurate data when used under <a href="#OnPlayerDisconnect">OnPlayerDisconnect</a> if the player has quit normally. It usually returns accurate data if the player has been kicked or has timed out.</remarks>
-native GetPlayerNetworkStats(playerid, retstr[], retstr_size);
+native GetPlayerNetworkStats(playerid, retstr[], retstr_size = sizeof retstr);
 
 /// <summary>Gets the server's network stats and stores them in a string.</summary>
 /// <param name="retstr">The string to store the network stats in, passed by reference</param>
@@ -968,29 +1251,29 @@ native GetPlayerNetworkStats(playerid, retstr[], retstr_size);
 /// <seealso name="NetStats_GetIpPort"/>
 /// <remarks>This function was added in <b>SA-MP 0.3c R4</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Example output:</b>
-///   <code>
-///     Server Ticks: 200<br/>
-///     Messages in Send buffer: 0<br/>
-///     Messages sent: 142<br/>
-///     Bytes sent: 8203<br/>
-///     Acks sent: 11<br/>
-///     Acks in send buffer: 0<br/>
-///     Messages waiting for ack: 0<br/>
-///     Messages resent: 0<br/>
-///     Bytes resent: 0<br/>
-///     Packetloss: 0.0%<br/>
-///     Messages received: 54<br/>
-///     Bytes received: 2204<br/>
-///     Acks received: 0<br/>
-///     Duplicate acks received: 0<br/>
-///     Inst. KBits per second: 28.8<br/>
-///     KBits per second sent: 10.0<br/>
-///     KBits per second received: 2.7<br/>
-///   </code>
+///   <b>Example output:</b><p/>
+///   <c>
+///     Server Ticks: 200<p/>
+///     Messages in Send buffer: 0<p/>
+///     Messages sent: 142<p/>
+///     Bytes sent: 8203<p/>
+///     Acks sent: 11<p/>
+///     Acks in send buffer: 0<p/>
+///     Messages waiting for ack: 0<p/>
+///     Messages resent: 0<p/>
+///     Bytes resent: 0<p/>
+///     Packetloss: 0.0%<p/>
+///     Messages received: 54<p/>
+///     Bytes received: 2204<p/>
+///     Acks received: 0<p/>
+///     Duplicate acks received: 0<p/>
+///     Inst. KBits per second: 28.8<p/>
+///     KBits per second sent: 10.0<p/>
+///     KBits per second received: 2.7<p/>
+///   </c>
 /// </remarks>
 /// <returns>This function always returns <b><c>1</c></b>.</returns>
-native GetNetworkStats(retstr[], retstr_size);
+native GetNetworkStats(retstr[], retstr_size = sizeof retstr);
 
 /// <summary>Returns the SA-MP client version, as reported by the player.</summary>
 /// <param name="playerid">The ID of the player to get the client version of</param>
@@ -1002,7 +1285,7 @@ native GetNetworkStats(retstr[], retstr_size);
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>The string the version gets stored in will be empty if playerid is an NPC.</remarks>
 /// <returns><b><c>1</c></b> on success and <b><c>0</c></b> on failure (if player specified doesn't exist).</returns>
-native GetPlayerVersion(playerid, const version[], len); // Returns the SA-MP client revision as reported by the player
+native GetPlayerVersion(playerid, version[], len = sizeof version); // Returns the SA-MP client revision as reported by the player
 
 /// <summary>Blocks an IP address from further communication with the server for a set amount of time (with wildcards allowed). Players trying to connect to the server with a blocked IP address will receive the generic "You are banned from this server." message. Players that are online on the specified IP before the block will timeout after a few seconds and, upon reconnect, will receive the same message.</summary>
 /// <param name="ip_address">The IP to block</param>
@@ -1011,7 +1294,7 @@ native GetPlayerVersion(playerid, const version[], len); // Returns the SA-MP cl
 /// <seealso name="OnIncomingConnection"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z R2-2</b> and will not work in earlier versions!</remarks>
 /// <remarks>Wildcards can be used with this function, for example blocking the IP <b><c>6.9.*.*</c></b> will block all IPs where the first two octets are <b><c>6</c></b> and <b><c>9</c></b> respectively. Any number can be in place of an asterisk.</remarks>
-native BlockIpAddress(ip_address[], timems);
+native BlockIpAddress(const ip_address[], timems);
 
 
 /// <summary>Unblock an IP address that was previously blocked using <a href="#BlockIpAddress">BlockIpAddress</a>.</summary>
@@ -1019,7 +1302,7 @@ native BlockIpAddress(ip_address[], timems);
 /// <seealso name="BlockIpAddress"/>
 /// <seealso name="OnIncomingConnection"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z R2-2</b> and will not work in earlier versions!</remarks>
-native UnBlockIpAddress(ip_address[]);
+native UnBlockIpAddress(const ip_address[]);
 
 // Deprecated:
 
@@ -1034,7 +1317,7 @@ native UnBlockIpAddress(ip_address[]);
 /// <remarks>Type 'varlist' in the server console to display a list of available server variables and their types.</remarks>
 /// <remarks>When filterscripts or plugins is specified as the varname, this function only returns the name of the first specified filterscript or plugin. This is a bug.</remarks>
 /// <returns>The length of the returned string. <b><c>0</c></b> if the specified server variable is not a string or doesn't exist.</returns>
-native GetServerVarAsString(const varname[], buffer[], len);
+native GetServerVarAsString(const varname[], buffer[], len = sizeof buffer);
 
 /// <summary>Get the integer value of a server variable.</summary>
 /// <param name="varname">The name of the integer variable to get the value of</param>
@@ -1065,7 +1348,7 @@ native GetServerVarAsBool(const varname[]);
 /// <remarks>When filterscripts or plugins are specified as the varname, this function only returns the name of the first specified filterscript or plugin.</remarks>
 /// <remarks>Using this function with anything other than a <b>string</b> (integer, boolean or float) will cause your server to crash. Using it with a nonexistent console variable will also cause your server to crash.</remarks>
 /// <returns>The length of the returned string. <b><c>0</c></b> if the specified console variable is not a string or doesn't exist.</returns>
-native GetConsoleVarAsString(const varname[], buffer[], len);
+native GetConsoleVarAsString(const varname[], buffer[], len = sizeof buffer);
 
 /// <summary>Get the integer value of a console variable.</summary>
 /// <param name="varname">The name of the integer variable to get the value of</param>
@@ -1224,7 +1507,7 @@ native Float:NetStats_PacketLossPercent(playerid);
 /// <seealso name="OnPlayerDisconnect"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Status:</b>
+///   <b>Status:</b><p/>
 ///   <ul>
 ///     <li><b><c>0 - NO_ACTION</c></b></li>
 ///     <li><b><c>1 - DISCONNECT_ASAP</c></b></li>
@@ -1256,7 +1539,7 @@ native NetStats_ConnectionStatus(playerid);
 /// <seealso name="NetStats_PacketLossPercent"/>
 /// <seealso name="NetStats_ConnectionStatus"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z</b> and will not work in earlier versions!</remarks>
-native NetStats_GetIpPort(playerid, ip_port[], ip_port_len);
+native NetStats_GetIpPort(playerid, ip_port[], ip_port_len = sizeof ip_port);
 
 // Menu
 
@@ -1296,7 +1579,7 @@ native DestroyMenu(Menu:menuid);
 /// <summary>Adds an item to a specified menu.</summary>
 /// <param name="menuid">The menu id to add an item to</param>
 /// <param name="column">The column to add the item to</param>
-/// <param name="title">The title for the new menu item</param>
+/// <param name="menutext">The text for the new menu item</param>
 /// <remarks>
 ///   <ul>
 ///     <li>Crashes when passed an invalid menu ID.</li>
@@ -1312,7 +1595,7 @@ native DestroyMenu(Menu:menuid);
 /// <seealso name="DestroyMenu"/>
 /// <seealso name="OnPlayerSelectedMenuRow"/>
 /// <seealso name="OnPlayerExitedMenu"/>
-native AddMenuItem(Menu:menuid, column, const title[]);
+native AddMenuItem(Menu:menuid, column, const menutext[]);
 
 /// <summary>Sets the caption of a column in a menu.</summary>
 /// <param name="menuid">ID of the menu to change</param>
@@ -1336,7 +1619,7 @@ native SetMenuColumnHeader(Menu:menuid, column, const columnheader[]);
 /// <seealso name="OnPlayerExitedMenu"/>
 /// <remarks>Crashes the both server and player if an invalid menu ID given.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Menu and/or player doesn't exist.
 /// </returns>
 native ShowMenuForPlayer(Menu:menuid, playerid);
@@ -1349,7 +1632,7 @@ native ShowMenuForPlayer(Menu:menuid, playerid);
 /// <seealso name="SetMenuColumnHeader"/>
 /// <seealso name="CreateMenu"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
 native HideMenuForPlayer(Menu:menuid, playerid);
@@ -1395,11 +1678,6 @@ native DisableMenuRow(Menu:menuid, row);
 /// <returns>The ID of the player's currently shown menu, or <b><c>INVALID_MENU</c></b> (<b><c>255</c></b>) if no menu shown.</returns>
 native Menu:GetPlayerMenu(playerid);
 
-// Text Draw
-#define TEXT_DRAW_FONT_SPRITE_DRAW	 4
-#define TEXT_DRAW_FONT_MODEL_PREVIEW 5
-
-
 /// <summary>Creates a textdraw. Textdraws are, as the name implies, text (mainly - there can be boxes, sprites and model previews (skins/vehicles/weapons/objects too) that is drawn on a player's screens.</summary>
 /// <param name="x">The X (left/right) coordinate to create the textdraw at</param>
 /// <param name="y">The Y (up/down) coordinate to create the textdraw at</param>
@@ -1411,11 +1689,9 @@ native Menu:GetPlayerMenu(playerid);
 ///   If part of the text is off-screen, the color of the text will not show, only the shadow (if enabled) will.
 /// </remarks>
 /// <remarks>
-///   <em>This applies ONLY to sa-mp versions before 0.3z:</em>
-///   <ul>
-///     <li>Maximum length of textdraw is <b>800</b> characters. Longer text will crash the client in older versions.</li>
-///     <li>If you use color codes (such as <b><c>~R~ ~G~</c></b>) beyond 255th character the client will crash trying to display the textdraw.</li>
-///   </ul>
+///   <em>This applies ONLY to sa-mp versions before 0.3z:</em><p/>
+///   Maximum length of textdraw is <b>800</b> characters. Longer text will crash the client in older versions.<p/>
+///   If you use color codes (such as <b><c>~R~ ~G~</c></b>) beyond 255th character the client will crash trying to display the textdraw.
 /// </remarks>
 /// <remarks>
 ///   The x,y coordinate is the top left coordinate for the text draw area based on a 640x480 "canvas" (irrespective of screen resolution). If you plan on using <a href="#TextDrawAlignment">TextDrawAlignment</a> with alignment <b><c>3</c></b> (right), the x,y coordinate is the top right coordinate for the text draw.<p/>
@@ -1424,7 +1700,7 @@ native Menu:GetPlayerMenu(playerid);
 /// </remarks>
 /// <remarks>Keyboard key mapping codes (such as <b><c>~k~~VEHICLE_ENTER_EXIT~</c></b> don't work beyond 255th character. </remarks>
 /// <returns>The ID of the created textdraw. Textdraw IDs start at <b><c>0</c></b>.</returns>
-native Text:TextDrawCreate(Float:x, Float:y, text[]);
+native Text:TextDrawCreate(Float:x, Float:y, const text[]);
 
 /// <summary>Destroys a previously-created textdraw.</summary>
 /// <param name="text">The ID of the textdraw to destroy. Returned by <a href="#TextDrawCreate">TextDrawCreate</a></param>
@@ -1444,7 +1720,7 @@ native TextDrawLetterSize(Text:text, Float:x, Float:y);
 /// <param name="x">The size on the X axis (left/right) following the same 640x480 grid as <a href="#TextDrawCreate">TextDrawCreate</a></param>
 /// <param name="y">The size on the Y axis (up/down) following the same 640x480 grid as <a href="#TextDrawCreate">TextDrawCreate</a></param>
 /// <remarks>
-///   The x and y have different meanings with different TextDrawAlignment values:
+///   The x and y have different meanings with different TextDrawAlignment values:<p/>
 ///   <ul>
 ///     <li><b><c>1</c></b> (left): they are the right-most corner of the box, absolute coordinates.</li>
 ///     <li><b><c>2</c></b> (center): they need to inverted (switch the two) and the x value is the overall width of the box.</li>
@@ -1477,7 +1753,7 @@ native TextDrawColor(Text:text, color);
 /// <param name="use"><b><c>1</c></b> to show a box or <b><c>0</c></b> to not show a box</param>
 /// <remarks>If the textdraw is already shown, it must be re-shown (<a href="#TextDrawShowForAll">TextDrawShowForAll</a>/<a href="#TextDrawShowForPlayer">TextDrawShowForPlayer</a>) to show the changes of this function.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the textdraw specified does not exist.
 /// </returns>
 native TextDrawUseBox(Text:text, use);
@@ -1494,7 +1770,7 @@ native TextDrawBoxColor(Text:text, color);
 /// <remarks>The shadow can be cut by the box area if the size is set too big for the area.</remarks>
 /// <remarks>If you want to change the shadow of a textdraw that is already shown, you don't have to recreate it. Simply use <a href="#TextDrawShowForPlayer">TextDrawShowForPlayer</a>/<a href="#TextDrawShowForAll">TextDrawShowForAll</a> after modifying the textdraw and the change will be visible.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The textdraw does not exist.
 /// </returns>
 native TextDrawSetShadow(Text:text, size);
@@ -1538,7 +1814,7 @@ native TextDrawSetSelectable(Text:text, set);
 /// <param name="text">The ID of the textdraw to show. Returned by <a href="#TextDrawCreate">TextDrawCreate</a></param>
 /// <remarks>If only a single player will see a textdraw, it might be wise to use player-textdraws instead. This is also useful for textdraws that need to show information specific for an individual player.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means either the player and/or textdraw specified does not exist.
 /// </returns>
 native TextDrawShowForPlayer(playerid, Text:text);
@@ -1557,7 +1833,7 @@ native TextDrawHideForPlayer(playerid, Text:text);
 /// <seealso name="TextDrawHideForPlayer"/>
 /// <seealso name="TextDrawHideForAll"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the textdraw specified does not exist.
 /// </returns>
 native TextDrawShowForAll(Text:text);
@@ -1573,7 +1849,7 @@ native TextDrawHideForAll(Text:text);
 /// <param name="text">The TextDraw to change</param>
 /// <param name="string">The new string for the TextDraw</param>
 /// <remarks>There are limits to the length of textdraw strings - see <a href="http://wiki.sa-mp.com/wiki/Limits">here</a> for more info.</remarks>
-native TextDrawSetString(Text:text, string[]);
+native TextDrawSetString(Text:text, const string[]);
 
 /// <summary>Set the model for a textdraw model preview. Click <a href="http://www.sa-mp.com/stuff/03xShots/pmenu.png">here</a> to see this function's effect.</summary>
 /// <param name="text">The textdraw id that will display the 3D preview</param>
@@ -1616,7 +1892,10 @@ native TextDrawSetPreviewVehCol(Text:text, color1, color2);
 /// <seealso name="GangZoneFlashForAll"/>
 /// <seealso name="GangZoneStopFlashForPlayer"/>
 /// <seealso name="GangZoneStopFlashForAll"/>
-/// <remarks>There is a limit of <b><c>1024</c></b> gangzones.</remarks>
+/// <remarks>
+///   There is a limit of <b><c>1024</c></b> gangzones.<p/>
+///   Putting the parameters in the wrong order results in glitchy behavior.
+/// </remarks>
 /// <remarks>This function merely CREATES the gangzone, you must use <a href="#GangZoneShowForPlayer">GangZoneShowForPlayer</a> or <a href="#GangZoneShowForAll">GangZoneShowForAll</a> to show it.</remarks>
 /// <returns>The ID of the created zone, returns <b><c>-1</c></b> if not created.</returns>
 native GangZoneCreate(Float:minx, Float:miny, Float:maxx, Float:maxy);
@@ -1663,7 +1942,7 @@ native GangZoneShowForPlayer(playerid, zone, color);
 /// <seealso name="GangZoneStopFlashForPlayer"/>
 /// <seealso name="GangZoneStopFlashForAll"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. The gang zone was shown for all players.<br/>
+///   <b><c>1</c></b>: The function executed successfully. The gang zone was shown for all players.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The gangzone does not exist.
 /// </returns>
 native GangZoneShowForAll(zone, color);
@@ -1750,7 +2029,7 @@ native GangZoneStopFlashForPlayer(playerid, zone);
 /// <seealso name="GangZoneFlashForAll"/>
 /// <seealso name="GangZoneStopFlashForPlayer"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is reported even if the gang zone wasn't flashing to begin with.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is reported even if the gang zone wasn't flashing to begin with.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The gangzone specified does not exist.
 /// </returns>
 native GangZoneStopFlashForAll(zone);
@@ -1781,7 +2060,7 @@ native GangZoneStopFlashForAll(zone);
 /// <remarks>drawdistance seems to be a lot smaller when spectating.</remarks>
 /// <remarks>Use <a href="http://wiki.sa-mp.com/wiki/Colors_List#Inline_color_embedding">color embedding</a> for multiple colors in the text.</remarks>
 /// <returns>The ID of the newly created 3D Text Label, or <b><c>INVALID_3DTEXT_ID</c></b> if the 3D Text Label limit (<b><c>MAX_3DTEXT_GLOBAL</c></b>) was reached.</returns>
-native Text3D:Create3DTextLabel(text[], color, Float:X, Float:Y, Float:Z, Float:DrawDistance, virtualworld, testLOS=0);
+native Text3D:Create3DTextLabel(const text[], color, Float:X, Float:Y, Float:Z, Float:DrawDistance, virtualworld, testLOS=0);
 
 /// <summary>Delete a 3D text label (created with <a href="#Create3DTextLabel">Create3DTextLabel</a>).</summary>
 /// <param name="id">The ID of the 3D text label to delete</param>
@@ -1811,8 +2090,8 @@ native Delete3DTextLabel(Text3D:id);
 /// <seealso name="UpdatePlayer3DTextLabelText"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the player and/or label do not exist.
+/// <b><c>1</c></b>: The function executed successfully.<p/>
+/// <b><c>0</c></b>: The function failed to execute. This means the player and/or label do not exist.
 /// </returns>
 native Attach3DTextLabelToPlayer(Text3D:id, playerid, Float:OffsetX, Float:OffsetY, Float:OffsetZ);
 
@@ -1846,14 +2125,14 @@ native Attach3DTextLabelToVehicle(Text3D:id, vehicleid, Float:OffsetX, Float:Off
 /// <seealso name="UpdatePlayer3DTextLabelText"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>If <paramref name="text"/> is empty, the server/clients next to the text might crash!</remarks>
-native Update3DTextLabelText(Text3D:id, color, text[]);
+native Update3DTextLabelText(Text3D:id, color, const text[]);
 
 // Per-player 3D Text Labels
 
 /// <summary>Creates a 3D Text Label only for a specific player.</summary>
 /// <param name="playerid">The player which should see the newly created 3DText Label</param>
 /// <param name="text">The text to display</param>
-/// <param name="color">The <b><c>RGBA</c></b> text color</param>
+/// <param name="color">The text color</param>
 /// <param name="X">X Coordinate (or offset if attached)</param>
 /// <param name="Y">Y Coordinate (or offset if attached)</param>
 /// <param name="Z">Z Coordinate (or offset if attached)</param>
@@ -1871,9 +2150,8 @@ native Update3DTextLabelText(Text3D:id, color, text[]);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>If <paramref name="text"/> is empty, the server/clients next to the text might crash!</remarks>
 /// <remarks>drawdistance seems to be a lot smaller when spectating.</remarks>
-/// <remarks>There's no need to destroy the labels when the player disconnects</remarks>
 /// <returns>The ID of the newly created Player 3D Text Label, or <b><c>INVALID_3DTEXT_ID</c></b> if the Player 3D Text Label limit (<b><c>MAX_3DTEXT_PLAYER</c></b>) was reached.</returns>
-native PlayerText3D:CreatePlayer3DTextLabel(playerid, text[], color, Float:X, Float:Y, Float:Z, Float:DrawDistance, attachedplayer=INVALID_PLAYER_ID, attachedvehicle=INVALID_VEHICLE_ID, testLOS=0);
+native PlayerText3D:CreatePlayer3DTextLabel(playerid, const text[], color, Float:X, Float:Y, Float:Z, Float:DrawDistance, attachedplayer=INVALID_PLAYER_ID, attachedvehicle=INVALID_VEHICLE_ID, testLOS=0);
 
 /// <summary>Destroy a 3D text label that was created using <a href="#CreatePlayer3DTextLabel">CreatePlayer3DTextLabel</a>.</summary>
 /// <param name="playerid">The ID of the player whose 3D text label to delete</param>
@@ -1886,7 +2164,7 @@ native PlayerText3D:CreatePlayer3DTextLabel(playerid, text[], color, Float:X, Fl
 /// <seealso name="UpdatePlayer3DTextLabelText"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the label specified doesn't exist.
 /// </returns>
 native DeletePlayer3DTextLabel(playerid, PlayerText3D:id);
@@ -1905,139 +2183,32 @@ native DeletePlayer3DTextLabel(playerid, PlayerText3D:id);
 /// <seealso name="DeletePlayer3DTextLabel"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>If <paramref name="text"/> is empty, the server/clients next to the text might crash!</remarks>
-native UpdatePlayer3DTextLabelText(playerid, PlayerText3D:id, color, text[]);
-
-// Player GUI Dialog
-#define DIALOG_STYLE_MSGBOX				0
-#define DIALOG_STYLE_INPUT				1
-#define DIALOG_STYLE_LIST				2
-#define DIALOG_STYLE_PASSWORD			3
-#define DIALOG_STYLE_TABLIST			4
-#define DIALOG_STYLE_TABLIST_HEADERS	5
-
+native UpdatePlayer3DTextLabelText(playerid, PlayerText3D:id, color, const text[]);
 
 /// <summary>Shows the player a synchronous (only one at a time) dialog box.</summary>
 /// <param name="playerid">The ID of the player to show the dialog to</param>
 /// <param name="dialogid">An ID to assign this dialog to, so responses can be processed. Max dialogid is <b><c>32767</c></b>. Using negative values will close any open dialog</param>
-/// <param name="style">The <a href="http://wiki.sa-mp.com/wiki/Dialog_Styles">style</a> of the dialog</param>
+/// <param name="style">The style of the dialog</param>
 /// <param name="caption">The title at the top of the dialog. The length of the caption can not exceed more than 64 characters before it starts to cut off</param>
 /// <param name="info">The text to display in the main dialog. Use <b><c>\n</c></b> to start a new line and <b><c>\t</c></b> to tabulate</param>
 /// <param name="button1">The text on the left button</param>
-/// <param name="button2">The text on the right button. Leave it blank ("") to hide it</param>
+/// <param name="button2">The text on the right button. Leave it blank ( "" ) to hide it</param>
 /// <seealso name="TextDrawShowForPlayer"/>
 /// <seealso name="OnDialogResponse"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>Use color embedding for multiple colors in the text. </remarks>
 /// <remarks>Using <b><c>-1</c></b> as dialogid closes all dialogs currently shown on the client's screen. </remarks>
-/// <remarks>
-///   <b>Dialog styles:</b>
-///   <ul>
-///     <li><b><c>DIALOG_STYLE_MSGBOX</c></b></li>
-///     <li><b><c>DIALOG_STYLE_INPUT</c></b></li>
-///     <li><b><c>DIALOG_STYLE_LIST</c></b></li>
-///     <li><b><c>DIALOG_STYLE_PASSWORD</c></b></li>
-///     <li><b><c>DIALOG_STYLE_TABLIST</c></b></li>
-///     <li><b><c>DIALOG_STYLE_TABLIST_HEADERS</c></b></li>
-///   </ul>
-/// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.<p/>
 /// </returns>
-native ShowPlayerDialog(playerid, dialogid, style, caption[], info[], button1[], button2[]);
+native ShowPlayerDialog(playerid, dialogid, style, const caption[], const info[], const button1[], const button2[]);
 
-// --------------------------------------------------
-// Defines
-// --------------------------------------------------
-
-// States
-#define PLAYER_STATE_NONE						(0)
-#define PLAYER_STATE_ONFOOT						(1)
-#define PLAYER_STATE_DRIVER						(2)
-#define PLAYER_STATE_PASSENGER					(3)
-#define PLAYER_STATE_EXIT_VEHICLE				(4) // (used internally)
-#define PLAYER_STATE_ENTER_VEHICLE_DRIVER		(5) // (used internally)
-#define PLAYER_STATE_ENTER_VEHICLE_PASSENGER	(6) // (used internally)
-#define PLAYER_STATE_WASTED						(7)
-#define PLAYER_STATE_SPAWNED					(8)
-#define PLAYER_STATE_SPECTATING					(9)
-
-// Marker modes used by ShowPlayerMarkers()
-#define PLAYER_MARKERS_MODE_OFF			(0)
-#define PLAYER_MARKERS_MODE_GLOBAL		(1)
-#define PLAYER_MARKERS_MODE_STREAMED	(2)
-
-// Weapons
-#define WEAPON_BRASSKNUCKLE				(1)
-#define WEAPON_GOLFCLUB					(2)
-#define WEAPON_NITESTICK				(3)
-#define WEAPON_KNIFE					(4)
-#define WEAPON_BAT						(5)
-#define WEAPON_SHOVEL					(6)
-#define WEAPON_POOLSTICK				(7)
-#define WEAPON_KATANA					(8)
-#define WEAPON_CHAINSAW					(9)
-#define WEAPON_DILDO					(10)
-#define WEAPON_DILDO2					(11)
-#define WEAPON_VIBRATOR					(12)
-#define WEAPON_VIBRATOR2				(13)
-#define WEAPON_FLOWER					(14)
-#define WEAPON_CANE						(15)
-#define WEAPON_GRENADE					(16)
-#define WEAPON_TEARGAS					(17)
-#define WEAPON_MOLTOV					(18)
-#define WEAPON_COLT45					(22)
-#define WEAPON_SILENCED					(23)
-#define WEAPON_DEAGLE					(24)
-#define WEAPON_SHOTGUN					(25)
-#define WEAPON_SAWEDOFF					(26)
-#define WEAPON_SHOTGSPA					(27)
-#define WEAPON_UZI						(28)
-#define WEAPON_MP5						(29)
-#define WEAPON_AK47						(30)
-#define WEAPON_M4						(31)
-#define WEAPON_TEC9						(32)
-#define WEAPON_RIFLE					(33)
-#define WEAPON_SNIPER					(34)
-#define WEAPON_ROCKETLAUNCHER			(35)
-#define WEAPON_HEATSEEKER				(36)
-#define WEAPON_FLAMETHROWER				(37)
-#define WEAPON_MINIGUN					(38)
-#define WEAPON_SATCHEL					(39)
-#define WEAPON_BOMB						(40)
-#define WEAPON_SPRAYCAN					(41)
-#define WEAPON_FIREEXTINGUISHER			(42)
-#define WEAPON_CAMERA					(43)
-#define WEAPON_PARACHUTE				(46)
-#define WEAPON_VEHICLE					(49)
-#define WEAPON_DROWN					(53)
-#define WEAPON_COLLISION				(54)
-
-// Keys
-#define KEY_ACTION				(1)
-#define KEY_CROUCH				(2)
-#define KEY_FIRE				(4)
-#define KEY_SPRINT				(8)
-#define KEY_SECONDARY_ATTACK	(16)
-#define KEY_JUMP				(32)
-#define KEY_LOOK_RIGHT			(64)
-#define KEY_HANDBRAKE			(128)
-#define KEY_LOOK_LEFT			(256)
-#define KEY_SUBMISSION			(512)
-#define KEY_LOOK_BEHIND			(512)
-#define KEY_WALK				(1024)
-#define KEY_ANALOG_UP			(2048)
-#define KEY_ANALOG_DOWN			(4096)
-#define KEY_ANALOG_LEFT			(8192)
-#define KEY_ANALOG_RIGHT		(16384)
-#define KEY_YES					(65536)
-#define KEY_NO					(131072)
-#define KEY_CTRL_BACK			(262144)
-
-#define KEY_UP					(-128)
-#define KEY_DOWN				(128)
-#define KEY_LEFT				(-128)
-#define KEY_RIGHT				(128)
+/// <summary>Get a players unique ID.</summary>
+/// <param name="playerid">The player to get the unique ID of</param>
+/// <param name="serial">Where to save the unique ID</param>
+/// <param name="maxlen">The size of "serial"</param>
+native gpci(playerid, serial[], maxlen);
 
 // --------------------------------------------------
 // Forwards (Callback declarations)
@@ -2050,7 +2221,7 @@ native ShowPlayerDialog(playerid, dialogid, style, caption[], info[], button1[],
 /// <seealso name="OnFilterScriptExit"/>
 /// <remarks>This function can also be used in a filterscript to detect if the gamemode changes with RCON commands like changemode or gmx, as changing the gamemode does not reload a filterscript.</remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in gamemode.
 /// </returns>
@@ -2065,7 +2236,7 @@ forward OnGameModeInit();
 /// <remarks>When using OnGameModeExit in conjunction with the 'rcon gmx' console command keep in mind there is a potential for client bugs to occur an example of this is excessive <a href="#RemoveBuildingForPlayer">RemoveBuildingForPlayer</a> calls during OnGameModeInit which could result in a client crash. </remarks>
 /// <remarks>This callback will NOT be called if the server crashes or the process is killed by other means, such as using the Linux kill command or pressing the close-button on the Windows console. </remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in gamemode.
 /// </returns>
@@ -2092,7 +2263,7 @@ forward OnFilterScriptExit();
 /// <seealso name="OnPlayerFinishedDownloading"/>
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2107,7 +2278,7 @@ forward OnPlayerConnect(playerid);
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <remarks>Some functions might not work correctly when used in this callback because the player is already disconnected when the callback is called. This means that you can't get unambiguous information from functions like <a href="#GetPlayerIp">GetPlayerIp</a> and <a href="#GetPlayerPos">GetPlayerPos</a>.</remarks>
 /// <remarks>
-///   <b>Reasons:</b>
+///   <b>Reasons:</b><p/>
 ///   <ul>
 ///     <li><b><c>0</c></b> - timeout/Crash - the player's connection was lost. Either their game crashed or their network had a fault.</li>
 ///     <li><b><c>1</c></b> - quit - the player purposefully quit, either using the <b><c>/quit (/q)</c></b> command or via the pause menu.</li>
@@ -2115,7 +2286,7 @@ forward OnPlayerConnect(playerid);
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2131,7 +2302,7 @@ forward OnPlayerDisconnect(playerid, reason);
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <remarks>The game sometimes deducts $100 from players after spawn.</remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2151,7 +2322,7 @@ forward OnPlayerSpawn(playerid);
 ///   <b>playerid</b> is the only one who can call the callback. (good to know for anti fake death)
 /// </remarks>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2164,7 +2335,7 @@ forward OnPlayerDeath(playerid, killerid, reason);
 /// <seealso name="SetVehicleToRespawn"/>
 /// <seealso name="CreateVehicle"/>
 /// <returns>
-///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>0</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>1</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2215,8 +2386,9 @@ forward OnPlayerCommandText(playerid, cmdtext[]);
 /// <seealso name="OnPlayerRequestSpawn"/>
 /// <seealso name="AddPlayerClass"/>
 /// <remarks>This callback can also be called by NPC.</remarks>
+/// <remarks>This callback is also called when a player presses <b>F4</b>.</remarks>
 /// <returns>
-///   The player can be forced to spawn when <a href="#SpawnPlayer">SpawnPlayer</a> is used.<p/>
+///   Returning <b><c>0</c></b> in this callback will prevent the player from spawning. The player can be forced to spawn when <a href="#SpawnPlayer">SpawnPlayer</a> is used.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
 forward OnPlayerRequestClass(playerid, classid);
@@ -2262,7 +2434,7 @@ forward OnPlayerExitVehicle(playerid, vehicleid);
 /// <seealso name="SetPlayerSpecialAction"/>
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <remarks>
-///   <b>States:</b>
+///   <b>States:</b><p/>
 ///   <ul>
 ///     <li><b><c>PLAYER_STATE_NONE</c></b> - empty (while initializing)</li>
 ///     <li><b><c>PLAYER_STATE_ONFOOT</c></b> - player is on foot</li>
@@ -2485,17 +2657,15 @@ forward OnVehicleRespray(playerid, vehicleid, color1, color2);
 
 /// <summary>This callback is called when a vehicle element such as doors, tires, panels, or lights change their damage status.</summary>
 /// <param name="vehicleid">The ID of the vehicle that was changed its damage status</param>
-/// <param name="playerid">The ID of the player who synced the change in the damage status. The server only accepts damage status updates coming from the driver of the vehicle, so this will always be the driver of the vehicle.</param>
+/// <param name="playerid">The ID of the player who synced the change in the damage status (who had the car damaged or repaired)</param>
 /// <seealso name="GetVehicleDamageStatus"/>
 /// <seealso name="UpdateVehicleDamageStatus"/>
 /// <remarks>This callback was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <remarks>The client sometimes reports damage status (sometimes multiple times) when entering a vehicle, with all 0 values (so no damage status actually changes).</remarks>
-/// <remarks>When this callback is invoked, the new damage status will already be applied and can be read by <a href="#GetVehicleDamageStatus">GetVehicleDamageStatus</a>. There is no way to get the old damage status unless you save it yourself manually.</remarks>
-/// <remarks>The client only reports this for cars and motorcycles. For motorcycles, only tire damage is reported. See <a href="#Appendix_Vehicle_Damage_Status_vehiclesupport">Vehicle Damage Status: vehicle support</a>.</remarks>
+/// <remarks>This does not include vehicle health changes</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback. The gamemode will still receive the callback.<br/>
+///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
-///   It is always called first in filterscripts.
+///   It is always called first in filterscripts.<p/>
 /// </returns>
 forward OnVehicleDamageStatusUpdate(vehicleid, playerid);
 
@@ -2563,24 +2733,24 @@ forward OnPlayerInteriorChange(playerid, newinteriorid, oldinteriorid);
 
 /// <summary>This callback is called when the state of any supported key is changed (pressed/released). Directional keys do not trigger OnPlayerKeyStateChange (up/down/left/right).</summary>
 /// <param name="playerid">The ID of the player that pressed or released a key</param>
-/// <param name="newkeys">A map (bitmask) of the <a href="#Appendix_Keys">keys</a> currently held</param>
-/// <param name="oldkeys">A map (bitmask) of the <a href="#Appendix_Keys">keys</a> held prior to the current change</param>
+/// <param name="newkeys">A map (bitmask) of the keys currently held - see <a href="http://wiki.sa-mp.com/wiki/Keys">here</a></param>
+/// <param name="oldkeys">A map (bitmask) of the keys held prior to the current change - see <a href="http://wiki.sa-mp.com/wiki/Keys">here</a></param>
 /// <seealso name="GetPlayerKeys"/>
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <remarks>
-///   Useful macros:
+///   Useful macros:<p/>
 ///   <code>
-///     // HOLDING(keys)<br/>
-///     #define HOLDING(%0) ((newkeys &amp; (%0)) == (%0))<br/>
-///     <br/>
-///     // PRESSED(keys)<br/>
-///     #define PRESSED(%0) (((newkeys &amp; (%0)) == (%0)) &amp;&amp; ((oldkeys &amp; (%0)) != (%0)))<br/>
-///     <br/>
-///     // PRESSING(keyVariable, keys)<br/>
-///     #define PRESSING(%0,%1) (%0 &amp; (%1))<br/>
-///     <br/>
-///     // RELEASED(keys)<br/>
-///     #define RELEASED(%0) (((newkeys &amp; (%0)) != (%0)) &amp;&amp; ((oldkeys &amp; (%0)) == (%0)))<br/>
+///     // HOLDING(keys)<p/>
+///     #define HOLDING(%0) ((newkeys &amp; (%0)) == (%0))<p/>
+///     <p/>
+///     // PRESSED(keys)<p/>
+///     #define PRESSED(%0) (((newkeys &amp; (%0)) == (%0)) &amp;&amp; ((oldkeys &amp; (%0)) != (%0)))<p/>
+///     <p/>
+///     // PRESSING(keyVariable, keys)<p/>
+///     #define PRESSING(%0,%1) (%0 &amp; (%1))<p/>
+///     <p/>
+///     // RELEASED(keys)<p/>
+///     #define RELEASED(%0) (((newkeys &amp; (%0)) != (%0)) &amp;&amp; ((oldkeys &amp; (%0)) == (%0)))<p/>
 ///   </code>
 /// </remarks>
 /// <returns>
@@ -2603,7 +2773,7 @@ forward OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
 ///   This callback does not handle returns.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
-forward OnRconLoginAttempt(ip[], password[], success);
+forward OnRconLoginAttempt( ip[], password[], success );
 
 /// <summary>This callback is called every time a client/player updates the server with their status. It is often used to create custom callbacks for client updates that aren't actively tracked by the server, such as health or armor updates or players switching weapons.</summary>
 /// <param name="playerid">ID of the player sending an update packet</param>
@@ -2611,7 +2781,7 @@ forward OnRconLoginAttempt(ip[], password[], success);
 /// <remarks>This callback is called, on average, 30 times per second, per player; only use it when you know what it's meant for (or more importantly what it's NOT meant for). </remarks>
 /// <remarks>The frequency with which this callback is called for each player varies, depending on what the player is doing. Driving or shooting will trigger a lot more updates than idling. </remarks>
 /// <returns>
-///   <b><c>0</c></b> - Update from this player will not be replicated to other clients.<br/>
+///   <b><c>0</c></b> - Update from this player will not be replicated to other clients.<p/>
 ///   <b><c>1</c></b> - Indicates that this update can be processed normally and sent to other players.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2698,7 +2868,7 @@ forward OnActorStreamOut(actorid, forplayerid);
 /// <summary>This callback is called when a player responds to a dialog shown using <a href="#ShowPlayerDialog">ShowPlayerDialog</a> by either clicking a button, pressing ENTER/ESC or double-clicking a list item (if using a list style dialog).</summary>
 /// <param name="playerid">The ID of the player that responded to the dialog</param>
 /// <param name="dialogid">The ID of the dialog the player responded to, assigned in ShowPlayerDialog</param>
-/// <param name="response"><b><c>1</c></b> for left button and <b><c>0</c></b> for right button (or when pressing escape)</param>
+/// <param name="response"><b><c>1</c></b> for left button and <b><c>0</c></b> for right button (if only one button shown, always <b><c>1</c></b>)</param>
 /// <param name="listitem">The ID of the list item selected by the player (starts at <b><c>0</c></b>) (only if using a list style dialog)</param>
 /// <param name="inputtext">The text entered into the input box by the player or the selected list item text</param>
 /// <seealso name="ShowPlayerDialog"/>
@@ -2728,7 +2898,7 @@ forward OnDialogResponse(playerid, dialogid, response, listitem, inputtext[]);
 ///   The amount is always the maximum damage the weaponid can do, even when the health left is less than that maximum damage. So when a player has <b><c>100.0</c></b> health and gets shot with a Desert Eagle which has a damage value of <b><c>46.2</c></b>, it takes 3 shots to kill that player. All 3 shots will show an amount of <b><c>46.2</c></b>, even though when the last shot hits, the player only has <b><c>7.6</c></b> health left.
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<br/>
+///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<p/>
 ///   <b><c>0</c></b> - Allows this callback to be called in other filterscripts.<p/>
 ///   It is always called first in filterscripts so returning <b><c>1</c></b> there blocks other filterscripts from seeing it.
 /// </returns>
@@ -2751,7 +2921,7 @@ forward OnPlayerTakeDamage(playerid, issuerid, Float:amount, weaponid, bodypart)
 ///   The amount is always the maximum damage the weaponid can do, even when the health left is less than that maximum damage. So when a player has <b><c>100.0</c></b> health and gets shot with a Desert Eagle which has a damage value of <b><c>46.2</c></b>, it takes 3 shots to kill that player. All 3 shots will show an amount of <b><c>46.2</c></b>, even though when the last shot hits, the player only has <b><c>7.6</c></b> health left.
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<br/>
+///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<p/>
 ///   <b><c>0</c></b> - Allows this callback to be called in other filterscripts.<p/>
 ///   It is always called first in filterscripts so returning <b><c>1</c></b> there blocks other filterscripts from seeing it.
 /// </returns>
@@ -2774,7 +2944,7 @@ forward OnPlayerGiveDamage(playerid, damagedid, Float:amount, weaponid, bodypart
 /// <remarks>This callback was added in <b>SA-MP 0.3.7</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function does not get called if the actor is set invulnerable (WHICH IS BY DEFAULT). See <a href="#SetActorInvulnerable">SetActorInvulnerable</a>.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<br/>
+///   <b><c>1</c></b> - Callback will not be called in other filterscripts.<p/>
 ///   <b><c>0</c></b> - Allows this callback to be called in other filterscripts.<p/>
 ///   It is always called first in filterscripts so returning <b><c>1</c></b> there blocks other filterscripts from seeing it.
 /// </returns>
@@ -2791,7 +2961,7 @@ forward OnPlayerGiveDamageActor(playerid, damaged_actorid, Float:amount, weaponi
 /// <remarks>This callback was added in <b>SA-MP 0.3d</b> and will not work in earlier versions!</remarks>
 /// <remarks>The Z value returned will be <b><c>0</c></b> (invalid) if it is far away from the player; use the <a href="http://forum.sa-mp.com/showthread.php?t=275492">MapAndreas plugin</a> to get a more accurate Z coordinate.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in gamemode.
 /// </returns>
@@ -2836,7 +3006,7 @@ forward OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid);
 /// <seealso name="UnBlockIpAddress"/>
 /// <remarks> 	This callback was added in <b>SA-MP 0.3z R2-2</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2853,7 +3023,7 @@ forward OnIncomingConnection(playerid, ip_address[], port);
 /// <remarks>This callback was added in <b>SA-MP 0.3z R4</b> and will not work in earlier versions!</remarks>
 /// <remarks>This callback is called very frequently per second per trailer. You should refrain from implementing intensive calculations or intensive file writing/reading operations in this callback. </remarks>
 /// <returns>
-///   <b><c>0</c></b> - Cancels any trailer updates from being sent to other players. Update is still sent to the updating player.<br/>
+///   <b><c>0</c></b> - Cancels any trailer updates from being sent to other players. Update is still sent to the updating player.<p/>
 ///   <b><c>1</c></b> - Processes the trailer update as normal and synchronizes it between all players.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
@@ -2868,13 +3038,23 @@ forward OnTrailerUpdate(playerid, vehicleid);
 /// <remarks>This callback can also be called by NPC.</remarks>
 /// <remarks>This callback is only called when a vehicle's siren is toggled on or off, NOT when the alternate siren is in use (holding horn).</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent gamemode from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent gamemode from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the gamemode.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
 forward OnVehicleSirenStateChange(playerid, vehicleid, newstate);
 
-#define CLICK_SOURCE_SCOREBOARD		0
+/// <summary>This callback is called when a player finishes downloading custom models. For more information on how to add custom models to your server, see <a href="http://forum.sa-mp.com/showthread.php?t=644105">the release thread</a> and <a href="http://forum.sa-mp.com/showthread.php?t=644123">this tutorial</a>.</summary>
+/// <param name="playerid">The ID of the player that finished downloading custom models</param>
+/// <param name="virtualworld">The ID of the virtual world the player finished downloading custom models for</param>
+/// <seealso name="OnPlayerConnect"/>
+/// <seealso name="OnPlayerDisconnect"/>
+/// <seealso name="OnIncomingConnection"/>
+/// <remarks>This callback was added in <b>SA-MP 0.3DL</b> and will not work in earlier versions!</remarks>
+/// <remarks>This callback is called every time a player changes virtual worlds, even if there are no custom models present in that world.</remarks>
+/// <returns>This callback does not handle returns.</returns>
+forward OnPlayerFinishedDownloading(playerid, virtualworld);
+forward OnPlayerRequestDownload(playerid, type, crc);
 
 /// <summary>Called when a player double-clicks on a player on the scoreboard.</summary>
 /// <param name="playerid">The ID of the player that clicked on a player on the scoreboard</param>
@@ -2882,23 +3062,13 @@ forward OnVehicleSirenStateChange(playerid, vehicleid, newstate);
 /// <param name="source">The source of the player's click</param>
 /// <seealso name="OnPlayerClickTextDraw"/>
 /// <remarks>This callback was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <remarks>
-///   <b>sources:</b>
-///   <ul>
-///     <li><b><c>CLICK_SOURCE_SCOREBOARD(0)</c></b> the player list shown when pressing TAB</li>
-///   </ul>
-/// </remarks>
+/// <remarks>There is currently only one <paramref name="source"/> (<b><c>0 - CLICK_SOURCE_SCOREBOARD</c></b>). The existence of this argument suggests that more sources may be supported in the future.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other filterscripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next filterscript.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
 forward OnPlayerClickPlayer(playerid, clickedplayerid, source);
-
-#define EDIT_RESPONSE_CANCEL		0
-#define EDIT_RESPONSE_FINAL			1
-#define EDIT_RESPONSE_UPDATE		2
-
 
 /// <summary>This callback is called when a player finishes editing an object (<a href="#EditObject">EditObject</a>/<a href="#EditPlayerObject">EditPlayerObject</a>).</summary>
 /// <param name="playerid">The ID of the player that edited an object</param>
@@ -2918,11 +3088,11 @@ forward OnPlayerClickPlayer(playerid, clickedplayerid, source);
 /// <remarks>This callback was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>When using <b><c>EDIT_RESPONSE_UPDATE</c></b> be aware that this callback will not be called when releasing an edit in progress resulting in the last update of <b><c>EDIT_RESPONSE_UPDATE</c></b> being out of sync of the objects current position.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next script.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
-forward OnPlayerEditObject( playerid, playerobject, objectid, response,
+forward OnPlayerEditObject( playerid, playerobject, objectid, response, 
 Float:fX, Float:fY, Float:fZ, Float:fRotX, Float:fRotY, Float:fRotZ );
 
 
@@ -2946,18 +3116,14 @@ Float:fX, Float:fY, Float:fZ, Float:fRotX, Float:fRotY, Float:fRotZ );
 /// <remarks>This callback was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>Editions should be discarded if response was <b><c>0</c></b> (cancelled). This must be done by storing the offsets etc. in an array BEFORE using <a href="#EditAttachedObject">EditAttachedObject</a>.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next script.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
-forward OnPlayerEditAttachedObject(playerid, response, index, modelid, boneid,
+forward OnPlayerEditAttachedObject( playerid, response, index, modelid, boneid,
 Float:fOffsetX, Float:fOffsetY, Float:fOffsetZ,
 Float:fRotX, Float:fRotY, Float:fRotZ,
 Float:fScaleX, Float:fScaleY, Float:fScaleZ );
-
-#define SELECT_OBJECT_GLOBAL_OBJECT	1
-#define SELECT_OBJECT_PLAYER_OBJECT 2
-
 
 /// <summary>This callback is called when a player selects an object after <a href="#SelectObject">SelectObject</a> has been used.</summary>
 /// <param name="playerid">The ID of the player that selected an object</param>
@@ -2970,18 +3136,11 @@ Float:fScaleX, Float:fScaleY, Float:fScaleZ );
 /// <seealso name="SelectObject"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<br/>
+///   <b><c>1</c></b> - Will prevent other scripts from receiving this callback.<p/>
 ///   <b><c>0</c></b> - Indicates that this callback will be passed to the next script.<p/>
 ///   It is always called first in filterscripts.
 /// </returns>
 forward OnPlayerSelectObject(playerid, type, objectid, modelid, Float:fX, Float:fY, Float:fZ);
-
-#define BULLET_HIT_TYPE_NONE			0
-#define BULLET_HIT_TYPE_PLAYER			1
-#define BULLET_HIT_TYPE_VEHICLE			2
-#define BULLET_HIT_TYPE_OBJECT			3
-#define BULLET_HIT_TYPE_PLAYER_OBJECT	4
-
 
 /// <summary>This callback is called when a player fires a shot from a weapon. Only bullet weapons are supported. Only <b>passenger</b> drive-by is supported (not driver drive-by, and not sea sparrow / hunter shots).</summary>
 /// <param name="playerid">The ID of the player that shot a weapon</param>
@@ -3004,7 +3163,7 @@ forward OnPlayerSelectObject(playerid, type, objectid, modelid, Float:fX, Float:
 /// <remarks><b><c>BULLET_HIT_TYPE_PLAYER</c></b> is also called for NPCs. Actors are ignored by this callback and detects as <b><c>BULLET_HIT_TYPE_NONE</c></b>.</remarks>
 /// <remarks>This callback is only called when lag compensation is <b>enabled</b>. </remarks>
 /// <remarks>
-///   If hittype is:
+///   If hittype is:<p/>
 ///   <ul>
 ///     <li>- <b><c>BULLET_HIT_TYPE_NONE</c></b>: the fX, fY and fZ parameters are normal coordinates, will give 0.0 for coordinates if nothing was hit (e.g. far object that the bullet can't reach);</li>
 ///     <li>- Others: the fX, fY and fZ are offsets relative to the hitid.</li>
@@ -3019,20 +3178,26 @@ forward OnPlayerSelectObject(playerid, type, objectid, modelid, Float:fX, Float:
 /// </remarks>
 /// <remarks><a href="#GetPlayerLastShotVectors">GetPlayerLastShotVectors</a> can be used in this callback for more detailed bullet vector information.</remarks>
 /// <returns>
-///   <b><c>0</c></b> - Prevent the bullet from causing damage.<br/>
+///   <b><c>0</c></b> - Prevent the bullet from causing damage.<p/>
 ///   <b><c>1</c></b> - Allow the bullet to cause damage.<p/>
 ///   It is always called first in filterscripts so returning <b><c>0</c></b> there also blocks other scripts from seeing it.
 /// </returns>
 forward OnPlayerWeaponShot(playerid, weaponid, hittype, hitid, Float:fX, Float:fY, Float:fZ);
 
+/// <summary>This callback is called when a SendClientCheck request comletes</summary>
+/// <param name="playerid">The ID of the player checked</param>
+/// <param name="actionid">The type of check performed</param>
+/// <param name="memaddr">The address requested</param>
+/// <param name="retndata">The result of the check</param>
+/// <seealso name="SendClientCheck"/>
+forward OnClientCheckResponse(playerid, actionid, memaddr, retndata);
+
+/// <summary>This callback is called when a SendClientCheck request comletes</summary>
+/// <param name="playerid">The ID of the player who got cash from the game</param>
+/// <param name="amount">The amount of cash given</param>
+/// <param name="source">Where the money came from</param>
+/// <remarks>Doesn't work</remarks>
+forward OnScriptCash(playerid, amount, source);
+
 // --------------------------------------------------
 
-/// <summary>Fetch the GPCI of a user, this is linked to their SAMP/GTA on their computer.</summary>
-/// <param name="playerid">The ID of the player to fetch their GPCI</param>
-/// <param name="serial">String to store the fetched GPCI in</param>
-/// <param name="len">Assigned size of the string, should use sizeof()</param>
-/// <seealso name="GetNetworkStats"/>
-/// <seealso name="GetPlayerNetworkStats"/>
-/// <remarks>A player's GPCI is NOT UNIQUE, some players may have similar or the same GPCI, don't ban solely due to a GPCI match.</remarks>
-/// <returns>This function will return the string value of a user's GPCI.</returns>
-native gpci(playerid, serial[], len);

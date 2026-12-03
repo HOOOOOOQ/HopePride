@@ -1,60 +1,97 @@
 /*  SA-MP Player Functions
  *
- *  (c) Copyright 2005-2015, SA-MP Team
+ *  (c) Copyright 2005-2017, SA-MP Team
  *
  */
 
-#if defined _players_included
+#if defined _INC_a_players
 	#endinput
 #endif
+#define _INC_a_players
 #define _players_included
-#pragma library players
 
-#define SPECIAL_ACTION_NONE				0
-#define SPECIAL_ACTION_DUCK				1
-#define SPECIAL_ACTION_USEJETPACK		2
-#define SPECIAL_ACTION_ENTER_VEHICLE	3
-#define SPECIAL_ACTION_EXIT_VEHICLE     4
-#define SPECIAL_ACTION_DANCE1			5
-#define SPECIAL_ACTION_DANCE2			6
-#define SPECIAL_ACTION_DANCE3			7
-#define SPECIAL_ACTION_DANCE4			8
-#define SPECIAL_ACTION_HANDSUP			10
-#define SPECIAL_ACTION_USECELLPHONE		11
-#define SPECIAL_ACTION_SITTING			12
-#define SPECIAL_ACTION_STOPUSECELLPHONE 13
-#define SPECIAL_ACTION_DRINK_BEER		20
-#define SPECIAL_ACTION_SMOKE_CIGGY		21
-#define SPECIAL_ACTION_DRINK_WINE		22
-#define SPECIAL_ACTION_DRINK_SPRUNK		23
-#define SPECIAL_ACTION_PISSING			68
-#define SPECIAL_ACTION_CUFFED			24
-#define SPECIAL_ACTION_CARRY			25
+#define SAMP_CONST_CORRECT
 
-#define FIGHT_STYLE_NORMAL				4
-#define FIGHT_STYLE_BOXING				5
-#define FIGHT_STYLE_KUNGFU				6
-#define FIGHT_STYLE_KNEEHEAD			7
-#define FIGHT_STYLE_GRABKICK			15
-#define FIGHT_STYLE_ELBOW				16
+#pragma tabsize 4
 
-#define WEAPONSKILL_PISTOL 				0
-#define WEAPONSKILL_PISTOL_SILENCED		1
-#define WEAPONSKILL_DESERT_EAGLE		2
-#define WEAPONSKILL_SHOTGUN				3
-#define WEAPONSKILL_SAWNOFF_SHOTGUN		4
-#define WEAPONSKILL_SPAS12_SHOTGUN		5
-#define WEAPONSKILL_MICRO_UZI			6
-#define WEAPONSKILL_MP5					7
-#define WEAPONSKILL_AK47				8
-#define WEAPONSKILL_M4					9
-#define WEAPONSKILL_SNIPERRIFLE			10
+// Limits
+#if !defined MAX_PLAYER_ATTACHED_OBJECTS
+	#define MAX_PLAYER_ATTACHED_OBJECTS        (10)
+#endif
 
-#define WEAPONSTATE_UNKNOWN				-1
-#define WEAPONSTATE_NO_BULLETS			0
-#define WEAPONSTATE_LAST_BULLET			1
-#define WEAPONSTATE_MORE_BULLETS		2
-#define WEAPONSTATE_RELOADING			3
+#if !defined MAX_CHATBUBBLE_LENGTH
+	#define MAX_CHATBUBBLE_LENGTH              (144)
+#endif
+
+#define SPECIAL_ACTION_NONE                    (0)
+#define SPECIAL_ACTION_DUCK                    (1)
+#define SPECIAL_ACTION_USEJETPACK              (2)
+#define SPECIAL_ACTION_ENTER_VEHICLE           (3)
+#define SPECIAL_ACTION_EXIT_VEHICLE            (4)
+#define SPECIAL_ACTION_DANCE1                  (5)
+#define SPECIAL_ACTION_DANCE2                  (6)
+#define SPECIAL_ACTION_DANCE3                  (7)
+#define SPECIAL_ACTION_DANCE4                  (8)
+#define SPECIAL_ACTION_HANDSUP                 (10)
+#define SPECIAL_ACTION_USECELLPHONE            (11)
+#define SPECIAL_ACTION_SITTING                 (12)
+#define SPECIAL_ACTION_STOPUSECELLPHONE        (13)
+#define SPECIAL_ACTION_DRINK_BEER              (20)
+#define SPECIAL_ACTION_SMOKE_CIGGY             (21)
+#define SPECIAL_ACTION_DRINK_WINE              (22)
+#define SPECIAL_ACTION_DRINK_SPRUNK            (23)
+#define SPECIAL_ACTION_PISSING                 (68)
+#define SPECIAL_ACTION_CUFFED                  (24)
+#define SPECIAL_ACTION_CARRY                   (25)
+
+#define FIGHT_STYLE_NORMAL                     (4)
+#define FIGHT_STYLE_BOXING                     (5)
+#define FIGHT_STYLE_KUNGFU                     (6)
+#define FIGHT_STYLE_KNEEHEAD                   (7)
+#define FIGHT_STYLE_GRABKICK                   (15)
+#define FIGHT_STYLE_ELBOW                      (16)
+
+#define WEAPONSKILL_PISTOL                     (0)
+#define WEAPONSKILL_PISTOL_SILENCED            (1)
+#define WEAPONSKILL_DESERT_EAGLE               (2)
+#define WEAPONSKILL_SHOTGUN                    (3)
+#define WEAPONSKILL_SAWNOFF_SHOTGUN            (4)
+#define WEAPONSKILL_SPAS12_SHOTGUN             (5)
+#define WEAPONSKILL_MICRO_UZI                  (6)
+#define WEAPONSKILL_MP5                        (7)
+#define WEAPONSKILL_AK47                       (8)
+#define WEAPONSKILL_M4                         (9)
+#define WEAPONSKILL_SNIPERRIFLE                (10)
+
+#define WEAPONSTATE_UNKNOWN                    (-1)
+#define WEAPONSTATE_NO_BULLETS                 (0)
+#define WEAPONSTATE_LAST_BULLET                (1)
+#define WEAPONSTATE_MORE_BULLETS               (2)
+#define WEAPONSTATE_RELOADING                  (3)
+
+// PVar enumeration
+#define PLAYER_VARTYPE_NONE                    (0)
+#define PLAYER_VARTYPE_INT                     (1)
+#define PLAYER_VARTYPE_STRING                  (2)
+#define PLAYER_VARTYPE_FLOAT                   (3)
+
+#define MAPICON_LOCAL                          (0) // displays in the player's local area
+#define MAPICON_GLOBAL                         (1) // displays always
+#define MAPICON_LOCAL_CHECKPOINT               (2) // displays in the player's local area and has a checkpoint marker
+#define MAPICON_GLOBAL_CHECKPOINT              (3) // displays always and has a checkpoint marker
+
+#define CAMERA_CUT                             (2)
+#define CAMERA_MOVE                            (1)
+
+// Spectating
+#define SPECTATE_MODE_NORMAL                   (1)
+#define SPECTATE_MODE_FIXED                    (2)
+#define SPECTATE_MODE_SIDE                     (3)
+
+// Recording for NPC playback
+#define PLAYER_RECORDING_TYPE_NONE             (0)
+#define PLAYER_RECORDING_TYPE_DRIVER           (1)
+#define PLAYER_RECORDING_TYPE_ONFOOT           (2)
 
 // Player
 
@@ -84,7 +121,7 @@ native SetSpawnInfo(playerid, team, skin, Float:x, Float:y, Float:z, Float:rotat
 /// <seealso name="OnPlayerSpawn"/>
 /// <remarks>Kills the player if they are in a vehicle and then they spawn with a bottle in their hand.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native SpawnPlayer(playerid);
@@ -103,7 +140,7 @@ native SpawnPlayer(playerid);
 /// <seealso name="GetVehiclePos"/>
 /// <remarks>Using this function on a player in a vehicle will instantly remove them from the vehicle. Useful for quickly ejecting players.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerPos(playerid, Float:x, Float:y, Float:z);
@@ -117,7 +154,7 @@ native SetPlayerPos(playerid, Float:x, Float:y, Float:z);
 /// <seealso name="OnPlayerClickMap"/>
 /// <remarks>This function does not work if the new coordinates are far away from where the player currently is. The Z height will be <b><c>0</c></b>, which will likely put them underground. It is highly recommended that the <a href="http://forum.sa-mp.com/showthread.php?t=275492">MapAndreas plugin</a> be used instead.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerPosFindZ(playerid, Float:x, Float:y, Float:z);
@@ -142,10 +179,10 @@ native GetPlayerPos(playerid, &Float:x, &Float:y, &Float:z);
 /// <seealso name="SetPlayerPos"/>
 /// <remarks>Angles are reversed in GTA:SA; 90 degrees would be East in the real world, but in GTA:SA 90 degrees is in fact West. North and South are still 0/360 and 180. To convert this, simply do <b>360 - angle</b>.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
-native SetPlayerFacingAngle(playerid,Float:ang);
+native SetPlayerFacingAngle(playerid, Float:ang);
 
 /// <summary>Gets the angle a player is facing.</summary>
 /// <param name="playerid">The player you want to get the angle of</param>
@@ -154,7 +191,7 @@ native SetPlayerFacingAngle(playerid,Float:ang);
 /// <seealso name="SetPlayerFacingAngle"/>
 /// <remarks>Angles are reversed in GTA:SA; 90 degrees would be East in the real world, but in GTA:SA 90 degrees is in fact West. North and South are still 0/360 and 180. To convert this, simply do <b>360 - angle</b>.</remarks>
 /// <remarks>Angles returned when inside a vehicle is rarely correct. To get the correct facing angle while inside a vehicle, use <a href="#GetVehicleZAngle">GetVehicleZAngle</a>.</remarks>
-native GetPlayerFacingAngle(playerid,&Float:ang);
+native GetPlayerFacingAngle(playerid, &Float:ang);
 
 /// <summary>Checks if a player is in range of a point. This native function is faster than the PAWN implementation using distance formula.</summary>
 /// <param name="playerid">The ID of the player</param>
@@ -203,10 +240,10 @@ native IsPlayerStreamedIn(playerid, forplayerid);
 /// <seealso name="LinkVehicleToInterior"/>
 /// <seealso name="OnPlayerInteriorChange"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
-native SetPlayerInterior(playerid,interiorid);
+native SetPlayerInterior(playerid, interiorid);
 
 /// <summary>Retrieves the player's current interior. A list of currently known interiors with their positions can be found on <a href="http://wiki.sa-mp.com/wiki/InteriorIDs">this</a> page.</summary>
 /// <param name="playerid">The player to get the interior ID of</param>
@@ -227,7 +264,7 @@ native GetPlayerInterior(playerid);
 /// <remarks>If a player's health is set to <b><c>0</c></b> or a minus value, they will die instantly.</remarks>
 /// <remarks>If a player's health is below <b><c>10</c></b> or above <b><c>98303</c></b>, their health bar will flash. </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerHealth(playerid, Float:health);
@@ -243,8 +280,8 @@ native SetPlayerHealth(playerid, Float:health);
 ///   Health is obtained rounded to integers: set <b><c>50.15</c></b>, but get <b><c>50.0</c></b>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b> - success.<br/>
-///   <b><c>0</c></b> - failure (i.e. player not connected).
+///   <b><c>1</c></b> - success.<p/>
+///   <b><c>0</c></b> - failure (i.e. player not connected).<p/>
 /// </returns>
 native GetPlayerHealth(playerid, &Float:health);
 
@@ -257,7 +294,7 @@ native GetPlayerHealth(playerid, &Float:health);
 /// <remarks>Armour is obtained rounded to integers: set <b><c>50.15</c></b>, but get <b><c>50.0</c></b></remarks>
 /// <remarks>The function's name is armour, not armor (Americanized). This is inconsistent with the rest of SA-MP, so remember that.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerArmour(playerid, Float:armour);
@@ -272,8 +309,8 @@ native SetPlayerArmour(playerid, Float:armour);
 /// <remarks>Armour is obtained rounded to integers: set <b><c>50.15</c></b>, but get <b><c>50.0</c></b> </remarks>
 /// <remarks>The function's name is armour, not armor (Americanized). This is inconsistent with the rest of SA-MP, so remember that.</remarks>
 /// <returns>
-///   <b><c>1</c></b> - success.<br/>
-///   <b><c>0</c></b> - failure (i.e. player not connected).
+///   <b><c>1</c></b> - success.<p/>
+///   <b><c>0</c></b> - failure (i.e. player not connected).<p/>
 /// </returns>
 native GetPlayerArmour(playerid, &Float:armour);
 
@@ -286,8 +323,8 @@ native GetPlayerArmour(playerid, &Float:armour);
 /// <seealso name="SetPlayerArmedWeapon"/>
 /// <remarks>Set the ammo to <b><c>0</c></b> to remove a weapon from a player's inventory. Note that the weapon will still show up in <a href="#GetPlayerWeaponData">GetPlayerWeaponData</a>, albeit with <b><c>0</c></b> ammo.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is also returned when the weapon slot specified is invalid (not 0-12).<br/>
-///   <b><c>0</c></b>: The function failed to execute. The player isn't connected.
+///   <b><c>1</c></b>: The function executed successfully. Success is also returned when the weapon slot specified is invalid (not 0-12).<p/>
+///   <b><c>0</c></b>: The function failed to execute. The player isn't connected.<p/>
 /// </returns>
 native SetPlayerAmmo(playerid, weaponid, ammo);
 
@@ -303,16 +340,17 @@ native GetPlayerAmmo(playerid);
 /// <param name="playerid">The ID of the player to obtain the weapon state of</param>
 /// <seealso name="GivePlayerWeapon"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <returns>
-///   The state of the player's weapon:
+/// <remarks>
+///   <b>Weapon states:</b><p/>
 ///   <ul>
-///     <li><b><c>WEAPONSTATE_UNKNOWN(-1)</c></b> - returned if the player's state is not <b><c>PLAYER_STATE_ONFOOT(1)</c></b></li>
-///     <li><b><c>WEAPONSTATE_NO_BULLETS(0)</c></b> - the weapon has no remaining ammo (or the playerid is not connected)</li>
-///     <li><b><c>WEAPONSTATE_LAST_BULLET(1)</c></b> - the weapon has one remaining bullet</li>
-///     <li><b><c>WEAPONSTATE_MORE_BULLETS(2)</c></b> - the weapon has multiple bullets</li>
-///     <li><b><c>WEAPONSTATE_RELOADING(3)</c></b> - the player is reloading their weapon </li>
+///     <li><b><c>WEAPONSTATE_UNKNOWN</c></b> - unknown (Set when in a vehicle)</li>
+///     <li><b><c>WEAPONSTATE_NO_BULLETS</c></b> - The weapon has no remaining ammo</li>
+///     <li><b><c>WEAPONSTATE_LAST_BULLET</c></b> - the weapon has one remaining bullet</li>
+///     <li><b><c>WEAPONSTATE_MORE_BULLETS</c></b> - the weapon has multiple bullets</li>
+///     <li><b><c>WEAPONSTATE_RELOADING</c></b> - the player is reloading their weapon </li>
 ///   </ul>
-/// </returns>
+/// </remarks>
+/// <returns>The state of the player's weapon. <b><c>0</c></b> if player specified does not exist.</returns>
 native GetPlayerWeaponState(playerid);
 
 /// <summary>Check who a player is aiming at.</summary>
@@ -352,8 +390,8 @@ native SetPlayerTeam(playerid, teamid);
 /// <seealso name="SetPlayerTeam"/>
 /// <seealso name="SetTeamCount"/>
 /// <returns>
-///   <b><c>0-254</c></b>: The player's team. (<b><c>0</c></b> is a valid team).<br/>
-///   <b><c>255</c></b>: Defined as <b><c>NO_TEAM</c></b>. The player is not on any team.<br/>
+///   <b><c>0-254</c></b>: The player's team. (<b><c>0</c></b> is a valid team).<p/>
+///   <b><c>255</c></b>: Defined as <b><c>NO_TEAM</c></b>. The player is not on any team.<p/>
 ///   <b><c>-1</c></b>: The function failed to execute. Player is not connected.
 /// </returns>
 native GetPlayerTeam(playerid);
@@ -363,10 +401,10 @@ native GetPlayerTeam(playerid);
 /// <param name="score">The value to set the player's score to</param>
 /// <seealso name="GetPlayerScore"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
-native SetPlayerScore(playerid,score);
+native SetPlayerScore(playerid, score);
 
 /// <summary>This function returns a player's score as it was set using <a href="#SetPlayerScore">SetPlayerScore</a>.</summary>
 /// <param name="playerid">The player to get the score of</param>
@@ -377,7 +415,7 @@ native GetPlayerScore(playerid);
 
 /// <summary>
 ///   Checks the player's level of drunkenness. If the level is less than <b><c>2000</c></b>, the player is sober. The player's level of drunkness goes down slowly automatically (1 level per frame) but will always reach <b><c>2000</c></b> at the end (in <b>0.3b</b> it will stop at <b><c>0</c></b>).
-///    The higher drunkenness levels affect the player's camera, and the car driving handling. The level of drunkenness increases when the player drinks from a bottle (You can use <a href="#SetPlayerSpecialAction">SetPlayerSpecialAction</a> to give them bottles).
+///   The higher drunkenness levels affect the player's camera, and the car driving handling. The level of drunkenness increases when the player drinks from a bottle (You can use <a href="#SetPlayerSpecialAction">SetPlayerSpecialAction</a> to give them bottles).
 /// </summary>
 /// <param name="playerid">The player you want to check the drunkenness level of</param>
 /// <seealso name="SetPlayerDrunkLevel"/>
@@ -397,7 +435,7 @@ native GetPlayerDrunkLevel(playerid);
 ///   While the drunk level is above <b><c>5000</c></b>, the player's HUD (radar etc.) will be hidden.
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native SetPlayerDrunkLevel(playerid, level);
@@ -410,7 +448,7 @@ native SetPlayerDrunkLevel(playerid, level);
 /// <seealso name="ChangeVehicleColor"/>
 /// <remarks>This function will change player's color for everyone, even if player's color was changed with <a href="#SetPlayerMarkerForPlayer">SetPlayerMarkerForPlayer</a> for any other player. </remarks>
 /// <remarks>If used under <a href="#OnPlayerConnect">OnPlayerConnect</a>, the affecting player will not see the color in the TAB menu. </remarks>
-native SetPlayerColor(playerid,color);
+native SetPlayerColor(playerid, color);
 
 /// <summary>Gets the color of the player's name and radar marker. Only works after <a href="#SetPlayerColor">SetPlayerColor</a>.</summary>
 /// <param name="playerid">The ID of the player to get the color of</param>
@@ -429,8 +467,8 @@ native GetPlayerColor(playerid);
 /// <remarks>Setting a player's skin when he is dead may crash players around him.</remarks>
 /// <remarks>Note that 'success' is reported even when skin ID is invalid (not <b><c>0</c></b>-<b><c>311</c></b>, or <b><c>74</c></b>), but the skin will be set to ID <b><c>0</c></b> (CJ).</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.<p/>
 /// </returns>
 native SetPlayerSkin(playerid, skinid);
 
@@ -442,6 +480,8 @@ native SetPlayerSkin(playerid, skinid);
 /// <returns>The skin id (<b><c>0</c></b> if invalid).</returns>
 native GetPlayerSkin(playerid);
 
+native GetPlayerCustomSkin(playerid);
+
 /// <summary>Give a player a weapon with a specified amount of ammo.</summary>
 /// <param name="playerid">The ID of the player to give a weapon to</param>
 /// <param name="weaponid">The ID of the weapon to give to the player</param>
@@ -449,8 +489,8 @@ native GetPlayerSkin(playerid);
 /// <seealso name="SetPlayerArmedWeapon"/>
 /// <seealso name="GetPlayerWeapon"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.<p/>
 /// </returns>
 native GivePlayerWeapon(playerid, weaponid, ammo);
 
@@ -460,7 +500,7 @@ native GivePlayerWeapon(playerid, weaponid, ammo);
 /// <seealso name="GetPlayerWeapon"/>
 /// <remarks>To remove individual weapons from a player, set their ammo to <b><c>0</c></b> using <a href="#SetPlayerAmmo">SetPlayerAmmo</a>.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native ResetPlayerWeapons(playerid);
@@ -473,7 +513,7 @@ native ResetPlayerWeapons(playerid);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function arms a player with a weapon they <b>already have</b>; it does not give them a new weapon. See <a href="#GivePlayerWeapon">GivePlayerWeapon</a>.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is returned even when the function fails to execute (the player doesn't have the weapon specified, or it is an invalid weapon).<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is returned even when the function fails to execute (the player doesn't have the weapon specified, or it is an invalid weapon).<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player is not connected.
 /// </returns>
 native SetPlayerArmedWeapon(playerid, weaponid);
@@ -487,7 +527,7 @@ native SetPlayerArmedWeapon(playerid, weaponid);
 /// <seealso name="GivePlayerWeapon"/>
 /// <remarks>Old weapons with no ammo left are still returned.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player isn't connected and/or the weapon slot specified is invalid (valid is <b><c>0-12</c></b>).
 /// </returns>
 native GetPlayerWeaponData(playerid, slot, &weapons, &ammo);
@@ -498,17 +538,17 @@ native GetPlayerWeaponData(playerid, slot, &weapons, &ammo);
 /// <seealso name="ResetPlayerMoney"/>
 /// <seealso name="GetPlayerMoney"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
-native GivePlayerMoney(playerid,money);
+native GivePlayerMoney(playerid, money);
 
 /// <summary>Reset a player's money to $0.</summary>
 /// <param name="playerid">The ID of the player to reset the money of</param>
 /// <seealso name="GetPlayerMoney"/>
 /// <seealso name="GivePlayerMoney"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native ResetPlayerMoney(playerid);
@@ -522,8 +562,8 @@ native ResetPlayerMoney(playerid);
 /// <remarks>Passing a null string as the new name will crash the server. </remarks>
 /// <remarks>Player names can be up to 24 characters when using this function, but when joining the server from the SA-MP server browser, players' names must be no more than 20 and less than 3 characters (the server will deny entry). This allows for 4 characters extra when using <a href="#SetPlayerName">SetPlayerName</a>. </remarks>
 /// <returns>
-///   <b><c>1</c></b> The name was changed successfully.<br/>
-///   <b><c>0</c></b> The player already has that name or is not connected.<br/>
+///   <b><c>1</c></b> The name was changed successfully.<p/>
+///   <b><c>0</c></b> The player already has that name.<p/>
 ///   <b><c>-1</c></b> The name can not be changed (it's already in use, too long or has invalid characters).
 /// </returns>
 native SetPlayerName(playerid, const name[]);
@@ -541,7 +581,7 @@ native GetPlayerMoney(playerid);
 /// <seealso name="SetPlayerSpecialAction"/>
 /// <seealso name="OnPlayerStateChange"/>
 /// <remarks>
-///   <b>States:</b>
+///   <b>States:</b><p/>
 ///   <ul>
 ///     <li><b><c>PLAYER_STATE_NONE</c></b> - empty (while initializing)</li>
 ///     <li><b><c>PLAYER_STATE_ONFOOT</c></b> - player is on foot</li>
@@ -560,7 +600,7 @@ native GetPlayerState(playerid);
 
 /// <summary>Get the specified player's IP address and store it in a string.</summary>
 /// <param name="playerid">The ID of the player to get the IP address of</param>
-/// <param name="ip">The string to store the player's IP address in, passed by reference</param>
+/// <param name="ip">An array into which to store the player's IP address, passed by reference</param>
 /// <param name="len">The maximum length of the IP address (recommended 16)</param>
 /// <seealso name="NetStats_GetIpPort"/>
 /// <seealso name="GetPlayerName"/>
@@ -571,7 +611,7 @@ native GetPlayerState(playerid);
 /// <seealso name="OnPlayerDisconnect"/>
 /// <remarks>This function does not work when used in <a href="#OnPlayerDisconnect">OnPlayerDisconnect</a> because the player is already disconnected. It will return an invalid IP (<b><c>255.255.255.255</c></b>). Save players' IPs under <a href="#OnPlayerConnect">OnPlayerConnect</a> if they need to be used under <a href="#OnPlayerDisconnect">OnPlayerDisconnect</a>. </remarks>
 /// <returns><b><c>1</c></b> on success and <b><c>0</c></b> on failure.</returns>
-native GetPlayerIp(playerid, ip[], len);
+native GetPlayerIp(playerid, ip[], len = sizeof ip);
 
 /// <summary>Get the ping of a player. The ping measures the amount of time it takes for the server to 'ping' the client and for the client to send the message back.</summary>
 /// <param name="playerid">The ID of the player to get the ping of</param>
@@ -593,7 +633,7 @@ native GetPlayerWeapon(playerid);
 
 /// <summary>Check which keys a player is pressing.</summary>
 /// <param name="playerid">The ID of the player to get the keys of</param>
-/// <param name="keys">Bitmask containing the player's <a href="#Appendix_Keys">key states</a>.</param>
+/// <param name="keys">Bitmask containing the player's key states. <a href="http://wiki.sa-mp.com/wiki/Keys">List of keys</a></param>
 /// <param name="updown">Up/down state</param>
 /// <param name="leftright">Left/right state</param>
 /// <seealso name="OnPlayerKeyStateChange"/>
@@ -613,7 +653,7 @@ native GetPlayerKeys(playerid, &keys, &updown, &leftright);
 /// <seealso name="GetPlayerVersion"/>
 /// <remarks>A player's name can be up to 24 characters long (as of <b>0.3d R2</b>) by using <a href="#SetPlayerName">SetPlayerName</a>. This is defined in <c>a_samp.inc</c> as <b><c>MAX_PLAYER_NAME</c></b>. However, the client can only join with a nickname between 3 and 20 characters, otherwise the connection will be rejected and the player has to quit to choose a valid name.</remarks>
 /// <returns>The length of the player's name. <b><c>0</c></b> if player specified doesn't exist.</returns>
-native GetPlayerName(playerid, const name[], len);
+native GetPlayerName(playerid, name[], len = sizeof name);
 
 /// <summary>Sets the game time for a player. If a player's clock is enabled (<a href="#TogglePlayerClock">TogglePlayerClock</a>) the time displayed by it will update automatically.</summary>
 /// <param name="playerid">The ID of the player to set the game time of</param>
@@ -624,7 +664,7 @@ native GetPlayerName(playerid, const name[], len);
 /// <seealso name="TogglePlayerClock"/>
 /// <remarks>Using this function under <a href="#OnPlayerConnect">OnPlayerConnect</a> doesn't work.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
 native SetPlayerTime(playerid, hour, minute);
@@ -637,8 +677,8 @@ native SetPlayerTime(playerid, hour, minute);
 /// <seealso name="SetWorldTime"/>
 /// <seealso name="TogglePlayerClock"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.<p/>
 /// </returns>
 native GetPlayerTime(playerid, &hour, &minute);
 
@@ -648,7 +688,7 @@ native GetPlayerTime(playerid, &hour, &minute);
 /// <remarks>Time is not synced with other players! Time can be synced using <a href="#SetPlayerTime">SetPlayerTime</a>.</remarks>
 /// <remarks>Time will automatically advance 6 hours when the player dies.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The specified player does not exist.
 /// </returns>
 native TogglePlayerClock(playerid, toggle);
@@ -676,7 +716,7 @@ native ForceClassSelection(playerid);
 /// <seealso name="GetPlayerWantedLevel"/>
 /// <seealso name="PlayCrimeReportForPlayer"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
 native SetPlayerWantedLevel(playerid, level);
@@ -695,7 +735,7 @@ native GetPlayerWantedLevel(playerid);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>This does not affect normal fist attacks - only special/secondary attacks (aim + press 'secondary attack' key).</remarks>
 /// <remarks>
-///   <b>Fighting styles:</b>
+///   <b>Fighting styles:</b><p/>
 ///   <ul>
 ///     <li><b><c>FIGHT_STYLE_NORMAL</c></b></li>
 ///     <li><b><c>FIGHT_STYLE_BOXING</c></b></li>
@@ -712,7 +752,7 @@ native SetPlayerFightingStyle(playerid, style);
 /// <seealso name="SetPlayerFightingStyle"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Fighting styles:</b>
+///   <b>Fighting styles:</b><p/>
 ///   <ul>
 ///     <li><b><c>FIGHT_STYLE_NORMAL</c></b></li>
 ///     <li><b><c>FIGHT_STYLE_BOXING</c></b></li>
@@ -735,7 +775,7 @@ native GetPlayerFightingStyle(playerid);
 /// <seealso name="GetVehicleVelocity"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native SetPlayerVelocity(playerid, Float:X, Float:Y, Float:Z);
@@ -758,7 +798,7 @@ native GetPlayerVelocity( playerid, &Float:X, &Float:Y, &Float:Z );
 /// <seealso name="PlayerPlaySound"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Crime list:</b>
+///   <b>Crime list:</b><p/>
 ///   <ul>
 ///     <li><b><c>3</c></b> 10-71 Advise nature of fire (size, type, contents of building)</li>
 ///     <li><b><c>4</c></b> 10-47 Emergency road repairs needed</li>
@@ -795,10 +835,10 @@ native PlayCrimeReportForPlayer(playerid, suspectid, crime);
 /// <seealso name="PlayerPlaySound"/>
 /// <remarks>This function was added in <b>SA-MP 0.3d</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
-native PlayAudioStreamForPlayer(playerid, url[], Float:posX = 0.0, Float:posY = 0.0, Float:posZ = 0.0, Float:distance = 50.0, usepos = 0);
+native PlayAudioStreamForPlayer(playerid, const url[], Float:posX = 0.0, Float:posY = 0.0, Float:posZ = 0.0, Float:distance = 50.0, usepos = 0);
 
 /// <summary>Stops the current audio stream for a player.</summary>
 /// <param name="playerid">The player you want to stop the audio stream for</param>
@@ -815,7 +855,7 @@ native StopAudioStreamForPlayer(playerid);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function does not support casino scripts.</remarks>
 /// <remarks>
-///   <b>Shop names:</b>
+///   <b>Shop names:</b><p/>
 ///   <ul>
 ///     <li><b><c>"FDPIZA"</c></b> Pizza Stack</li>
 ///     <li><b><c>"FDBURG"</c></b> Burger Shot</li>
@@ -827,7 +867,7 @@ native StopAudioStreamForPlayer(playerid);
 ///     <li><b><c>"AMMUN5"</c></b> Ammunation 5</li>
 ///   </ul>
 /// </remarks>
-native SetPlayerShopName(playerid, shopname[]);
+native SetPlayerShopName(playerid, const shopname[]);
 
 /// <summary>Set the skill level of a certain weapon type for a player.</summary>
 /// <param name="playerid">The ID of the player to set the weapon skill of</param>
@@ -837,7 +877,7 @@ native SetPlayerShopName(playerid, shopname[]);
 /// <seealso name="GivePlayerWeapon"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Weapon skills:</b>
+///   <b>Weapon skills:</b><p/>
 ///   <ul>
 ///     <li><b><c>WEAPONSKILL_PISTOL(0)</c></b></li>
 ///     <li><b><c>WEAPONSKILL_PISTOL_SILENCED(1)</c></b></li>
@@ -899,15 +939,15 @@ native RemoveBuildingForPlayer(playerid, modelid, Float:fX, Float:fY, Float:fZ, 
 /// <remarks>This function will only work when <a href="http://wiki.sa-mp.com/wiki/Lag_Compensation">lag compensation</a> is <b>enabled</b>. </remarks>
 /// <remarks>If the player hit nothing, the hit positions will be <b><c>0</c></b>. This means you can't currently calculate how far a bullet travels through open air. </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.<p/>
 /// </returns>
 native GetPlayerLastShotVectors(playerid, &Float:fOriginX, &Float:fOriginY, &Float:fOriginZ, &Float:fHitPosX, &Float:fHitPosY, &Float:fHitPosZ);
 
 // Attached to bone objects
-
-#define MAX_PLAYER_ATTACHED_OBJECTS 10 // This is the number of attached indexes available ie 10 = 0-9
-
+#if MAX_PLAYER_ATTACHED_OBJECTS < 1 || MAX_PLAYER_ATTACHED_OBJECTS > 10
+	#error MAX_PLAYER_ATTACHED_OBJECTS must be >= 1 and <= 10
+#endif
 
 /// <summary>Attach an object to a specific bone on a player.</summary>
 /// <param name="playerid">The ID of the player to attach the object to</param>
@@ -932,7 +972,7 @@ native GetPlayerLastShotVectors(playerid, &Float:fOriginX, &Float:fOriginY, &Flo
 /// <remarks>In version <b>0.3d</b> and onwards, <b><c>10</c></b> objects can be attached to a single player (index <b><c>0</c></b>-<b><c>9</c></b>). In earlier versions, the limit is <b><c>5</c></b> (index <b><c>0</c></b>-<b><c>4</c></b>).</remarks>
 /// <remarks>This function is separate from the <a href="#CreateObject">CreateObject</a> / <a href="#CreatePlayerObject">CreatePlayerObject</a> pools.</remarks>
 /// <remarks>
-///   <b>Bone IDs:</b>
+///   <b>Bone IDs:</b><p/>
 ///   <ul>
 ///     <li><b><c>1</c></b> - spine</li>
 ///     <li><b><c>2</c></b> - head</li>
@@ -1025,24 +1065,22 @@ native EditAttachedObject(playerid, index);
 ///   If you choose values for y that are less than 1, the first text row will be invisible and only the shadow is visible.<p/>
 ///   <paramref name="text"/> must <b>NOT</b> be empty or the server will crash! If you need a textdraw that shows nothing, use " " (a space) or _ (underscore)<p/>
 ///   If the last character in the text is a space (" "), the text will all be blank.<p/>
-///   If part of the text is off-screen, the color of the text will not show, only the shadow (if enabled) will.
+///   If part of the text is off-screen, the color of the text will not show, only the shadow (if enabled) will. <p/>
 /// </remarks>
 /// <remarks>
-///   Following notes apply ONLY to sa-mp versions before <b>0.3z</b>:
-///   <ul>
-///     <li>Maximum length of textdraw is <b><c>800</c></b> characters. Longer text will crash the client in older versions.</li>
-///     <li>If you use color codes (such as <b><c>~R~ ~G~</c></b>) beyond 255th character the client will crash trying to display the textdraw.</li>
-///   </ul>
+///   This applies ONLY to sa-mp versions before <b>0.3z</b>:<p/><p/>
+///   Maximum length of textdraw is <b><c>800</c></b> characters. Longer text will crash the client in older versions.<p/>
+///   If you use color codes (such as <b><c>~R~ ~G~</c></b>) beyond 255th character the client will crash trying to display the textdraw. <p/>
 /// </remarks>
 /// <remarks>Keyboard key mapping codes (such as <b><c>~k~~VEHICLE_ENTER_EXIT~</c></b> Doesn't work beyond 255th character. </remarks>
 /// <remarks>
 ///   The x,y coordinate is the top left coordinate for the text draw area based on a <b><c>640x480</c></b> "canvas" (irrespective of screen resolution). If you plan on using <a href="#PlayerTextDrawAlignment">PlayerTextDrawAlignment</a> with alignment <b><c>3</c></b> (right), the x,y coordinate is the top right coordinate for the text draw.<p/>
 ///   This function merely CREATES the textdraw, you must use <a href="#PlayerTextDrawShow">PlayerTextDrawShow</a> to show it to a player.<p/>
-///   It is recommended to use WHOLE numbers instead of decimal positions when creating player textdraws to ensure resolution friendly design.
+///   It is recommended to use WHOLE numbers instead of decimal positions when creating player textdraws to ensure resolution friendly design. <p/>
 /// </remarks>
 /// <remarks>Player-textdraws are automatically destroyed when a player disconnects.</remarks>
 /// <returns>The ID of the created textdraw.</returns>
-native PlayerText:CreatePlayerTextDraw(playerid, Float:x, Float:y, text[]);
+native PlayerText:CreatePlayerTextDraw(playerid, Float:x, Float:y, const text[]);
 
 /// <summary>Destroy a player-textdraw.</summary>
 /// <param name="playerid">The ID of the player who's player-textdraw to destroy</param>
@@ -1112,7 +1150,7 @@ native PlayerTextDrawLetterSize(playerid, PlayerText:text, Float:x, Float:y);
 /// <seealso name="PlayerTextDrawHide"/>
 /// <remarks>This feature (player-textdraws) was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   The x and y have different meanings with different PlayerTextDrawAlignment values:
+///   The x and y have different meanings with different PlayerTextDrawAlignment values:<p/>
 ///   <ul>
 ///     <li><b><c>1</c></b> (left): they are the right-most corner of the box, absolute coordinates.</li>
 ///     <li><b><c>2</c></b> (center): they need to inverted (switch the two) and the x value is the overall width of the box.</li>
@@ -1404,7 +1442,7 @@ native PlayerTextDrawHide(playerid, PlayerText:text);
 /// <remarks>This feature (player-textdraws) was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>There are limits to the length of textdraw strings! See <a href="http://wiki.sa-mp.com/wiki/Limits">Limits</a> for more info.</remarks>
 /// <remarks>You don't have to show the TextDraw again in order to apply the changes.</remarks>
-native PlayerTextDrawSetString(playerid, PlayerText:text, string[]);
+native PlayerTextDrawSetString(playerid, PlayerText:text, const string[]);
 
 /// <summary>Sets a player textdraw 2D preview sprite of a specified model ID.</summary>
 /// <param name="playerid">The PlayerTextDraw player ID</param>
@@ -1417,7 +1455,7 @@ native PlayerTextDrawSetString(playerid, PlayerText:text, string[]);
 /// <remarks>This function was added in <b>SA-MP 0.3x</b> and will not work in earlier versions!</remarks>
 /// <remarks>The textdraw MUST use the font type <b><c>TEXT_DRAW_FONT_MODEL_PREVIEW</c></b> in order for this function to have effect.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. If an invalid model is passed 'success' is reported, but the model will appear as a yellow/black question mark.<br/>
+///   <b><c>1</c></b>: The function executed successfully. If an invalid model is passed 'success' is reported, but the model will appear as a yellow/black question mark.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Player and/or textdraw do not exist.
 /// </returns>
 native PlayerTextDrawSetPreviewModel(playerid, PlayerText:text, modelindex);
@@ -1465,10 +1503,10 @@ native PlayerTextDrawSetPreviewVehCol(playerid, PlayerText:text, color1, color2)
 /// <seealso name="DeletePVar"/>
 /// <remarks>Variables aren't reset until after <a href="#OnPlayerDisconnect">OnPlayerDisconnect</a> is called, so the values are still accessible in <a href="#OnPlayerDisconnect">OnPlayerDisconnect</a>.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Either the player specified is not connected, or the variable name is null or over 40 characters.
 /// </returns>
-native SetPVarInt(playerid, varname[], int_value);
+native SetPVarInt(playerid, const varname[], int_value);
 
 /// <summary>Gets an integer player variable's value.</summary>
 /// <param name="playerid">The ID of the player whose player variable to get</param>
@@ -1480,7 +1518,7 @@ native SetPVarInt(playerid, varname[], int_value);
 /// <seealso name="GetPVarFloat"/>
 /// <seealso name="DeletePVar"/>
 /// <returns>The integer value of the specified player variable. It will still return <b><c>0</c></b> if the variable is not set, or the player does not exist.</returns>
-native GetPVarInt(playerid, varname[]);
+native GetPVarInt(playerid, const varname[]);
 
 /// <summary>Saves a string into a player variable.</summary>
 /// <param name="playerid">The ID of the player whose player variable will be set</param>
@@ -1492,7 +1530,7 @@ native GetPVarInt(playerid, varname[]);
 /// <seealso name="SetPVarFloat"/>
 /// <seealso name="GetPVarFloat"/>
 /// <seealso name="DeletePVar"/>
-native SetPVarString(playerid, varname[], string_value[]);
+native SetPVarString(playerid, const varname[], const string_value[]);
 
 /// <summary>Gets a player variable as a string.</summary>
 /// <param name="playerid">The ID of the player whose player variable to get</param>
@@ -1507,7 +1545,7 @@ native SetPVarString(playerid, varname[], string_value[]);
 /// <seealso name="DeletePVar"/>
 /// <remarks>If length of string is zero (value not set), string_return text will not be updated or set to anything and will remain with old data, neccesying that you clear the variable to blank value if <a href="#GetPVarString">GetPVarString</a> returns <b><c>0</c></b> if that behavior is undesired </remarks>
 /// <returns>The length of the string.</returns>
-native GetPVarString(playerid, varname[], string_return[], len);
+native GetPVarString(playerid, const varname[], string_return[], len = sizeof string_return);
 
 /// <summary>Set a float player variable's value.</summary>
 /// <param name="playerid">The ID of the player whose player variable will be set</param>
@@ -1520,10 +1558,10 @@ native GetPVarString(playerid, varname[], string_return[], len);
 /// <seealso name="GetPVarFloat"/>
 /// <seealso name="DeletePVar"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Either the player specified is not connected, or the variable name is null or over 40 characters.
 /// </returns>
-native SetPVarFloat(playerid, varname[], Float:float_value);
+native SetPVarFloat(playerid, const varname[], Float:float_value);
 
 /// <summary>Gets a player variable as a float.</summary>
 /// <param name="playerid">The ID of the player whose player variable you want to get</param>
@@ -1535,7 +1573,7 @@ native SetPVarFloat(playerid, varname[], Float:float_value);
 /// <seealso name="SetPVarFloat"/>
 /// <seealso name="DeletePVar"/>
 /// <returns>The float from the specified player variable.</returns>
-native Float:GetPVarFloat(playerid, varname[]);
+native Float:GetPVarFloat(playerid, const varname[]);
 
 /// <summary>Deletes a previously set player variable.</summary>
 /// <param name="playerid">The ID of the player whose player variable to delete</param>
@@ -1548,17 +1586,10 @@ native Float:GetPVarFloat(playerid, varname[]);
 /// <seealso name="GetPVarFloat"/>
 /// <remarks>Once a variable is deleted, attempts to retrieve the value will return <b><c>0</c></b> (for integers and floats and <b><c>NULL</c></b> for strings).</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Either the player specified isn't connected or there is no variable set with the given name.
 /// </returns>
-native DeletePVar(playerid, varname[]);
-
-// PVar enumeration
-#define PLAYER_VARTYPE_NONE			0
-#define PLAYER_VARTYPE_INT			1
-#define PLAYER_VARTYPE_STRING		2
-#define PLAYER_VARTYPE_FLOAT		3
-
+native DeletePVar(playerid, const varname[]);
 
 /// <summary>Each PVar (player-variable) has its own unique identification number for lookup, this function returns the highest ID set for a player.</summary>
 /// <param name="playerid">The ID of the player to get the upper PVar index of</param>
@@ -1571,12 +1602,12 @@ native GetPVarsUpperIndex(playerid);
 /// <param name="playerid">The ID of the player whose player variable to get the name of</param>
 /// <param name="index">The index of the player's pVar</param>
 /// <param name="ret_varname">A string to store the pVar's name in, passed by reference</param>
-/// <param name="ret_len">The max length of the returned string, use sizeof()</param>
+/// <param name="ret_len">The max length of the returned string</param>
 /// <seealso name="GetPVarType"/>
 /// <seealso name="GetPVarInt"/>
 /// <seealso name="GetPVarFloat"/>
 /// <seealso name="GetPVarString"/>
-native GetPVarNameAtIndex(playerid, index, ret_varname[], ret_len);
+native GetPVarNameAtIndex(playerid, index, ret_varname[], ret_len = sizeof ret_varname);
 
 /// <summary>Gets the type (integer, float or string) of a player variable.</summary>
 /// <param name="playerid">The ID of the player whose player variable to get the type of</param>
@@ -1589,7 +1620,7 @@ native GetPVarNameAtIndex(playerid, index, ret_varname[], ret_len);
 /// <seealso name="GetPVarFloat"/>
 /// <seealso name="DeletePVar"/>
 /// <remarks>
-///   <b>Variable types:</b>
+///   <b>Variable types:</b><p/>
 ///   <ul>
 ///     <li><b><c>PLAYER_VARTYPE_NONE</c></b> (pVar with name given does not exist)</li>
 ///     <li><b><c>PLAYER_VARTYPE_INT</c></b></li>
@@ -1598,9 +1629,11 @@ native GetPVarNameAtIndex(playerid, index, ret_varname[], ret_len);
 ///   </ul>
 /// </remarks>
 /// <returns>Returns the type of the PVar. See table below.</returns>
-native GetPVarType(playerid, varname[]);
+native GetPVarType(playerid, const varname[]);
 
-#define MAX_CHATBUBBLE_LENGTH 144
+#if MAX_CHATBUBBLE_LENGTH < 1 || MAX_CHATBUBBLE_LENGTH > 144
+	#error MAX_CHATBUBBLE_LENGTH must be >= 1 and <= 144
+#endif
 
 /// <summary>Creates a chat bubble above a player's name tag.</summary>
 /// <param name="playerid">The player which should have the chat bubble</param>
@@ -1611,7 +1644,7 @@ native GetPVarType(playerid, varname[]);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>You can't see your own chatbubbles. The same applies to attached 3D text labels.</remarks>
 /// <remarks>You can use color embedding for multiple colors in the message.</remarks>
-native SetPlayerChatBubble(playerid, text[], color, Float:drawdistance, expiretime);
+native SetPlayerChatBubble(playerid, const text[], color, Float:drawdistance, expiretime);
 
 // Player control
 
@@ -1627,7 +1660,7 @@ native SetPlayerChatBubble(playerid, text[], color, Float:drawdistance, expireti
 /// <remarks>If the seat is invalid or is taken, will cause a crash when they EXIT the vehicle.</remarks>
 /// <remarks>You can use <a href="#GetPlayerVehicleSeat">GetPlayerVehicleSeat</a> in a loop to check if a seat is occupied by any players.</remarks>
 /// <remarks>
-///   <b>Seats:</b>
+///   <b>Seats:</b><p/>
 ///   <ul>
 ///     <li><b><c>0</c></b> - driver.</li>
 ///     <li><b><c>1</c></b> - front passenger.</li>
@@ -1637,7 +1670,7 @@ native SetPlayerChatBubble(playerid, text[], color, Float:drawdistance, expireti
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player or vehicle don't exist.
 /// </returns>
 native PutPlayerInVehicle(playerid, vehicleid, seatid);
@@ -1669,7 +1702,7 @@ native GetPlayerVehicleSeat(playerid);
 ///   The player isn't removed if he is in a RC Vehicle.
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native RemovePlayerFromVehicle(playerid);
@@ -1678,7 +1711,7 @@ native RemovePlayerFromVehicle(playerid);
 /// <param name="playerid">The ID of the player to toggle the controllability of</param>
 /// <param name="toggle"><b><c>0</c></b> to make them uncontrollable, <b><c>1</c></b> to make them controllable</param>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
 native TogglePlayerControllable(playerid, toggle);
@@ -1694,7 +1727,7 @@ native TogglePlayerControllable(playerid, toggle);
 /// <seealso name="StopAudioStreamForPlayer"/>
 /// <remarks>Only use the coordinates if you want the sound to be played at a certain position. Set coordinates all to 0 to just play the sound.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native PlayerPlaySound(playerid, soundid, Float:x, Float:y, Float:z);
@@ -1715,7 +1748,7 @@ native PlayerPlaySound(playerid, soundid, Float:x, Float:y, Float:z);
 /// <remarks>The <paramref name="forcesync"/> optional parameter, which defaults to <b><c>0</c></b>, in most cases is not needed since players sync animations themselves. The <paramref name="forcesync"/> parameter can force all players who can see <paramref name="playerid"/> to play the animation regardless of whether the player is performing that animation. This is useful in circumstances where the player can't sync the animation themselves. For example, they may be paused.</remarks>
 /// <remarks>An invalid animation library will crash the player's game.</remarks>
 /// <returns>This function always returns <b><c>1</c></b>, even if the player specified does not exist, or any of the parameters are invalid (e.g. invalid library).</returns>
-native ApplyAnimation(playerid, animlib[], animname[], Float:fDelta, loop, lockx, locky, freeze, time, forcesync = 0);
+native ApplyAnimation(playerid, const animlib[], const animname[], Float:fDelta, loop, lockx, locky, freeze, time, forcesync = 0);
 
 /// <summary>Clears all animations for the given player (it also cancels all current tasks such as jetpacking,parachuting,entering vehicles, driving (removes player out of vehicle), swimming, etc.. ).</summary>
 /// <param name="playerid">The ID of the player to clear the animations of</param>
@@ -1742,14 +1775,14 @@ native GetPlayerAnimationIndex(playerid); // return the index of any running app
 /// <seealso name="GetPlayerAnimationIndex"/>
 /// <remarks>This function was added in <b>SA-MP 0.3b</b> and will not work in earlier versions!</remarks>
 /// <returns><b><c>1</c></b> on success, <b><c>0</c></b> on failure.</returns>
-native GetAnimationName(index, animlib[], len1, animname[], len2); // get the animation lib/name for the index
+native GetAnimationName(index, animlib[], len1 = sizeof animlib, animname[], len2 = sizeof animname); // get the animation lib/name for the index
 
 /// <summary>Retrieves a player's current <a href="http://wiki.sa-mp.com/wiki/SpecialActions">special action</a>.</summary>
 /// <param name="playerid">The ID of the player to get the <a href="http://wiki.sa-mp.com/wiki/SpecialActions">special action</a> of</param>
 /// <seealso name="SetPlayerSpecialAction"/>
 /// <seealso name="GetPlayerState"/>
 /// <remarks>
-///   <b>Special actions: (marked with * cannot be set)</b>
+///   <b>Special actions: (marked with * cannot be set)</b><p/>
 ///   <ul>
 ///     <li><b><c>0 - SPECIAL_ACTION_NONE</c></b></li>
 ///     <li><b><c>2 - SPECIAL_ACTION_USEJETPACK</c></b></li>
@@ -1762,7 +1795,7 @@ native GetAnimationName(index, animlib[], len1, animname[], len2); // get the an
 ///     <li><b><c>12 - SPECIAL_ACTION_SITTING *</c></b></li>
 ///     <li><b><c>13 - SPECIAL_ACTION_STOPUSECELLPHONE</c></b></li>
 ///   </ul>
-///   <b>added in SA-MP 0.3:</b>
+///   <b>added in SA-MP 0.3:</b><p/>
 ///   <ul>
 ///     <li><b><c>1 - SPECIAL_ACTION_DUCK *</c></b> - Detect if the player is crouching.</li>
 ///     <li><b><c>3 - SPECIAL_ACTION_ENTER_VEHICLE *</c></b> - Detect if the player is entering a vehicle via an animation.</li>
@@ -1773,11 +1806,11 @@ native GetAnimationName(index, animlib[], len1, animname[], len2); // get the an
 ///     <li><b><c>23 - SPECIAL_ACTION_DRINK_SPRUNK</c></b> - Will give the player a sprunk bottle to drink from</li>
 ///     <li><b><c>68 - SPECIAL_ACTION_PISSING</c></b> - Will make make the player perform the pissing animation with visible pee.</li>
 ///   </ul>
-///   <b>added in SA-MP 0.3e:</b>
+///   <b>added in SA-MP 0.3e:</b><p/>
 ///   <ul>
 ///     <li><b><c>24 - SPECIAL_ACTION_CUFFED</c></b> - Will force the player in to cuffs (hands are behind their back) (<b>does not work on CJ skin</b>)</li>
 ///   </ul>
-///   <b>added in SA-MP 0.3x:</b>
+///   <b>added in SA-MP 0.3x:</b><p/>
 ///   <ul>
 ///     <li><b><c>25 - SPECIAL_ACTION_CARRY</c></b>         - Will apply a 'carrying' animation to the player and make them unable to sprint, jump or punch (<b>does not work on CJ skin</b>)</li>
 ///   </ul>
@@ -1792,7 +1825,7 @@ native GetPlayerSpecialAction(playerid);
 /// <seealso name="ApplyAnimation"/>
 /// <remarks>Removing jetpacks from players by setting their special action to <b><c>0</c></b> causes the sound to stay until death.</remarks>
 /// <remarks>
-///   <b>Special actions: (marked with * cannot be set)</b>
+///   <b>Special actions: (marked with * cannot be set)</b><p/>
 ///   <ul>
 ///     <li><b><c>0 - SPECIAL_ACTION_NONE</c></b></li>
 ///     <li><b><c>2 - SPECIAL_ACTION_USEJETPACK</c></b></li>
@@ -1805,7 +1838,7 @@ native GetPlayerSpecialAction(playerid);
 ///     <li><b><c>12 - SPECIAL_ACTION_SITTING *</c></b></li>
 ///     <li><b><c>13 - SPECIAL_ACTION_STOPUSECELLPHONE</c></b></li>
 ///   </ul>
-///   <b>added in SA-MP 0.3:</b>
+///   <b>added in SA-MP 0.3:</b><p/>
 ///   <ul>
 ///     <li><b><c>1 - SPECIAL_ACTION_DUCK *</c></b> - Detect if the player is crouching.</li>
 ///     <li><b><c>3 - SPECIAL_ACTION_ENTER_VEHICLE *</c></b> - Detect if the player is entering a vehicle via an animation.</li>
@@ -1816,27 +1849,27 @@ native GetPlayerSpecialAction(playerid);
 ///     <li><b><c>23 - SPECIAL_ACTION_DRINK_SPRUNK</c></b> - Will give the player a sprunk bottle to drink from</li>
 ///     <li><b><c>68 - SPECIAL_ACTION_PISSING</c></b> - Will make make the player perform the pissing animation with visible pee.</li>
 ///   </ul>
-///   <b>added in SA-MP 0.3e:</b>
+///   <b>added in SA-MP 0.3e:</b><p/>
 ///   <ul>
 ///     <li><b><c>24 - SPECIAL_ACTION_CUFFED</c></b> - Will force the player in to cuffs (hands are behind their back) (<b>does not work on CJ skin</b>)</li>
 ///   </ul>
-///   <b>added in SA-MP 0.3x:</b>
+///   <b>added in SA-MP 0.3x:</b><p/>
 ///   <ul>
 ///     <li><b><c>25 - SPECIAL_ACTION_CARRY</c></b>         - Will apply a 'carrying' animation to the player and make them unable to sprint, jump or punch (<b>does not work on CJ skin</b>)</li>
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
-native SetPlayerSpecialAction(playerid,actionid);
+native SetPlayerSpecialAction(playerid, actionid);
 
 /// <summary>Disables collisions between occupied vehicles for a player.</summary>
 /// <param name="playerid">The ID of the player for whom you want to disable collisions</param>
 /// <param name="disable"><b><c>1</c></b> to disable collisions, <b><c>0</c></b> to enable collisions</param>
 /// <remarks>This function was added in <b>SA-MP 0.3.7</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
 native DisableRemoteVehicleCollisions(playerid, disable);
@@ -1855,7 +1888,7 @@ native DisableRemoteVehicleCollisions(playerid, disable);
 /// </remarks>
 /// <remarks>Checkpoints are asynchronous, meaning only one can be shown at a time. To 'stream' checkpoints (only show them when players are close enough), use a checkpoint streamer.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerCheckpoint(playerid, Float:x, Float:y, Float:z, Float:size);
@@ -1872,7 +1905,7 @@ native SetPlayerCheckpoint(playerid, Float:x, Float:y, Float:z, Float:size);
 /// <seealso name="OnPlayerEnterRaceCheckpoint"/>
 /// <seealso name="OnPlayerLeaveRaceCheckpoint"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is also returned if the player doesn't have a checkpoint shown already.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is also returned if the player doesn't have a checkpoint shown already.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native DisablePlayerCheckpoint(playerid);
@@ -1902,7 +1935,7 @@ native DisablePlayerCheckpoint(playerid);
 ///   Race checkpoints are asynchronous, meaning only one can be shown at a time. To 'stream' race checkpoints (only show them when players are close enough), use a race checkpoint streamer.
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player specified does not exist.
 /// </returns>
 native SetPlayerRaceCheckpoint(playerid, type, Float:x, Float:y, Float:z, Float:nextx, Float:nexty, Float:nextz, Float:size);
@@ -1930,7 +1963,7 @@ native DisablePlayerRaceCheckpoint(playerid);
 /// <remarks>This function does not work if used in <a href="#OnPlayerConnect">OnPlayerConnect</a></remarks>
 /// <remarks>A player's world boundaries can be reset by setting them to <b><c>20000.0</c></b>, <b><c>-20000.0</c></b>, <b><c>20000.0</c></b>, <b><c>-20000.0</c></b>. These are the default values.</remarks>
 /// <remarks>This function doesn't work in interiors!</remarks>
-native SetPlayerWorldBounds(playerid,Float:x_max,Float:x_min,Float:y_max,Float:y_min);
+native SetPlayerWorldBounds(playerid, Float:x_max,Float:x_min,Float:y_max,Float:y_min);
 
 /// <summary>Change the colour of a player's <b>nametag</b> and <b>radar blip</b> for another player.</summary>
 /// <param name="playerid">The player that will see the player's changed blip/nametag color</param>
@@ -1952,12 +1985,6 @@ native SetPlayerMarkerForPlayer(playerid, showplayerid, color);
 /// <remarks><a href="#ShowNameTags">ShowNameTags</a> must be set to <b><c>1</c></b> to be able to show name tags with ShowPlayerNameTagForPlayer, that means that in order to be effective you need to <c>ShowPlayerNameTagForPlayer(forplayerid, playerid, 0)</c> ahead of time(<a href="#OnPlayerStreamIn">OnPlayerStreamIn</a> is a good spot).</remarks>
 native ShowPlayerNameTagForPlayer(playerid, showplayerid, show);
 
-#define MAPICON_LOCAL			  0 // displays in the player's local are
-#define MAPICON_GLOBAL			  1 // displays always
-#define MAPICON_LOCAL_CHECKPOINT  2 // displays in the player's local area and has a checkpoint marker
-#define MAPICON_GLOBAL_CHECKPOINT 3 // displays always and has a checkpoint marker
-
-
 /// <summary>Place an icon/marker on a player's map. Can be used to mark locations such as banks and hospitals to players.</summary>
 /// <param name="playerid">The ID of the player to set the map icon for</param>
 /// <param name="iconid">The player's icon ID, ranging from <b><c>0</c></b> to <b><c>99</c></b>. This means there is a maximum of <b><c>100</c></b> map icons. ID can be used in <a href="#RemovePlayerMapIcon">RemovePlayerMapIcon</a></param>
@@ -1973,7 +2000,7 @@ native ShowPlayerNameTagForPlayer(playerid, showplayerid, show);
 /// <remarks>If you use an icon ID that is already in use, it will replace the current map icon using that ID. </remarks>
 /// <remarks>Marker type <b><c>1</c></b> (square), <b><c>2</c></b> (player blip), <b><c>4</c></b> (north), and <b><c>56</c></b> (single airstrip blip) will cause your game to crash if you have map legends enabled while viewing the map.</remarks>
 /// <remarks>
-///   <b>Map icon styles:</b>
+///   <b>Map icon styles:</b><p/>
 ///   <ul>
 ///     <li><b><c>0 MAPICON_LOCAL</c></b> - close proximity only</li>
 ///     <li><b><c>1 MAPICON_GLOBAL</c></b> - show on radar edge as long as in range</li>
@@ -1982,7 +2009,7 @@ native ShowPlayerNameTagForPlayer(playerid, showplayerid, show);
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Player is not connected.
 /// </returns>
 native SetPlayerMapIcon(playerid, iconid, Float:x, Float:y, Float:z, markertype, color, style = MAPICON_LOCAL);
@@ -1992,7 +2019,7 @@ native SetPlayerMapIcon(playerid, iconid, Float:x, Float:y, Float:z, markertype,
 /// <param name="iconid">The ID of the icon to remove. This is the second parameter of <a href="#SetPlayerMapIcon">SetPlayerMapIcon</a></param>
 /// <seealso name="SetPlayerMapIcon"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
 native RemovePlayerMapIcon(playerid, iconid);
@@ -2013,50 +2040,29 @@ native AllowPlayerTeleport(playerid, allow);
 /// <param name="y">The Y coordinate to place the camera at</param>
 /// <param name="z">The Z coordinate to place the camera at</param>
 /// <seealso name="SetPlayerCameraLookAt"/>
-/// <seealso name="InterpolateCameraPos"/>
-/// <seealso name="InterpolateCameraLookAt"/>
 /// <seealso name="SetCameraBehindPlayer"/>
-/// <seealso name="AttachCameraToObject"/>
-/// <seealso name="AttachCameraToPlayerObject"/>
-/// <remarks>This function has no effect until <a href="#SetPlayerCameraLookAt">SetPlayerCameraLookAt</a> is used (or <a href="#PlayerSpectatePlayer">PlayerSpectatePlayer</a> or <a href="#PlayerSpectateVehicle">PlayerSpectateVehicle</a>).</remarks>
-/// <remarks>To interpolate the camera position from the current position to the given position, call <a href="#SetPlayerCameraLookAt">SetPlayerCameraLookAt</a> with cut style <b><c>CAMERA_MOVE</c></b>.</remarks>
+/// <remarks>You may also have to use <a href="#SetPlayerCameraLookAt">SetPlayerCameraLookAt</a> with this function in order to work properly.</remarks>
 /// <remarks>Use <a href="#SetCameraBehindPlayer">SetCameraBehindPlayer</a> to reset the camera to behind the player.</remarks>
 /// <remarks>Using the camera functions directly after enabling spectator mode doesn't work.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified doesn't exist.
 /// </returns>
-native SetPlayerCameraPos(playerid,Float:x, Float:y, Float:z);
+native SetPlayerCameraPos(playerid, Float:x, Float:y, Float:z);
 
-#define CAMERA_CUT	2
-#define CAMERA_MOVE 1
-
-
-/// <summary>Set the point a player's camera looks at. Generally meant to be used in combination with <a href="#SetPlayerCameraPos">SetPlayerCameraPos</a>.</summary>
+/// <summary>Set the direction a player's camera looks at. Generally meant to be used in combination with <a href="#SetPlayerCameraPos">SetPlayerCameraPos</a>.</summary>
 /// <param name="playerid">The ID of the player whose camera to set</param>
 /// <param name="x">The X coordinate for the player's camera to look at</param>
 /// <param name="y">The Y coordinate for the player's camera to look at</param>
 /// <param name="z">The Z coordinate for the player's camera to look at</param>
-/// <param name="cut">The style of the camera direction change (optional=<b><c>CAMERA_CUT</c></b>)</param>
+/// <param name="cut">The style of the change. Can be used to interpolate (change slowly) from old pos to new pos using <b><c>CAMERA_MOVE</c></b>. Added in <b>0.3e</b>. Leave out for older versions (optional=<b><c>CAMERA_CUT</c></b>)</param>
 /// <seealso name="SetPlayerCameraPos"/>
-/// <seealso name="InterpolateCameraPos"/>
-/// <seealso name="InterpolateCameraLookAt"/>
 /// <seealso name="SetCameraBehindPlayer"/>
 /// <seealso name="GetPlayerCameraPos"/>
 /// <seealso name="GetPlayerCameraFrontVector"/>
 /// <remarks>Using the camera functions directly after enabling spectator mode doesn't work.</remarks>
-/// <remarks>Using <b><c>-100.0</c></b> for <paramref name="z"/> will use the "ground" <c>Z</c> for the given <c>X,Y</c>. This may not work correctly unless the world near the <c>X,Y</c> position is loaded.</remarks>
-/// <remarks>The <paramref name="cut"/> parameter was added in <b>0.3e</b>. Leave out for older versions.</remarks>
-/// <remarks>
-///   <b>Cut styles:</b>
-///   <ul>
-///     <li><b><c>CAMERA_MOVE(1)</c></b> - linearly interpolated movement (but it starts with a small delay) (duration is not configurable)</li>
-///     <li><b><c>CAMERA_CUT(2)</c></b> - immediate jumpcut</li>
-///   </ul>
-///  </remarks>
-/// <remarks>Calling this function will also apply the camera position set by <a href="#SetPlayerCameraPos">SetPlayerCameraPos</a> (if no other function call has affected the player's camera pos). If this function is called with cut style <b><c>CAMERA_MOVE</c></b>, it will also result in a smooth movement for the camera position.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player specified does not exist.
 /// </returns>
 native SetPlayerCameraLookAt(playerid, Float:x, Float:y, Float:z, cut = CAMERA_CUT);
@@ -2102,40 +2108,6 @@ native GetPlayerCameraFrontVector(playerid, &Float:x, &Float:y, &Float:z);
 /// <seealso name="SetPlayerCameraLookAt"/>
 /// <seealso name="SetCameraBehindPlayer"/>
 /// <remarks>This function was added in <b>SA-MP 0.3c R3</b> and will not work in earlier versions!</remarks>
-/// <remarks><b>Modes:</b></remarks>
-/// <remarks>(Some comments are copied from original SA-MP wiki, which credits JernejL and Basssiiie.)</remarks>
-/// <remarks>
-///   <table>
-///     <thead>
-///       <tr><th>Value</th><th>Internal name</th><th>comment</th></tr>
-///     </thead>
-///     <tbody class="monospace">
-///       <tr><td>3</td><td>MODE_BEHINDCAR</td><td>Train/tram camera (normal car camera is allegedly 18)</td></tr>
-///       <tr><td>4</td><td>MODE_FOLLOWPED</td><td>Normal behind player camera</td></tr>
-///       <tr><td>7</td><td>MODE_SNIPER</td><td>Sniper aiming</td></tr>
-///       <tr><td>8</td><td>MODE_ROCKETLAUNCHER</td><td>Normal Rocket Launcher aiming, don't confuse with 51</td></tr>
-///       <tr><td>15</td><td>MODE_FIXED</td><td>Used for Pay 'n' Spray, chase camera (really?), tune shops, entering buildings, buying food etc</td></tr>
-///       <tr><td>16</td><td>MODE_1STPERSON</td><td>Vehicle front camera, bike side camera</td></tr>
-///       <tr><td>18</td><td>MODE_CAM_ON_A_STRING</td><td>Normal car (+skimmer+helicopter+airplane), several variable distances</td></tr>
-///       <tr><td>22</td><td>MODE_BEHINDBOAT</td><td>Normal boat camera</td></tr>
-///       <tr><td>46</td><td>MODE_CAMERA</td><td>Camera weapon aiming</td></tr>
-///       <tr><td>51</td><td>MODE_ROCKETLAUNCHER_HS</td><td>Heat-seeking Rocket Launcher aiming, don't confuse with 8</td></tr>
-///       <tr><td>53</td><td>MODE_AIMWEAPON</td><td>Aiming any other weapon that is not (HS) Rocket Launcher or Camera</td></tr>
-///       <tr><td>55</td><td>MODE_AIMWEAPON_FROMCAR</td><td>Passenger drive-by</td></tr>
-///       <tr><td>56</td><td>MODE_DW_HELI_CHASE</td><td>Chase camera: helicopter/bird view</td></tr>
-///       <tr><td>57</td><td>MODE_DW_CAM_MAN</td><td>Chase camera: ground camera, zooms in very quickly (similar to 56 but on the ground)</td></tr>
-///       <tr><td>58</td><td>MODE_DW_BIRDY</td><td>Chase camera: horizontal flyby past vehicle</td></tr>
-///       <tr><td>59</td><td>MODE_DW_PLANE_SPOTTER</td><td>Chase camera (for air vehicles only): ground camera, looking up to the air vehicle</td></tr>
-///       <tr><td>62</td><td>MODE_DW_PLANECAM1</td><td>Chase camera (for air vehicles only): vertical flyby past air vehicle</td></tr>
-///       <tr><td>63</td><td>MODE_DW_PLANECAM2</td><td>Chase camera (for air vehicles only): horiontal flyby past air vehicle (similar to 58 and 62)</td></tr>
-///       <tr><td>64</td><td>MODE_DW_PLANECAM3</td><td>Chase camera (for air vehicles only): camera focused on pilot, similar to pressing LOOK_BEHIND key on foot, but in air vehicle</td></tr>
-///     </tbody>
-///   </table>
-/// </remarks>
-/// <remarks>
-///   See <a href="https://gtag.sannybuilder.com/sanandreas/camera-modes/">https://gtag.sannybuilder.com/sanandreas/camera-modes/</a>
-///   for a complete table with all known modes, including modes that are leftover from previous GTA titles and debug modes that do not function in the released game.
-/// </remarks>
 /// <returns>The camera mode as an integer (or <b><c>-1</c></b> if player is not connected).</returns>
 native GetPlayerCameraMode(playerid);
 
@@ -2147,7 +2119,7 @@ native GetPlayerCameraMode(playerid);
 /// <seealso name="GetPlayerCameraFrontVector"/>
 /// <remarks>This function was added in <b>SA-MP 0.3.7</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player is not connected.
 /// </returns>
 native EnablePlayerCameraTarget(playerid, enable);
@@ -2206,7 +2178,6 @@ native GetPlayerCameraTargetActor(playerid);
 /// <seealso name="GetPlayerCameraFrontVector"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z</b> and will not work in earlier versions! </remarks>
 /// <remarks>The return value of this function represents the value of the "widescreen" option in the game's display settings, not the actual aspect ratio of the player's display.</remarks>
-/// <remarks>The value is internally (and over the network) compacted into a byte using the function <c>((floatValue-1)/255)&amp;255</c></remarks>
 /// <returns>The aspect ratio of the player's camera, as a float. The aspect ratio can be one of three values: 4:3 (<b><c>1.3333334</c></b>, <b><c>Float:0x3FAAAAAB</c></b>) when widescreen is turned off, 5:4 (<b><c>1.2470589</c></b>, <b><c>Float:0x3F9F9FA0</c></b>) when letterbox mode is turned on, and 16:9 (<b><c>1.7764707</c></b>, <b><c>Float:0x3FE36364</c></b>) when widescreen is turned on regardless of the letterbox mode.</returns>
 native Float:GetPlayerCameraAspectRatio(playerid);
 
@@ -2217,7 +2188,6 @@ native Float:GetPlayerCameraAspectRatio(playerid);
 /// <seealso name="GetPlayerCameraFrontVector"/>
 /// <remarks>This function was added in <b>SA-MP 0.3z</b> and will not work in earlier versions!</remarks>
 /// <remarks>This retrieves the zoom level of the GAME camera, not the camera WEAPON.</remarks>
-/// <remarks>The value is internally (and over the network) compacted into 6 bits using the function <c>((floatValue-35)/35*63)&amp;63</c></remarks>
 /// <returns>The player's camera zoom level (camera, sniper etc.), a float.</returns>
 native Float:GetPlayerCameraZoom(playerid);
 
@@ -2225,11 +2195,8 @@ native Float:GetPlayerCameraZoom(playerid);
 /// <param name="playerid">The ID of the player which will have your camera attached on object</param>
 /// <param name="objectid">The object id which you want to attach the player camera</param>
 /// <seealso name="AttachCameraToPlayerObject"/>
-/// <seealso name="SetPlayerCameraPos"/>
-/// <seealso name="SetPlayerCameraLookAt"/>
-/// <seealso name="SetCameraBehindPlayer"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
-/// <remarks>You need to create the object first, before attempting to attach a player's camera to it.</remarks>
+/// <remarks>You need to create the object first, before attempting to attach a player camera for that.</remarks>
 native AttachCameraToObject(playerid, objectid);
 
 /// <summary>Attaches a player's camera to a player-object. The player is able to move their camera while it is attached to an object. Can be used with MovePlayerObject and AttachPlayerObjectToVehicle.</summary>
@@ -2238,7 +2205,6 @@ native AttachCameraToObject(playerid, objectid);
 /// <seealso name="AttachCameraToObject"/>
 /// <seealso name="SetPlayerCameraPos"/>
 /// <seealso name="SetPlayerCameraLookAt"/>
-/// <seealso name="SetCameraBehindPlayer"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>The player-object must be created before attempting to attach the player's camera to it.</remarks>
 native AttachCameraToPlayerObject(playerid, playerobjectid);
@@ -2252,13 +2218,12 @@ native AttachCameraToPlayerObject(playerid, playerobjectid);
 /// <param name="ToX">The X position the camera should move to</param>
 /// <param name="ToY">The Y position the camera should move to</param>
 /// <param name="ToZ">The Z position the camera should move to</param>
-/// <param name="time">Time in milliseconds to complete interpolation</param>
-/// <param name="cut">The 'jumpcut' to use (optional=<b><c>CAMERA_CUT</c></b>)</param>
+/// <param name="time">Time in milliseconds</param>
+/// <param name="cut">The jumpcut to use. Set to <b><c>CAMERA_MOVE</c></b> for a smooth movement (optional=<b><c>CAMERA_CUT</c></b>)</param>
 /// <seealso name="InterpolateCameraLookAt"/>
 /// <seealso name="SetPlayerCameraPos"/>
 /// <seealso name="SetPlayerCameraLookAt"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
-/// <remarks>The <paramref name="cut"/> parameter has no effect. The only accepted values are <b><c>1 (CAMERA_MOVE)</c></b> and <b><c>2 (CAMERA_CUT)</c></b> (the client enforces this, any value that is not 1 will be changed to 2) while the expected parameter value for the mission script opcode that the client uses is supposed to be 0 or 1. This parameter determines whether "easing" should be used (so a "jump cut" is not even possible); 0 means the interpolation will be linear, 1 (or any non-zero value) means the interpolation will be eased. All of this means that this function will always result in an eased interpolation and the value of the <paramref name="cut"/> parameter does not matter.</remarks>
 /// <remarks>Use <b><c>TogglePlayerSpectating</c></b> to make objects stream in for the player while the camera is moving. You can reset the camera behind the player with <b><c>SetCameraBehindPlayer</c></b>.</remarks>
 native InterpolateCameraPos(playerid, Float:FromX, Float:FromY, Float:FromZ, Float:ToX, Float:ToY, Float:ToZ, time, cut = CAMERA_CUT);
 
@@ -2271,12 +2236,11 @@ native InterpolateCameraPos(playerid, Float:FromX, Float:FromY, Float:FromZ, Flo
 /// <param name="ToY">The Y position the camera should move to</param>
 /// <param name="ToZ">The Z position the camera should move to</param>
 /// <param name="time">Time in milliseconds to complete interpolation</param>
-/// <param name="cut">The 'jumpcut' to use (optional=<b><c>CAMERA_CUT</c></b>)</param>
+/// <param name="cut">The 'jumpcut' to use. Set to <b><c>CAMERA_MOVE</c></b> for interpolation (optional=<b><c>CAMERA_CUT</c></b>)</param>
 /// <seealso name="InterpolateCameraPos"/>
 /// <seealso name="SetPlayerCameraLookAt"/>
 /// <seealso name="SetPlayerCameraPos"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
-/// <remarks>The <paramref name="cut"/> parameter has no effect. The only accepted values are <b><c>1 (CAMERA_MOVE)</c></b> and <b><c>2 (CAMERA_CUT)</c></b> (the client enforces this, any value that is not 1 will be changed to 2) while the expected parameter value for the mission script opcode that the client uses is supposed to be 0 or 1. This parameter determines whether "easing" should be used (so a "jump cut" is not even possible); 0 means the interpolation will be linear, 1 (or any non-zero value) means the interpolation will be eased. All of this means that this function will always result in an eased interpolation and the value of the <paramref name="cut"/> parameter does not matter.</remarks>
 /// <remarks>Use <b><c>TogglePlayerSpectating</c></b> to make objects stream in for the player while the camera is moving. You can reset the camera behind the player with <b><c>SetCameraBehindPlayer</c></b>.</remarks>
 native InterpolateCameraLookAt(playerid, Float:FromX, Float:FromY, Float:FromZ, Float:ToX, Float:ToY, Float:ToZ, time, cut = CAMERA_CUT);
 
@@ -2343,7 +2307,7 @@ native IsPlayerInRaceCheckpoint(playerid);
 /// <seealso name="SetVehicleVirtualWorld"/>
 /// <remarks>The default virtual world is <b><c>0</c></b></remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the player is not connected.
 /// </returns>
 native SetPlayerVirtualWorld(playerid, worldid);
@@ -2363,7 +2327,7 @@ native GetPlayerVirtualWorld(playerid);
 /// <param name="enable"><b><c>1</c></b> to enable stunt bonuses and <b><c>0</c></b> to disable them</param>
 /// <seealso name="EnableStuntBonusForAll"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player is not connected.
 /// </returns>
 native EnableStuntBonusForPlayer(playerid, enable);
@@ -2372,12 +2336,6 @@ native EnableStuntBonusForPlayer(playerid, enable);
 /// <param name="enable"><b><c>1</c></b> to enable stunt bonuses or <b><c>0</c></b> to disable them</param>
 /// <seealso name="EnableStuntBonusForPlayer"/>
 native EnableStuntBonusForAll(enable);
-
-// Spectating
-#define SPECTATE_MODE_NORMAL	1
-#define SPECTATE_MODE_FIXED		2
-#define SPECTATE_MODE_SIDE		3
-
 
 /// <summary>Toggle whether a player is in spectator mode or not. While in spectator mode a player can spectate (watch) other players and vehicles. After using this function, either <a href="#PlayerSpectatePlayer">PlayerSpectatePlayer</a> or <a href="#PlayerSpectateVehicle">PlayerSpectateVehicle</a> needs to be used.</summary>
 /// <param name="playerid">The ID of the player who should spectate</param>
@@ -2388,7 +2346,7 @@ native EnableStuntBonusForAll(enable);
 /// <remarks>When spectator mode is disabled, <a href="#OnPlayerSpawn">OnPlayerSpawn</a> will automatically be called, if you wish to restore player to state before spectating, you will have to handle that in <a href="#OnPlayerSpawn">OnPlayerSpawn</a>. Note also, that player can also go to class selection before if they used F4 during spectate, a player also CAN die in spectate mode due to various glitches.</remarks>
 /// <remarks>When a player is in spectate mode their HUD is hidden, making it useful for setting a player's camera without the HUD. Also, objects near the player's camera will be streamed in, making this useful for interpolating cameras.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player does not exist.
 /// </returns>
 native TogglePlayerSpectating(playerid, toggle);
@@ -2402,15 +2360,15 @@ native TogglePlayerSpectating(playerid, toggle);
 /// <remarks>Order is CRITICAL! Ensure that you use <a href="#TogglePlayerSpectating">TogglePlayerSpectating</a> before <a href="#PlayerSpectatePlayer">PlayerSpectatePlayer</a>. </remarks>
 /// <remarks>playerid and targetplayerid's virtual world and interior must be the same for this function to work properly. </remarks>
 /// <remarks>
-///   <b>Spectate modes:</b>
+///   <b>Spectate modes:</b><p/>
 ///   <ul>
 ///     <li><b><c>SPECTATE_MODE_NORMAL</c></b> - normal spectate mode (third person point of view). Camera can not be changed.</li>
-///     <li><b><c>SPECTATE_MODE_FIXED </c></b> - use <a href="#SetPlayerCameraPos">SetPlayerCameraPos</a> after this to position the player's camera, and it will track the player/vehicle set with PlayerSpectatePlayer/PlayerSpectateVehicle.</li>
+///     <li><b><c>SPECTATE_MODE_FIXED </c></b> - use SetPlayerCameraPos after this to position the player's camera, and it will track the player/vehicle set with PlayerSpectatePlayer/PlayerSpectateVehicle.</li>
 ///     <li><b><c>SPECTATE_MODE_SIDE</c></b> - the camera will be attached to the side of the player/vehicle (like when you're in first-person camera on a bike and you do a wheelie).</li>
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. One of the players specified does not exist.
 /// </returns>
 native PlayerSpectatePlayer(playerid, targetplayerid, mode = SPECTATE_MODE_NORMAL);
@@ -2418,30 +2376,16 @@ native PlayerSpectatePlayer(playerid, targetplayerid, mode = SPECTATE_MODE_NORMA
 /// <summary>Sets a player to spectate another vehicle. Their camera will be attached to the vehicle as if they are driving it.</summary>
 /// <param name="playerid">The ID of the player who should spectate a vehicle</param>
 /// <param name="targetvehicleid">The ID of the vehicle the player should spectate</param>
-/// <param name="mode">The mode to spectate with (optional=<b><c>SPECTATE_MODE_NORMAL</c></b>)</param>
+/// <param name="mode">The spectate mode. Can generally be left blank as it defaults to 'normal'</param>
 /// <seealso name="PlayerSpectatePlayer"/>
 /// <seealso name="TogglePlayerSpectating"/>
-/// <remarks>Order is CRITICAL! Ensure that you use <a href="#TogglePlayerSpectating">TogglePlayerSpectating</a> before <a href="#PlayerSpectateVehicle">PlayerSpectateVehicle</a>. </remarks>
+/// <remarks>Order is CRITICAL! Ensure that you use <a href="#TogglePlayerSpectating">TogglePlayerSpectating</a> before <a href="#PlayerSpectatePlayer">PlayerSpectatePlayer</a>. </remarks>
 /// <remarks>playerid and targetvehicleid have to be in the same interior for this function to work properly. </remarks>
-/// <remarks>
-///   <b>Spectate modes:</b>
-///   <ul>
-///     <li><b><c>SPECTATE_MODE_NORMAL</c></b> - normal spectate mode (third person point of view). Camera can not be changed.</li>
-///     <li><b><c>SPECTATE_MODE_FIXED </c></b> - use <a href="#SetPlayerCameraPos">SetPlayerCameraPos</a> after this to position the player's camera, and it will track the player/vehicle set with PlayerSpectatePlayer/PlayerSpectateVehicle.</li>
-///     <li><b><c>SPECTATE_MODE_SIDE</c></b> - the camera will be attached to the side of the player/vehicle (like when you're in first-person camera on a bike and you do a wheelie).</li>
-///   </ul>
-/// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Note that success is reported if the player is not in spectator mode (<a href="#TogglePlayerSpectating">TogglePlayerSpectating</a>), but nothing will happen. <a href="#TogglePlayerSpectating">TogglePlayerSpectating</a> MUST be used first.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Note that success is reported if the player is not in spectator mode (<a href="#TogglePlayerSpectating">TogglePlayerSpectating</a>), but nothing will happen. <a href="#TogglePlayerSpectating">TogglePlayerSpectating</a> MUST be used first.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player, vehicle, or both don't exist.
 /// </returns>
 native PlayerSpectateVehicle(playerid, targetvehicleid, mode = SPECTATE_MODE_NORMAL);
-
-// Recording for NPC playback
-#define PLAYER_RECORDING_TYPE_NONE		0
-#define PLAYER_RECORDING_TYPE_DRIVER	1
-#define PLAYER_RECORDING_TYPE_ONFOOT	2
-
 
 /// <summary>Starts recording a player's movements to a file, which can then be reproduced by an NPC.</summary>
 /// <param name="playerid">The ID of the player to record</param>
@@ -2449,7 +2393,7 @@ native PlayerSpectateVehicle(playerid, targetvehicleid, mode = SPECTATE_MODE_NOR
 /// <param name="recordname">The name of the file which will hold the recorded data. It will be saved in the scriptfiles directory, with an automatically added .rec extension, you will need to move the file to npcmodes/recordings to use for playback</param>
 /// <seealso name="StopRecordingPlayerData"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-native StartRecordingPlayerData(playerid, recordtype, recordname[]);
+native StartRecordingPlayerData(playerid, recordtype, const recordname[]);
 
 /// <summary>Stops all the recordings that had been started with <a href="#StartRecordingPlayerData">StartRecordingPlayerData</a> for a specific player.</summary>
 /// <param name="playerid">The player you want to stop the recordings of</param>
@@ -2493,4 +2437,12 @@ native CancelSelectTextDraw(playerid);	// cancel textdraw selection with the mou
 /// <remarks>There is a limit as to how many explosions can be seen at once by a player. This is roughly 10.</remarks>
 /// <returns>This function always returns <b><c>1</c></b>, even if the function failed to excute (player doesn't exist, invalid radius, or invalid explosion type).</returns>
 native CreateExplosionForPlayer(playerid, Float:X, Float:Y, Float:Z, type, Float:Radius);
+
+/// <summary>Perform a memory check on the client.</summary>
+/// <param name="playerid">The ID of the player to check</param>
+/// <param name="type">The type of check to perform</param>
+/// <param name="memAddr">The base address to check</param>
+/// <param name="memOffset">The offset from the base address</param>
+/// <param name="byteCount">The number of bytes to check</param>
+native SendClientCheck(playerid, type, memAddr, memOffset, byteCount);
 

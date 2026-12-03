@@ -4,30 +4,48 @@
  *
  */
 
-#if defined _vehicles_included
+#if defined _INC_a_vehicles
 	#endinput
 #endif
+#define _INC_a_vehicles
 #define _vehicles_included
-#pragma library vehicles
 
-#define CARMODTYPE_SPOILER		0
-#define CARMODTYPE_HOOD			1
-#define CARMODTYPE_ROOF			2
-#define CARMODTYPE_SIDESKIRT	3
-#define CARMODTYPE_LAMPS		4
-#define CARMODTYPE_NITRO		5
-#define CARMODTYPE_EXHAUST		6
-#define CARMODTYPE_WHEELS		7
-#define CARMODTYPE_STEREO		8
-#define CARMODTYPE_HYDRAULICS	9
-#define CARMODTYPE_FRONT_BUMPER	10
-#define CARMODTYPE_REAR_BUMPER	11
-#define CARMODTYPE_VENT_RIGHT	12
-#define CARMODTYPE_VENT_LEFT	13
+#define SAMP_CONST_CORRECT
 
-#define VEHICLE_PARAMS_UNSET	-1
-#define VEHICLE_PARAMS_OFF		0
-#define VEHICLE_PARAMS_ON		1
+#pragma tabsize 4
+
+// --------------------------------------------------
+// Defines
+// --------------------------------------------------
+
+#define CARMODTYPE_SPOILER                     (0)
+#define CARMODTYPE_HOOD                        (1)
+#define CARMODTYPE_ROOF                        (2)
+#define CARMODTYPE_SIDESKIRT                   (3)
+#define CARMODTYPE_LAMPS                       (4)
+#define CARMODTYPE_NITRO                       (5)
+#define CARMODTYPE_EXHAUST                     (6)
+#define CARMODTYPE_WHEELS                      (7)
+#define CARMODTYPE_STEREO                      (8)
+#define CARMODTYPE_HYDRAULICS                  (9)
+#define CARMODTYPE_FRONT_BUMPER                (10)
+#define CARMODTYPE_REAR_BUMPER                 (11)
+#define CARMODTYPE_VENT_RIGHT                  (12)
+#define CARMODTYPE_VENT_LEFT                   (13)
+
+#define VEHICLE_PARAMS_UNSET                   (-1)
+#define VEHICLE_PARAMS_OFF                     (0)
+#define VEHICLE_PARAMS_ON                      (1)
+
+#define VEHICLE_MODEL_INFO_SIZE                (1)
+#define VEHICLE_MODEL_INFO_FRONTSEAT           (2)
+#define VEHICLE_MODEL_INFO_REARSEAT            (3)
+#define VEHICLE_MODEL_INFO_PETROLCAP           (4)
+#define VEHICLE_MODEL_INFO_WHEELSFRONT         (5)
+#define VEHICLE_MODEL_INFO_WHEELSREAR          (6)
+#define VEHICLE_MODEL_INFO_WHEELSMID           (7)
+#define VEHICLE_MODEL_INFO_FRONT_BUMPER_Z      (8)
+#define VEHICLE_MODEL_INFO_REAR_BUMPER_Z       (9)
 
 // Vehicle
 
@@ -47,10 +65,9 @@
 /// <seealso name="GetVehicleParamsSirenState"/>
 /// <seealso name="OnVehicleSpawn"/>
 /// <seealso name="OnVehicleSirenStateChange"/>
-/// <remarks>Trains can only be added with AddStaticVehicle and AddStaticVehicleEx (does not apply to Tram).</remarks>
-/// <remarks>When creating a tram, the direction (clockwise or counter-clockwise) depends on the <paramref name="rotation"/> (less than or greater than <c>180.0</c>).</remarks>
+/// <remarks>Trains can only be added with AddStaticVehicle and AddStaticVehicleEx.</remarks>
 /// <returns>
-///   The vehicle ID of the vehicle created (<b><c>1</c></b> to <b><c>MAX_VEHICLES</c></b>).<br/>
+///   The vehicle ID of the vehicle created (<b><c>1</c></b> to <b><c>MAX_VEHICLES</c></b>).<p/>
 ///   <b><c>INVALID_VEHICLE_ID (65535)</c></b> if vehicle was not created (vehicle limit reached or invalid vehicle model ID passed).
 /// </returns>
 native CreateVehicle(vehicletype, Float:x, Float:y, Float:z, Float:rotation, color1, color2, respawn_delay, addsiren=0);
@@ -61,7 +78,7 @@ native CreateVehicle(vehicletype, Float:x, Float:y, Float:z, Float:rotation, col
 /// <seealso name="RemovePlayerFromVehicle"/>
 /// <seealso name="SetVehicleToRespawn"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
 /// </returns>
 native DestroyVehicle(vehicleid);
@@ -76,7 +93,7 @@ native DestroyVehicle(vehicleid);
 /// <seealso name="OnPlayerStreamOut"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <returns>
-///   <b><c>0</c></b>: Vehicle is not streamed in for the player, or the function failed to execute (player and/or vehicle do not exist).<br/>
+///   <b><c>0</c></b>: Vehicle is not streamed in for the player, or the function failed to execute (player and/or vehicle do not exist).<p/>
 ///   <b><c>1</c></b>: Vehicle is streamed in for the player.
 /// </returns>
 native IsVehicleStreamedIn(vehicleid, forplayerid);
@@ -90,7 +107,7 @@ native IsVehicleStreamedIn(vehicleid, forplayerid);
 /// <seealso name="SetVehiclePos"/>
 /// <seealso name="GetVehicleZAngle"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle specified does not exist.
 /// </returns>
 native GetVehiclePos(vehicleid, &Float:x, &Float:y, &Float:z);
@@ -105,7 +122,7 @@ native GetVehiclePos(vehicleid, &Float:x, &Float:y, &Float:z);
 /// <seealso name="SetVehicleZAngle"/>
 /// <remarks>An empty vehicle will not fall after being teleported into the air.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle specified does not exist.
 /// </returns>
 native SetVehiclePos(vehicleid, Float:x, Float:y, Float:z);
@@ -119,7 +136,7 @@ native SetVehiclePos(vehicleid, Float:x, Float:y, Float:z);
 /// <seealso name="GetVehiclePos"/>
 /// <seealso name="GetPlayerFacingAngle"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle does not exist.
 /// </returns>
 native GetVehicleZAngle(vehicleid, &Float:z_angle);
@@ -133,22 +150,22 @@ native GetVehicleZAngle(vehicleid, &Float:z_angle);
 /// <seealso name="GetVehicleZAngle"/>
 /// <remarks>This function was added in <b>SA-MP 0.3b</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>To euler:</b>
+///   <b>To euler:</b><p/>
 ///   <code>
-///     //GetVehicleRotation Created by IllidanS4<br/>
-///     stock GetVehicleRotation(vehicleid,&amp;Float:rx,&amp;Float:ry,&amp;Float:rz){<br/>
-///     &#9;new Float:qw,Float:qx,Float:qy,Float:qz;<br/>
-///     &#9;GetVehicleRotationQuat(vehicleid,qw,qx,qy,qz);<br/>
-///     &#9;rx = asin(2*qy*qz-2*qx*qw);<br/>
-///     &#9;ry = -atan2(qx*qz+qy*qw,0.5-qx*qx-qy*qy);<br/>
-///     &#9;rz = -atan2(qx*qy+qz*qw,0.5-qx*qx-qz*qz);<br/>
+///     //GetVehicleRotation Created by IllidanS4<p/>
+///     stock GetVehicleRotation(vehicleid,&amp;Float:rx,&amp;Float:ry,&amp;Float:rz){<p/>
+///     &#9;new Float:qw,Float:qx,Float:qy,Float:qz;<p/>
+///     &#9;GetVehicleRotationQuat(vehicleid,qw,qx,qy,qz);<p/>
+///     &#9;rx = asin(2*qy*qz-2*qx*qw);<p/>
+///     &#9;ry = -atan2(qx*qz+qy*qw,0.5-qx*qx-qy*qy);<p/>
+///     &#9;rz = -atan2(qx*qy+qz*qw,0.5-qx*qx-qz*qz);<p/>
 ///     }
 ///   </code>
 /// </remarks>
 /// <remarks>There is no 'set' variation of this function; you can not SET a vehicle's rotation (apart from the <a href="#SetVehicleZAngle">Z angle</a>) </remarks>
 /// <remarks>This function may return incorrect values for unoccupied vehicles. The reason is that the third row of the vehicle's internal rotation matrix gets corrupted if it gets updated while unoccupied. </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle specified does not exist.
 /// </returns>
 native GetVehicleRotationQuat(vehicleid, &Float:w, &Float:x, &Float:y, &Float:z);
@@ -172,24 +189,24 @@ native Float:GetVehicleDistanceFromPoint(vehicleid, Float:X, Float:Y, Float:Z);
 /// <remarks>A vehicle's X and Y (pitch and roll) rotation will be reset when this function is used. The X and Y rotations can not be set.</remarks>
 /// <remarks>This function does not work on unoccupied vehicles.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle specified does not exist.
 /// </returns>
 native SetVehicleZAngle(vehicleid, Float:z_angle);
 
 /// <summary>Set the parameters of a vehicle for a player.</summary>
-/// <param name="vehicleid">The ID of the vehicle to set the parameters of</param>
+/// <param name="vehicle">The ID of the vehicle to set the parameters of</param>
 /// <param name="playerid">The ID of the player to set the vehicle's parameters for</param>
 /// <param name="objective"><b><c>0</c></b> to disable the objective or <b><c>1</c></b> to show it. This is a bobbing yellow arrow above the vehicle</param>
 /// <param name="doorslocked"><b><c>0</c></b> to unlock the doors or <b><c>1</c></b> to lock them</param>
 /// <seealso name="SetVehicleParamsEx"/>
-/// <remarks>Vehicles must be respawned for the 'objective' to be removed. This can be circumvented somewhat using Get/SetVehicleParamsEx which do not require the vehicle to be respawned. It is worth noting however that the objective will be disabled on a global scale, and this is only useful if only one player has the vehicle as an objective.</remarks>
+/// <remarks>Vehicles must be respawned for the 'objective' to be removed. This can be circumvented somewhat using Get/SetVehicleParamsEx which do not require the vehicle to be respawned. It is worth noting however that the object will be disabled on a global scale, and this is only useful if only one player has the vehicle as an objective.</remarks>
 /// <remarks>Since <b>0.3a</b> you will have to reapply this function when <a href="#OnVehicleStreamIn">OnVehicleStreamIn</a> is called.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player and/or vehicle specified do not exist.
 /// </returns>
-native SetVehicleParamsForPlayer(vehicleid,playerid,objective,doorslocked);
+native SetVehicleParamsForPlayer(vehicleid, playerid, objective, doorslocked);
 
 /// <summary>Use this function before any player connects (<a href="#OnGameModeInit">OnGameModeInit</a>) to tell all clients that the script will control vehicle engines and lights. This prevents the game automatically turning the engine on/off when players enter/exit vehicles and headlights automatically coming on when it is dark.</summary>
 /// <seealso name="SetVehicleParamsEx"/>
@@ -216,7 +233,7 @@ native ManualVehicleEngineAndLights();
 /// <remarks>The alarm will not reset when finished, you'll need to reset it by yourself with this function. </remarks>
 /// <remarks>Lights also operate during the day (Only when <a href="#ManualVehicleEngineAndLights">ManualVehicleEngineAndLights</a> is enabled). </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle does not exist.
 /// </returns>
 native SetVehicleParamsEx(vehicleid, engine, lights, alarm, doors, bonnet, boot, objective);
@@ -299,7 +316,7 @@ native GetVehicleParamsCarWindows(vehicleid, &driver, &passenger, &backleft, &ba
 /// <seealso name="CreateVehicle"/>
 /// <seealso name="DestroyVehicle"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
 /// </returns>
 native SetVehicleToRespawn(vehicleid);
@@ -310,8 +327,8 @@ native SetVehicleToRespawn(vehicleid);
 /// <seealso name="SetVehicleVirtualWorld"/>
 /// <seealso name="SetPlayerInterior"/>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the vehicle does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. This means the vehicle does not exist.<p/>
 /// </returns>
 native LinkVehicleToInterior(vehicleid, interiorid);
 
@@ -350,7 +367,7 @@ native RemoveVehicleComponent(vehicleid, componentid);
 /// <seealso name="OnVehicleRespray"/>
 /// <remarks>Some vehicles have only a primary color and some can not have the color changed at all. A few (cement, squallo) have 4 colors, of which 2 can not be changed in SA:MP</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. The vehicle's color was successfully changed.<br/>
+///   <b><c>1</c></b>: The function executed successfully. The vehicle's color was successfully changed.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
 /// </returns>
 native ChangeVehicleColor(vehicleid, color1, color2);
@@ -378,7 +395,7 @@ native ChangeVehiclePaintjob(vehicleid, paintjobid);
 /// <seealso name="OnVehicleDeath"/>
 /// <remarks>Full vehicle health is <b><c>1000</c></b>, however higher values are possible and increase the health of the vehicle.</remarks>
 /// <remarks>
-///   <b>Health:</b>
+///   <b>Health:</b><p/>
 ///   <ul>
 ///     <li>&gt; 650 - undamaged</li>
 ///     <li>650-550 - white Smoke</li>
@@ -388,7 +405,7 @@ native ChangeVehiclePaintjob(vehicleid, paintjobid);
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle does not exist.
 /// </returns>
 native SetVehicleHealth(vehicleid, Float:health);
@@ -401,7 +418,7 @@ native SetVehicleHealth(vehicleid, Float:health);
 /// <seealso name="GetPlayerArmour"/>
 /// <remarks>Full vehicle health is <b><c>1000</c></b>, however higher values are possible and increase the health of the vehicle.</remarks>
 /// <remarks>
-///   <b>Health:</b>
+///   <b>Health:</b><p/>
 ///   <ul>
 ///     <li>&gt; 650 - undamaged</li>
 ///     <li>650-550 - white Smoke</li>
@@ -411,8 +428,8 @@ native SetVehicleHealth(vehicleid, Float:health);
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b> - success.<br/>
-///   <b><c>0</c></b> - failure (invalid vehicle ID).
+///   <b><c>1</c></b> - success.<p/>
+///   <b><c>0</c></b> - failure (invalid vehicle ID).<p/>
 /// </returns>
 native GetVehicleHealth(vehicleid, &Float:health);
 
@@ -466,10 +483,10 @@ native GetVehicleTrailer(vehicleid);
 ///   This function only works in versions <b>0.2.1</b>, <b>0.2.2</b>, <b>0.2x</b> and <b>0.3c</b> (and beyond). 
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.<p/>
 /// </returns>
-native SetVehicleNumberPlate(vehicleid, numberplate[]);
+native SetVehicleNumberPlate(vehicleid, const numberplate[]);
 
 /// <summary>Gets the <a href="http://wiki.sa-mp.com/wiki/Vehicle_Models">model ID</a> of a vehicle.</summary>
 /// <param name="vehicleid">The ID of the vehicle to get the model of</param>
@@ -489,7 +506,7 @@ native GetVehicleModel(vehicleid);
 /// <seealso name="OnEnterExitModShop"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Slots:</b>
+///   <b>Slots:</b><p/>
 ///   <c>
 ///     CARMODTYPE_SPOILER
 ///     CARMODTYPE_HOOD
@@ -508,7 +525,7 @@ native GetVehicleModel(vehicleid);
 ///   </c>
 /// </remarks>
 /// <remarks>
-///   <b>Known Bugs:</b>
+///   <b>Known Bugs:</b><p/>
 ///   <ul>
 ///     <li>Doesn't work for <b><c>CARMODTYPE_STEREO</c></b>.</li>
 ///     <li>Both front bull bars and front bumper components are saved in the <b><c>CARMODTYPE_FRONT_BUMPER</c></b> slot. If a vehicle has both of them installed, this function will only return the one which was installed last.</li>
@@ -534,21 +551,9 @@ native GetVehicleComponentType(component); // Find CARMODTYPE_* for component id
 /// <param name="vehicleid">The ID of the vehicle to repair</param>
 /// <seealso name="SetVehicleHealth"/>
 /// <seealso name="GetVehicleHealth"/>
-/// <seealso name="UpdateVehicleDamageStatus"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <remarks>
-///   This is the equivalent of doing:
-///   <code>
-///     <a href="#SetVehicleHealth">SetVehicleHealth</a>(vehicleid, 1000.0);<br/>
-///     <a href="#UpdateVehicleDamageStatus">UpdateVehicleDamageStatus</a>(vehicleid, 0, 0, 0, 0);
-///   </code>
-///   This means that repairing a <strong>Rustler, Stuntplane, Shamal, Hydra, Nevada</strong> will cause a 'ghost door' effect on them, see <a href="#Appendix_Vehicle_Damage_Status_planeghostdoors">Vehicle Damage Status: Plane ghost doors</a> on how to fix this.
-///   <p/>
-///   The server also internally marks the bonnet and boot as closed but doesn't sync this to players (wtf?).
-///   This means that, if the bonnet and/or boot were open, players that have this vehicle streamed in will continue to see them as open while players for whom the vehicle will stream in from now on will see the bonnet and/or boot as closed. You can test this with <a href="#SetVehicleParamsEx">SetVehicleParamsEx</a> and <a href="#GetVehicleParamsEx">GetVehicleParamsEx</a>.
-/// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle specified does not exist.
 /// </returns>
 native RepairVehicle(vehicleid); // Repairs the damage model and resets the health
@@ -564,8 +569,8 @@ native RepairVehicle(vehicleid); // Repairs the damage model and resets the heal
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>Multiply vector with <b><c>250.66667</c></b> for kmph or <b><c>199.416667</c></b> for mph or something...</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the vehicle specified does not exist.
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. This means the vehicle specified does not exist.<p/>
 /// </returns>
 native GetVehicleVelocity(vehicleid, &Float:X, &Float:Y, &Float:Z);
 
@@ -577,7 +582,7 @@ native GetVehicleVelocity(vehicleid, &Float:X, &Float:Y, &Float:Z);
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function has no affect on un-occupied vehicles and does not affect trains.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
 /// </returns>
 native SetVehicleVelocity(vehicleid, Float:X, Float:Y, Float:Z);
@@ -592,58 +597,106 @@ native SetVehicleVelocity(vehicleid, Float:X, Float:Y, Float:Z);
 /// <remarks>This function was added in <b>SA-MP 0.3b</b> and will not work in earlier versions!</remarks>
 /// <remarks>This function has no effect on un-occupied vehicles and does not effect trains.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The vehicle does not exist.
 /// </returns>
 native SetVehicleAngularVelocity(vehicleid, Float:X, Float:Y, Float:Z);
 
 /// <summary>Retrieve the damage statuses of a vehicle.</summary>
 /// <param name="vehicleid">The ID of the vehicle to get the damage statuses of</param>
-/// <param name="panels">A variable to store the <a href="#Appendix_Vehicle_Damage_Status_panelstates">panel damage status</a> in, passed by reference</param>
-/// <param name="doors">A variable to store the <a href="#Appendix_Vehicle_Damage_Status_doorstates">door damage status</a> in, passed by reference</param>
-/// <param name="lights">A variable to store the <a href="#Appendix_Vehicle_Damage_Status_lightstates">light damage status</a> in, passed by reference</param>
-/// <param name="tires">A variable to store the <a href="#Appendix_Vehicle_Damage_Status_tirestates">tire damage status</a> in, passed by reference</param>
+/// <param name="panels">A variable to store the panel damage data in, passed by reference</param>
+/// <param name="doors">A variable to store the door damage data in, passed by reference</param>
+/// <param name="lights">A variable to store the light damage data in, passed by reference</param>
+/// <param name="tires">A variable to store the tire damage data in, passed by reference</param>
 /// <seealso name="UpdateVehicleDamageStatus"/>
 /// <seealso name="SetVehicleHealth"/>
 /// <seealso name="GetVehicleHealth"/>
 /// <seealso name="RepairVehicle"/>
 /// <seealso name="OnVehicleDamageStatusUpdate"/>
 /// <remarks>This Callback was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <remarks>See <a href="#Appendix_Vehicle_Damage_Status">Vehicle Damage Status</a> for the meaning of the returned values, vehicle support and more important caveats.</remarks>
+/// <remarks>
+///   <b>Door states:</b><p/>
+///   <ul>
+///     <li><b><c>0x000000FF</c></b> - hood</li>
+///     <li><b><c>0x0000FF00</c></b> - trunk</li>
+///     <li><b><c>0x00FF0000</c></b> - drivers door</li>
+///     <li><b><c>0xFF000000</c></b> - co-drivers door</li>
+///     <li>byte meaning:</li>
+///     <li><b><c>0x1</c></b> - is opened</li>
+///     <li><b><c>0x2</c></b> - is damaged</li>
+///     <li><b><c>0x4</c></b> - is removed</li>
+///     <li>other bytes are unused</li>
+///   </ul>
+/// </remarks>
+/// <remarks>
+///   <b>Light states:</b><p/>
+///   <ul>
+///     <li><b><c>0x01</c></b> - front left broken</li>
+///     <li><b><c>0x04</c></b> - front right broken</li>
+///     <li><b><c>0x40</c></b> - back both broken</li>
+///   </ul>
+/// </remarks>
+/// <remarks>
+///   <b>Tire states:</b><p/>
+///   <ul>
+///     <li><b><c>0x1</c></b> - back right popped</li>
+///     <li><b><c>0x2</c></b> - front right popped</li>
+///     <li><b><c>0x4</c></b> - back left popped</li>
+///     <li><b><c>0x8</c></b> - front left popped</li>
+///     <li>only check the right states for bikes</li>
+///   </ul>
+/// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. This means the vehicle specified does not exist.
 /// </returns>
 native GetVehicleDamageStatus(vehicleid, &panels, &doors, &lights, &tires);
 
 /// <summary>Sets the various visual damage statuses of a vehicle, such as popped tires, broken lights and damaged panels.</summary>
 /// <param name="vehicleid">The ID of the vehicle to set the damage of</param>
-/// <param name="panels">A number describing the <a href="#Appendix_Vehicle_Damage_Status_panelstates">panel damage status</a></param>
-/// <param name="doors">A number describing the <a href="#Appendix_Vehicle_Damage_Status_doorstates">door damage status</a></param>
-/// <param name="lights">A number describing the <a href="#Appendix_Vehicle_Damage_Status_lightstates">light damage status</a></param>
-/// <param name="tires">A number describing the <a href="#Appendix_Vehicle_Damage_Status_tirestates">tire damage status</a></param>
+/// <param name="panels">A set of bits containing the panel damage status</param>
+/// <param name="doors">A set of bits containing the door damage status</param>
+/// <param name="lights">A set of bits containing the light damage status</param>
+/// <param name="tires">A set of bits containing the tire damage status</param>
 /// <seealso name="SetVehicleHealth"/>
 /// <seealso name="GetVehicleHealth"/>
 /// <seealso name="RepairVehicle"/>
 /// <seealso name="GetVehicleDamageStatus"/>
 /// <seealso name="OnVehicleDamageStatusUpdate"/>
 /// <remarks>This function was added in <b>SA-MP 0.3a</b> and will not work in earlier versions!</remarks>
-/// <remarks>See <a href="#Appendix_Vehicle_Damage_Status">Vehicle Damage Status</a> for the meaning of state values, vehicle support and more caveats.</remarks>
-/// <remarks>Calling this will not immediately invoke <a href="#OnVehicleDamageStatusUpdate">OnVehicleDamageStatusUpdate</a>, but the driver of the vehicle will very likely trigger it when their client receives the update.</remarks>
-/// <remarks>Applying vehicle damage status is not very reliable. For example: with the model Sentinel (504), you can bump the bumpers so that they look dented and hang loosely, and the client will report this. But when restreaming the vehicle, the bumper will only hang loosely and not look dented. This does not only apply to this function, but also to syncing between clients in general.</remarks>
-/// <remarks>When repairing panels/doors, it is a little more reliable to first fix all panels/doors/lights and then re-apply the damage. This is because the client fixes the vehicle in a different way when all damages are 0 (tires do not apply as they are handled separately).</remarks>
+/// <remarks>
+///   <b>Door states:</b><p/>
+///   <ul>
+///     <li><b><c>0x000000FF</c></b> - hood</li>
+///     <li><b><c>0x0000FF00</c></b> - trunk</li>
+///     <li><b><c>0x00FF0000</c></b> - drivers door</li>
+///     <li><b><c>0xFF000000</c></b> - co-drivers door</li>
+///     <li>byte meaning:</li>
+///     <li><b><c>0x1</c></b> - is opened</li>
+///     <li><b><c>0x2</c></b> - is damaged</li>
+///     <li><b><c>0x4</c></b> - is removed</li>
+///     <li>other bytes are unused</li>
+///   </ul>
+/// </remarks>
+/// <remarks>
+///   <b>Light states:</b><p/>
+///   <ul>
+///     <li><b><c>0x01</c></b> - front left broken</li>
+///     <li><b><c>0x04</c></b> - front right broken</li>
+///     <li><b><c>0x40</c></b> - back both broken</li>
+///   </ul>
+/// </remarks>
+/// <remarks>
+///   <b>Tire states:</b><p/>
+///   <ul>
+///     <li><b><c>0x1</c></b> - back right popped</li>
+///     <li><b><c>0x2</c></b> - front right popped</li>
+///     <li><b><c>0x4</c></b> - back left popped</li>
+///     <li><b><c>0x8</c></b> - front left popped</li>
+///     <li>only check the right states for bikes</li>
+///   </ul>
+/// </remarks>
 native UpdateVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
-
-#define VEHICLE_MODEL_INFO_SIZE				1
-#define VEHICLE_MODEL_INFO_FRONTSEAT		2
-#define VEHICLE_MODEL_INFO_REARSEAT			3
-#define VEHICLE_MODEL_INFO_PETROLCAP		4
-#define VEHICLE_MODEL_INFO_WHEELSFRONT		5
-#define VEHICLE_MODEL_INFO_WHEELSREAR		6
-#define VEHICLE_MODEL_INFO_WHEELSMID		7
-#define VEHICLE_MODEL_INFO_FRONT_BUMPER_Z	8
-#define VEHICLE_MODEL_INFO_REAR_BUMPER_Z	9
-
 
 /// <summary>Retrieve information about a specific vehicle model such as the size or position of seats.</summary>
 /// <param name="vehiclemodel">The vehicle <a href="http://wiki.sa-mp.com/wiki/Vehicles:All">model</a> to get info of</param>
@@ -654,7 +707,7 @@ native UpdateVehicleDamageStatus(vehicleid, panels, doors, lights, tires);
 /// <seealso name="GetVehicleModel"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>
-///   <b>Information types:</b>
+///   <b>Information types:</b><p/>
 ///   <ul>
 ///     <li><b><c>VEHICLE_MODEL_INFO_SIZE</c></b> - vehicle size</li>
 ///     <li><b><c>VEHICLE_MODEL_INFO_FRONTSEAT</c></b> - position of the front seat</li>
@@ -685,9 +738,10 @@ native SetVehicleVirtualWorld(vehicleid, worldid);
 /// <returns>The virtual world that the vehicle is in.</returns>
 native GetVehicleVirtualWorld(vehicleid);
 
-/// <summary>Check if a vehicle is created.</summary>
-/// <param name="vehicleid">The vehicle to check for existance</param>
-/// <seealso name="GetPlayerVehicleID"/>
-/// <seealso name="GetVehicleModel"/>
-/// <returns><b><c>true</c></b> if the vehicle exists, otherwise <b><c>false</c></b>.</returns>
-native IsValidVehicle(vehicleid);
+/// <summary>Check if a vehicle ID is valid.</summary>
+/// <param name="vehicleid">The ID of the vehicle to check</param>
+/// <seealso name="CreateVehicle"/>
+/// <seealso name="DestroyVehicle"/>
+/// <returns>true or false.</returns>
+native bool:IsValidVehicle(vehicleid);
+
