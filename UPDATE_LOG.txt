@@ -1,0 +1,875 @@
+==============================================================
+  NEXORA ROLEPLAY - DAFTAR UPDATE
+  Dicatat: 20 November 2026
+==============================================================
+
+Status compile terakhir: SUKSES
+Warning tersisa: 3 (baseline, bukan dari perubahan ini)
+  - main.pwn: CreatePStatsTD tidak dipakai
+  - main.pwn: HUDCache tidak dipakai
+  - main.pwn: OnlinePlayerAll tidak dipakai
+
+
+--------------------------------------------------------------
+1. OVERHAUL SISTEM KANABIS (TANAM SENDIRI DI PROPERTI)
+--------------------------------------------------------------
+Fitur:
+  - Menanam kanabis butuh 4 item: Pot Kanabis, Lampu UV,
+    Lampu Grow, Bibit Kanabis.
+  - Tanaman hanya bisa ditanam di rumah sendiri atau gudang
+    sewaan, maksimal 5 pot per properti.
+  - Harus disiram pakai Air setiap 180 detik; jika tidak
+    disiram lebih dari 600 detik, tanaman mati.
+  - 3 tahap pertumbuhan, lalu panen menghasilkan 3-6 Daun
+    Ganja dan mengembalikan peralatan tanam.
+
+File yang diubah/dibuat:
+  - core/dynamic/dynamic_kanabis/kanabis_functions.inc
+      (sistem tanaman: data, create table, load, rebuild,
+       save, destroy, timer 1 detik, label status)
+  - core/dynamic/dynamic_kanabis/kanabis_cmds.inc
+      (command: /tanamkanabis, /siramkanabis, /panenkanabis,
+       /cabutkanabis, /cekanabis, /removeplantkanabis)
+  - core/dynamic/dynamic_shop/shops_functions.inc
+      (katalog minimarket + toko elektronik)
+  - core/systems/systems_dialogs.inc
+      (pembelian Pot Kanabis $1.500, Bibit Kanabis $500,
+       Lampu UV $2.500, Lampu Grow $2.500)
+  - main.pwn
+      (panggil KanabisPlants_Init() saat OnGameModeInit,
+       item baru masuk blacklist OnPlayerUseItem)
+  - sql/kanabis_plants.sql
+      (tabel kanabis_plants; item baru memakai tabel inventory)
+
+Perbaikan:
+  - Timer tanaman diubah ke 1 detik agar hitungan mundur
+    terlihat berjalan normal (bukan terlihat macet).
+  - Posisi tanaman diperbaiki agar menempel di tanah:
+    crop ditaruh di z + 0.02 (sebelumnya z + 0.35 sehingga
+    terlihat melayang).
+
+
+--------------------------------------------------------------
+2. COMMAND /setitem
+--------------------------------------------------------------
+  - Command baru untuk admin level 6 (harus on duty)
+    mengambil item langsung ke inventory sendiri.
+  - Format: /setitem [nama item] [jumlah]
+    (jumlah opsional, default 1; nama item boleh lebih
+     dari satu kata).
+  - File: core/inventory/inventory_cmds.inc
+
+
+--------------------------------------------------------------
+3. SPLIT MODUL BOBOL ATM (MINIGAME TEXTDRAW)
+--------------------------------------------------------------
+  - core/systems/systems_atm_hack.inc sekarang menjadi
+    "umbrella": hanya berisi include guard, define palette/
+    konstanta, state global (AHMask, AHRot, AHUser, dll.),
+    AHPath, dan forward AtmHack_Tick().
+  - File baru:
+      core/systems/atm_hack/atm_hack_textdraw.inc
+        (semua textdraw: helper, pembuatan, render board,
+         show/hide, status & message)
+      core/systems/atm_hack/atm_hack_script.inc
+        (logika puzzle, reward/fail, timer, hook klik/
+         death/disconnect, command /bobolatm & /hackatm)
+  - Fungsi dan tampilan tetap identik; command tetap
+    /bobolatm (alias /hackatm).
+  - Integrasi tidak berubah: tetap di-include lewat
+    core/gmcore.inc dan CreateAtmHackTD() di main.pwn.
+
+
+--------------------------------------------------------------
+4. PERBAIKAN ERROR SQL player_weapons (Error 1054)
+--------------------------------------------------------------
+Masalah:
+  - Saat disconnect: UPDATE player_weapons SET AmmoType1..13
+    gagal karena kolom AmmoType* belum ada di database.
+
+Perbaikan:
+  - core/gun/gun_functions.inc
+      Weapons_EnsureAmmoTypeColumns(): cek information_schema
+      saat start; jika AmmoType1 belum ada, jalankan ALTER
+      TABLE untuk menambah AmmoType1..13 otomatis.
+  - main.pwn
+      Panggil fungsi tersebut di OnGameModeInit setelah
+      KanabisPlants_Init().
+  - Catatan: error "#1060 Duplicate column name 'AmmoType1'"
+    saat menjalankan SQL manual berarti kolom sudah ada
+    (migrasi otomatis sudah jalan) - aman diabaikan.
+
+
+--------------------------------------------------------------
+5. LAYAR LOADING - DESAIN BARU (UNGU)
+--------------------------------------------------------------
+  - index.html (di folder "gm order", root server)
+      Versi web dari desain identitas server:
+      kartu gelap + aksen ungu, logo N, brand NEXORA RP,
+      pill ONLINE, grid info, progress bar animasi 0-100,
+      status bertahap, tips berputar, kartu IP + Discord,
+      watermark. Responsif (mode kompak untuk layar pendek).
+  - core/systems/systems_loadscreen.inc
+      Ditulis ulang total menjadi 44 Player TextDraw dengan
+      desain yang sama:
+        - latar gelap + kartu ungu terpusat
+        - logo N, brand NEXORA RP, ONLINE pill
+        - SERVER NAME, PLAYERS ONLINE (dinamis: jumlah
+          pemain online / GetMaxPlayers()), CHARACTER NAME,
+          PLAYER ID (#%03d)
+        - status: Menyiapkan karakter -> Memuat data akun ->
+          Menyinkronkan inventori -> Menyiapkan dunia ->
+          Selesai
+        - persen, progress bar, 4 dot checkpoint, tips
+        - footer SERVER CONNECTION: CONNECTED
+        - kartu SERVER IP dan COMMUNITY
+        - watermark NEXORA ROLEPLAY 2026
+      API tetap: CreateLoadScreenTD / ShowLoadScreen /
+      HideLoadScreen, timer tick 50 ms.
+      IP, Discord, dan nama server dibuat sebagai #define
+      di bagian atas file agar mudah diganti.
+  - Elemen lama yang tidak ada di desain baru: preview skin,
+    badge level, lokasi terakhir.
+
+
+--------------------------------------------------------------
+6. RE-COLOR TEMA: ORANYE -> UNGU
+--------------------------------------------------------------
+  - Warna brand oranye 0xFF4501FF (-12254977) diganti ungu
+    0xB17AFFFF di 37 textdraw pada 7 file:
+      - core/user-interface/ui_servername.inc       (7)
+      - core/user-interface/ui_info.inc            (10)
+      - core/user-interface/ui_stats.inc            (6)
+      - core/phone_system/phone_textdraws.inc       (9)
+      - core/activity/fishing/fishing_functions.inc (2)
+      - core/systems/systems_alpr.inc               (2)
+      - core/systems/systems_gacha.inc              (1)
+  - Label TIPS pada layar loading: amber/oranye -> ungu
+    (di systems_loadscreen.inc dan index.html).
+  - Tidak diubah karena makna/semantik (bisa diubah jika
+    diminta):
+      - label "Legendary" ikan (0xFFAA00)
+      - ST_AMBER di panel saham (0xF59E0B)
+      - AH_YELLOW status STANDBY/ACTIVE + FINISH di ATM hack
+        (0xFFBB68)
+      - Y_ORANGE pada pesan chat (bukan textdraw)
+
+
+--------------------------------------------------------------
+7. ANTICHEAT: MASTER SWITCH + HARDENING LAPISAN 2
+--------------------------------------------------------------
+File baru:
+  - core/anticheat/anticheat_control.inc
+  - core/anticheat/anticheat_hardening.inc
+
+Master switch:
+  - Default AKTIF setiap server start.
+  - /anticheat [on/off], alias /ac. Butuh admin level 5
+    dan sedang onduty.
+  - Saat diaktifkan ulang, posisi semua player disinkron
+    ulang + immunity 5 detik supaya tidak false-positive.
+  - Ada guard AC_Enabled() di 14 titik deteksi lama
+    (teleport, airbreak, cbug, flyhack, weapon check, dll).
+
+Hardening (paket lengkap):
+  - Deteksi teleport/airbreak pakai budget jarak per state
+    (jalan, mobil, kapal, pesawat) + toleransi grace.
+  - Deteksi speedhack on-foot (butuh streak 3x).
+  - Deteksi rapid-fire (streak 8x per senjata; shotgun
+    dikecualikan untuk hindari false-positive).
+  - Skor kecurigaan bertingkat: 50 = warning, 100 = kick.
+    Skor turun 2 poin per 5 detik.
+  - Semua deteksi dicatat ke tabel anticheat_logs
+    (dibuat otomatis saat OnGameModeInit).
+  - /acscores untuk admin melihat skor player online.
+  - SetPlayerPos / SetVehiclePos dari script ditandai sah
+    (immunity) agar teleport resmi tidak dianggap hack.
+  - Fire-rate check dilewati jika ping > 250ms atau
+    packet loss > 3%, dan untuk admin+witch, event, tazer,
+    beanbag.
+
+Catatan penting:
+  - Tidak ada anticheat server-side SA-MP yang 100% kebal
+    bypass. Klien yang dimodifikasi tetap bisa memalsukan
+    data. Modul ini menutup celah paling umum + audit trail.
+  - Threshold perlu dikalibrasi di server live; lag ekstrem
+    bisa memicu false-positive.
+  - Status on/off hanya di memori (tidak disimpan ke DB).
+
+Lain-lain:
+  - core/dynamic/dynamic_crafttable/*.inc: enum craftRecipe
+    tidak lagi berisi array 2D (Pawn 3.10.8 tidak mendukung);
+    bahan dipindah ke array global CraftMatItem /
+    CraftMatAmount. Ini bug lama yang memblokir compile.
+
+
+--------------------------------------------------------------
+8. FITUR LIVE STREAMING PEMAIN (/live)
+--------------------------------------------------------------
+File baru:
+  - core/systems/systems_live.inc
+
+Alur:
+  - /live -> dialog pilih platform (YouTube / TikTok)
+          -> dialog isi nama akun sosmed (boleh pakai @, akan
+             dihapus otomatis)
+          -> pesan global ke semua player
+          -> label 3D di atas kepala: "Live YouTube: nama" /
+             "Live TikTok: nama" (merah untuk YouTube, cyan
+             untuk TikTok).
+
+Daftar live:
+  - /livestream (tanpa argumen) menampilkan semua player yang
+    sedang live; jika kosong muncul pesan "Tidak ada pemain
+    yang sedang live streaming".
+  - /livestream [judul] dan /livestream off tetap jalan
+    seperti sebelumnya; keduanya sekarang ikut membuat /
+    menghapus label di atas kepala.
+  - Data live tetap memakai AccountData[pLivestreamMode] /
+    pLivestreamTitle agar command lama kompatibel.
+
+Catatan teknis:
+  - Label dibuat dengan CreateDynamic3DTextLabel yang
+    ditempel ke player (offset 0.7 di atas kepala).
+  - Modul ini TIDAK memakai hook OnPlayerConnect baru
+    (memicu duplicate symbol YSI di codebase ini). Reset
+    dipanggil dari public OnPlayerConnect & OnPlayerDisconnect
+    di main.pwn lewat Live_Stop().
+
+
+--------------------------------------------------------------
+9. /giveweap PAKAI DIALOG (TANPA SYNTAX)
+--------------------------------------------------------------
+File: core/admin/management.inc
+
+Sebelumnya:
+  /giveweap [playerid/name] [wgunid] [type] [ammo] [ammo type]
+
+Sekarang /giveweap tanpa argumen langsung membuka alur dialog:
+  1. Pilih pemain (daftar pemain online + ID + level).
+  2. Pilih senjata (nama senjata + ID).
+     - Admin level 5: semua senjata valid (1-46, kecuali
+       19-21, 39, 40).
+     - Badside handler: hanya 23, 24, 25, 26, 30, 31, 34.
+  3. Pilih tipe senjata: Admin / Faction / Player.
+  4. Pilih tipe amunisi (khusus senjata api): Standard,
+     SUR+, JHP, MM.
+  5. Pilih jumlah ammo: 30, 50, 100, 250, 500.
+
+Setiap dialog punya tombol "Kembali" untuk mundur satu
+langkah, dan "Batal" untuk menutup.
+
+Validasi tetap sama seperti command lama: level 5 untuk
+senjata api, batas ammo 1-500, aturan badside, log ke
+admin_logs, dan pesan staff "AdmCmd".
+
+
+--------------------------------------------------------------
+10. /setfamily PAKAI DIALOG (TANPA SYNTAX)
+--------------------------------------------------------------
+File: core/admin/admin_lv4.inc
+
+Sebelumnya:
+  /setfamily [playerid] [family id] [rank 1 - 6]
+
+Sekarang /setfamily tanpa argumen membuka alur dialog:
+  1. Pilih pemain (daftar pemain online + ID + level).
+  2. Pilih family (hanya family official dari iterator Fams,
+     ditampilkan nama + ID).
+  3. Pilih rank: 1 Prospek, 2 Junior, 3 Senior, 4 Penasihat,
+     5 Wakil, 6 Ketua.
+
+Tombol "Kembali" untuk mundur satu langkah, "Batal" untuk
+menutup. Validasi tetap sama: syarat admin level 4 atau
+badside handler + onduty, family harus valid, rank 1-6,
+update DB `Char_Family` / `Char_FamilyRank`, pesan ke
+target dan `SendAdm`.
+
+
+--------------------------------------------------------------
+11. /addfamily PAKAI DIALOG (TANPA SYNTAX)
+--------------------------------------------------------------
+File: core/family/family_cmds.inc
+
+Sebelumnya:
+  /addfamily [playerid] [nama] [type]
+
+Sekarang /addfamily tanpa argumen membuka alur dialog:
+  1. Pilih leader (hanya pemain eligible: belum punya
+     family dan faction).
+  2. Input nama family/badside (maksimal 31 karakter).
+  3. Pilih tipe: Mafia, Street Gang, JDM, Cartel, MC.
+
+Tombol "Kembali" untuk mundur satu langkah, "Batal" untuk
+menutup. Validasi tetap sama: admin level 5 + onduty, slot
+family masih tersedia, leader belum tergabung family/faction,
+leader otomatis mendapat rank 3 (Senior), insert ke tabel
+`families`, dan callback `OnBadsideAdded`.
+
+
+--------------------------------------------------------------
+12. /addcraftitem PAKAI DIALOG + DAFTAR ITEM ID
+--------------------------------------------------------------
+File: core/dynamic/dynamic_crafttable/crafttable_cmds.inc
+
+Item ID adalah index array g_aInventoryItems di
+core/inventory/inventory_functions.inc (baris ~24). Total item
+saat ini 150+ dan bisa dilihat lewat:
+  - /craftitemlist [halaman]  (15 item per halaman, di chat)
+  - Dialog /addcraftitem (25 item per halaman, ada navigasi)
+
+Sebelumnya:
+  /addcraftitem [tableid] [itemid] [jumlah] [dirty money] [nama]
+
+Sekarang /addcraftitem tanpa argumen membuka alur dialog:
+  1. Pilih craft table (ID, family, tipe).
+  2. Pilih item: tampil "ID x: Nama Item (model y)",
+     25 per halaman, tombol "Halaman Sebelumnya/Berikutnya".
+  3. Input jumlah hasil craft.
+  4. Input dirty money (0 jika gratis).
+  5. Input nama resep (maksimal 31 karakter).
+
+Tombol "Kembali" mundur satu langkah, "Batal" menutup.
+Validasi tetap sama: admin level 7 + onduty, table harus ada,
+jumlah minimal 1, nama tidak kosong; insert ke tabel
+`crafttable_recipes` dengan Result_Type = 1 lalu callback
+`OnCraftRecipeCreated`.
+
+
+--------------------------------------------------------------
+13. FIX AMMO MINUS DI WEAPON CHEST FAMILY
+--------------------------------------------------------------
+File: core/family/family_functions.inc
+
+Masalah:
+  Saat menyimpan senjata ke weapon chest family (Bos Chest >
+  Simpan Senjata), ammo yang tercatat salah/minus. Penyebabnya
+  weapon chest membaca ammo native lewat GetPlayerWeaponData.
+  Di sistem ammo logis (Samp Logic Ammo), ammo native senjata
+  api selalu AMMO_NATIVE_INFINITE (9999999); jumlah peluru
+  sebenarnya hanya ada di GunData[playerid][slot][WeaponAmmo].
+
+Perbaikan:
+  - Simpan senjata: ammo diambil dari GunData (ammo logis),
+    bukan ammo native. Nilai dibatasi 0 - 500 (batas anticheat).
+  - Ambil senjata: ammo dibatasi 0 - 500 sebelum diberikan.
+  - LoadBadSideHolster: data lama yang sudah terlanjur berisi
+    9999999 / nilai negatif otomatis dirapikan ke 500 sehingga
+    daftar chest tidak lagi menampilkan angka minus.
+
+Catatan: weapon chest rumah, kendaraan, dan JDM masih memakai
+pola GetPlayerWeaponData yang sama (berpotensi bug serupa).
+
+
+--------------------------------------------------------------
+14. SQL KOLOM TIPE AMUNISI UNTUK WEAPON CHEST
+--------------------------------------------------------------
+File baru: gamemodes/sql/holster_ammotype.sql
+
+Isi:
+  Menambah kolom `AmmoType` (TINYINT UNSIGNED, default 0)
+  ke semua tabel penyimpanan senjata:
+    - vehicle_holster (bagasi kendaraan)
+    - badside_holster (weapon chest family)
+    - house_holster   (weapon chest rumah)
+    - jdm_holster     (weapon chest JDM)
+
+  Nilai AmmoType mengikuti define di core/gun/gun_functions.inc:
+    0 = Standard, 1 = SUR+, 2 = JHP, 3 = MM
+
+  Skrip memakai stored procedure sementara yang mengecek
+  information_schema, jadi aman dijalankan berulang dan tidak
+  error "Duplicate column name" bila kolom sudah ada.
+
+Catatan:
+  `gudang_brankas` (gudang) hanya menyimpan item inventory
+  (Owner, Item, Model, Quantity) -- bukan senjata/GunData,
+  sehingga belum punya kolom WeaponID/WeaponAmmo untuk
+  diberi AmmoType.
+
+  SQL saja belum menyimpan tipe ammo. Kode Pawn di empat
+  sistem di atas (insert/load/withdraw) masih perlu diubah
+  agar menulis dan membaca kolom `AmmoType`.
+
+
+--------------------------------------------------------------
+15. FIX AMMO MINUS + TIPE AMUNISI DI SEMUA WEAPON CHEST
+--------------------------------------------------------------
+File:
+  core/cmds/cmds_hooks.inc               (bagasi kendaraan)
+  core/vehicles/vehicles_functions.inc   (load bagasi)
+  utils/utils_vehicles.inc               (enum bagasi)
+  core/family/family_functions.inc       (family)
+  core/dynamic/dynamic_house/house_functions.inc (rumah)
+  core/JDM/jdm_function.inc              (JDM)
+  core/gun/gun_functions.inc             (auto-migrasi)
+  main.pwn                               (panggil migrasi)
+
+Masalah:
+  Semua weapon chest membaca ammo native lewat
+  GetPlayerWeaponData. Di sistem ammo logis, ammo native
+  senjata api selalu AMMO_NATIVE_INFINITE (9999999).
+  Nilai itu ikut tersimpan, lalu saat diambil dibatasi
+  anticheat / overflow sehingga tampil minus atau 9999999.
+
+Perbaikan (sama untuk 4 sistem):
+  - Simpan senjata: ammo diambil dari GunData (ammo logis),
+    dibatasi 0 - 500.
+  - Tipe amunisi (Standard/SUR+/JHP/MM) ikut disimpan di
+    kolom `AmmoType` dan dipulihkan saat senjata diambil
+    lewat AmmoType_SetForWeapon.
+  - Ambil senjata: ammo dibatasi 0 - 500 dan AmmoType
+    divalidasi 0 - 3.
+  - Load: baris legacy yang masih berisi 9999999 / negatif
+    otomatis dirapikan ke 500 sehingga daftar chest tidak
+    menampilkan angka minus.
+
+Auto-migrasi:
+  Holster_EnsureAmmoTypeColumns() dipanggil di
+  OnGameModeInit; mengecek information_schema lalu
+  menambah kolom `AmmoType` ke vehicle_holster,
+  badside_holster, house_holster, dan jdm_holster bila
+  belum ada. sql/holster_ammotype.sql tetap bisa dipakai
+  manual.
+
+Catatan:
+  Gudang (`gudang_brankas`) menyimpan item inventory,
+  bukan senjata, jadi tidak termasuk.
+
+
+--------------------------------------------------------------
+16. FITUR BOX MOTOR (ITEM + PENYIMPANAN 2 KG)
+--------------------------------------------------------------
+File:
+  utils/utils_vehicles.inc               (define + array status box)
+  core/inventory/inventory_functions.inc (item "Box Motor")
+  core/vehicles/vehicle_box.inc          (baru: command + dialog)
+  core/vehicles/vehicles_functions.inc   (kapasitas & judul storage)
+  core/systems/systems_dialogs.inc       (limit 2 kg + judul dialog)
+  core/gmcore.inc                        (include modul)
+  main.pwn                               (migrasi kolom PVeh_Box)
+  sql/vehicle_box.sql                    (migrasi manual)
+
+Fitur:
+  - "Box Motor" adalah item inventory (model 2912, berat 0,5 kg).
+    Bisa diberikan lewat command item/DLL yang membaca
+    g_aInventoryItems.
+  - /pasangbox  : pasang box ke motor pribadi terdekat.
+                  Hanya sepeda motor (IsABike) milik sendiri.
+                  Item Box Motor dihapus dari inventory.
+  - /lepasbox   : lepas box, item kembali ke inventory.
+                  Ditolak bila isi box belum kosong atau
+                  inventory penuh.
+  - /box        : buka isi box; ada menu Simpan Barang dan
+                  Ambil Barang.
+
+Penyimpanan:
+  - Isi box memakai tabel/array bagasi kendaraan
+    (`vehicle_bagasi` / VehicleBagasi) sehingga tidak perlu
+    tabel item baru.
+  - Batas isi box 2 kg. Helper GetVehicleStorageCapacityKg()
+    mengembalikan 2 untuk motor ber-box dan GetVehicleWeight()
+    untuk bagasi mobil biasa.
+  - Item Box Motor tidak bisa disimpan ke dalam penyimpanan
+    mana pun (mencegah box di dalam box).
+
+Status terpasang:
+  - Disimpan di kolom baru `player_vehicles.PVeh_Box`.
+  - VehicleBox_EnsureColumn() dipanggil di OnGameModeInit dan
+    menambah kolom otomatis bila belum ada.
+  - sql/vehicle_box.sql bisa di-import manual; idempotent.
+
+Catatan:
+  - Dialog bagasi mobil tetap memakai kapasitas bawaan
+    kendaraan; judul otomatis menjadi "Box Motor" hanya
+    untuk motor yang memiliki box.
+
+
+--------------------------------------------------------------
+16b. OBJEK 3D BOX DI BELAKANG MOTOR
+--------------------------------------------------------------
+File:
+  utils/utils_vehicles.inc               (define offset + array objek)
+  core/vehicles/vehicle_box.inc          (attach/destroy + loader + task)
+  core/vehicles/vehicles_functions.inc   (cleanup saat respawn & remove)
+  main.pwn                               (panggil VehicleBox_LoadOffsets)
+  sql/vehicle_box.sql                    (tabel vehicle_box_offsets)
+
+Fitur:
+  - Saat box terpasang, objek 3D (model 2912) otomatis ditempel
+    di belakang motor dengan AttachDynamicObjectToVehicle.
+    Offset default: X 0.0, Y -0.78 (belakang), Z 0.60.
+  - /lepasbox menghapus objek; /pasangbox langsung menempelkan.
+  - /kuncibox (pemilik motor) mengunci box: pemain lain tidak
+    bisa membuka /box; pemilik tetap bisa. Status disimpan di
+    kolom baru player_vehicles.PVeh_BoxLock (auto-migrasi).
+  - Objek dilepas saat motor di-respawn, diparkir, atau player
+    logout (OnPlayerVehicleRespawn, RemovePlayerVehicle).
+  - task VehicleBoxSync[1000] menjadi jaring pengaman: objek
+    hilang otomatis bila motor tidak valid, dan ditempel ulang
+    saat motor spawn kembali.
+
+Konfigurasi offset per model:
+  - Tabel `vehicle_box_offsets` berisi Model, BoxModel,
+    OffsetX/Y/Z, RotX/Y/Z. Model tanpa baris memakai default.
+  - Tabel dibuat otomatis oleh VehicleBox_LoadOffsets() dan
+    bisa di-import manual dari sql/vehicle_box.sql.
+  - Contoh tuning:
+      UPDATE `vehicle_box_offsets`
+      SET `OffsetY` = -0.90, `OffsetZ` = 0.72
+      WHERE `Model` = 522;
+
+
+--------------------------------------------------------------
+17. SISTEM BILLIARD DINAMIS (MEJA + FISIKA 2D)
+--------------------------------------------------------------
+File:
+  core/systems/systems_billiard_dynamic.inc  (modul baru)
+  core/systems/systems_billiard.inc          (dispatch physics/hook)
+  core/gmcore.inc                            (include modul)
+  main.pwn                                   (BilliardDynamic_Load)
+  sql/billiard_tables.sql                    (tabel posisi meja)
+
+Fitur:
+  - Meja billiard berdiri dinamis: posisi disimpan di tabel
+    `billiard_tables` (posx, posy, posz, interior, world).
+  - 16 bola per meja memakai model asli (3003 cue ball, 3002..),
+    fisika 2D dari physics.inc (mode 2D, friction 0.08).
+  - Bola hanya di-spawn saat ada pertandingan aktif, lalu
+    dihapus saat pemain keluar/meja ditinggal (hemat slot
+    objek native & aman lintas world/interior).
+  - 6 lubang mengikuti koordinat source: sudut (+-0.955,
+    +-0.510) dan tengah (0, +-0.550), radius 0.10.
+    Cue ball masuk lubang dikembalikan ke posisi awal.
+  - Setiap meja punya Dynamic 3D Text Label di atas permukaan
+    (streamer, world/interior mengikuti meja) yang menjelaskan
+    cara mulai: /playpool solo atau /playpool multiplayer [id].
+    Label ikut berpindah saat /apool move atau /apool lift dan
+    hilang saat meja dihapus.
+  - Mode solo dan multiplayer:
+      /playpool solo
+      /playpool multiplayer [id]
+      /leavepooltable
+    Multiplayer membutuhkan target dalam jarak 5 m dan meja
+    yang masih kosong; keduanya mendapat senjata cue (id 7).
+    ID target boleh dikosongkan: /playpool multiplayer akan
+    otomatis memilih pemain terdekat (maks 5 m).
+  - Membidik: dekat bola putih (maks 1.5 m), tekan handbrake
+    (KEY_SECONDARY_ATTACK) untuk masuk mode bidik. Kamera,
+    animasi POOL, dan teks "Power" per pemain ditampilkan.
+      * Tahan tombol tembak: power naik-turun 2..100.
+      * Lepas tombol tembak: bola dipukul (speed 0.4..2.4).
+      * Panah kiri/kanan menggeser sudut bidik +-30 derajat.
+  - Admin (level 7) mengelola meja:
+      /apool create   -> buat meja 1.5 m di depan (posz =
+                         tinggi pemain + 1.0)
+      /apool remove   -> hapus meja terdekat (maks 4 m)
+      /apool move     -> buka mode Edit Object pada meja terdekat
+                         (maks 10 m); geser meja di editor lalu
+                         tekan Save. Rotasi direset 0 dan tidak
+                         disimpan.
+      /apool lift <cm>
+                      -> geser tinggi meja terdekat, contoh
+                         /apool lift -10 (turun 10 cm)
+      /apool goto     -> teleport ke meja terdekat
+      /apool list     -> cetak semua meja ke chat
+    Perubahan posisi langsung disimpan ke DB (posx/posy/posz/
+    interior/world), termasuk pembuatan ulang dinding fisika
+    dan label setelah Save.
+
+Konvensi tinggi:
+  - posz = tinggi lantai. Objek meja (model 2964) dibuat di
+    posz - 1.0, permukaan meja posz, bola di posz - 0.045
+    (mengikuti source DynamicBilliard).
+
+Catatan:
+  - Loading dipanggil dari main.pwn tepat setelah
+    VehicleBox_LoadOffsets(), jadi g_SQL sudah tersambung.
+  - Tabel `billiard_tables` dibuat otomatis oleh modul; file
+    sql/billiard_tables.sql disediakan untuk import manual.
+
+
+--------------------------------------------------------------
+18. LABEL 3D STAFF SAAT ADMIN ON DUTY
+--------------------------------------------------------------
+File:
+  utils/utils_variabels.inc   (variabel PlayerLabel[MAX_PLAYERS])
+  core/admin/admin_lv1.inc    (create/update saat /aduty)
+  core/systems/systems_natives.inc (ResetVariables: destroy)
+  core/event/ooc.inc          (destroy saat event)
+
+Fitur:
+  - Saat /aduty aktif, label Dynamic 3D "[STAFF]\n<AdminName>"
+    ditempel di atas kepala admin (attached player, warna putih,
+    stream 20 m, test LOS).
+    Jika label sudah ada, teksnya di-update (tidak dobel).
+  - Saat /aduty dimatikan, label dihapus.
+  - ResetVariables (OnPlayerConnect), event OOC, dan
+    OnPlayerDisconnect (main.pwn) juga menghapus label,
+    jadi tidak ada label tertinggal.
+  - Variabel lama AdminLabel diganti nama menjadi PlayerLabel.
+
+
+--------------------------------------------------------------
+19. CUSTOM PLAYER NAMETAG (by Nyzenic, diadaptasi)
+--------------------------------------------------------------
+File:
+  core/name_tag/nametag_function.inc
+
+Fitur:
+  - Setiap player mendapat satu Dynamic 3D Text Label
+    (cNametag[i]) yang ditempel di atas kepala, stream 25 m,
+    ketinggian NT_HEIGHT = 0.55.
+    Label [STAFF] admin on-duty dinaikkan ke z = 1.0 supaya
+    tidak menumpuk dengan nametag custom.
+  - Label di-update tiap 500 ms lewat timer
+    "CustomNametag_Update" (CustomNametag_Init dipanggil
+    dari OnGameModeInit, setelah ShowNameTags(false)).
+  - Format: nama player warna sesuai GetPlayerColor +
+    (id) + baris titik armour (bila armour > 1.0) +
+    baris titik health warna merah.
+  - Titik memakai karakter \149 (bullet CP1252), bukan
+    UTF-8 "•", supaya tidak mojibake di SA-MP.
+  - Label dihancurkan di OnPlayerDisconnect (main.pwn),
+    karena ResetVariables tidak dijalankan saat disconnect.
+
+
+--------------------------------------------------------------
+20. HBE AGUSSAMP (GAYA KETIGA /hbe)
+--------------------------------------------------------------
+File baru:
+  core/user-interface/ui_hbe_agussamp.inc
+
+Integrasi:
+  core/user-interface/ui.inc            (include)
+  core/user-interface/ui_hbe.inc        (define style, forward,
+                                         Show/HideHBETD)
+  core/user-interface/ui_hbe_circle.inc (HBEStyle_Set, menu /hbe)
+  core/timers/timers_ptask_update.inc   (HBEA_Update per detik)
+  core/systems/systems_natives.inc      (reset HBEA_Created)
+
+Fitur:
+  - Opsi ketiga di /hbe: "HBE AgusSamp (panel mini)".
+  - Panel mini di kiri bawah: bar health, armor, hunger,
+    thirst, angka stress, ping, dan dekorasi "/ \" sesuai
+    desain AgusSamp Studio (posisi/warna disalin verbatim).
+  - Bar health/armor pakai GetPlayerHealth/Armour; hunger
+    dan thirst dari AccountData (pHunger/pThirst).
+  - Teks ping memakai GetPlayerPing (desain asli menampilkan
+    FPS acak; FPS tidak bisa dibaca server).
+  - TD global dibuat sekali saat gaya ini pertama dipakai;
+    TD player dibuat lazily per pemain (pola sama dengan
+    HBE circle).
+  - Gaya tidak disimpan ke DB, kembali ke default saat login.
+
+
+--------------------------------------------------------------
+21. GAS PUMP PANEL (SPBU STATIS)
+--------------------------------------------------------------
+File baru:
+  core/fuel_system/fuel_pump_ui.inc
+
+Integrasi:
+  core/gmcore.inc                       (include setelah
+                                         fuel_functions)
+  core/fuel_system/fuel_functions.inc   (forward
+                                         FuelPump_Show; blok
+                                         start isi langsung
+                                         diganti panggilan
+                                         panel)
+
+Fitur:
+  - Tekan Y di pompa SPBU (dengan kendaraan terdekat 4 m)
+    membuka panel textdraw modern: level tangki, sisa
+    liter, estimasi biaya, tombol ISI PENUH / 20 L / BATAL.
+  - Panel bisa diklik (SelectTextDraw). Tombol ISI PENUH
+    mengisi sampai 100% (pajak $20 tetap dari timer lama),
+    tombol 20 L berhenti otomatis setelah +20 liter tanpa
+    pajak, BATAL / ESC menghentikan pengisian dan menagih
+    biaya yang sudah terpakai.
+  - Selama mengisi, tombol disembunyikan dan muncul status
+    "MENGISI BBM..."; isi tangki, sisa liter, dan biaya
+    diperbarui tiap 250 ms dari nilai timer.
+  - Timer lama tidak diubah: tetap +2%/detik, $7/liter.
+    Target berhenti 20 L dicapai dengan mematikan
+    pDuringRefueling sehingga cabang tagihan timer berjalan.
+  - Panel menutup otomatis bila pemain keluar dari area
+    pompa, naik kendaraan, atau pengisian berakhir.
+  - Beli jerigen ($1,200) dan isi ulang pakai jerigen
+    tidak berubah.
+
+Catatan:
+  - Layout/warna belum diuji in-game; sesuaikan koordinat
+    di FPG_/FPP_ bila perlu (panel 260x244 di 190,130).
+
+
+--------------------------------------------------------------
+22. SHELL GAME (CASINO)
+--------------------------------------------------------------
+File baru:
+  core/casino/shellgame/shellgame.inc  (port library open.mp,
+                                        ~4.000 baris)
+
+Integrasi:
+  core/gmcore.inc   (#include setelah systems_live, karena
+                     butuh TakePlayerMoneyEx/GivePlayerMoneyEx)
+  main.pwn          (panggilan SG_On... dari callback yang
+                     sudah ada: OnGameModeInit/Exit,
+                     OnPlayerConnect/Disconnect/Death,
+                     OnPlayerEnter/LeaveDynamicArea,
+                     OnPlayerKeyStateChange)
+
+Port dari open.mp ke SA-MP 0.3.7:
+  - Blok requirement open.mp dihapus.
+  - PlayerTextDrawColour/...BackgroundColour -> Color.
+  - Konstanta yang tidak ada di a_samp didefinisikan lokal:
+    TEXT_DRAW_ALIGN_LEFT/CENTRE, TEXT_DRAW_FONT_1/2,
+    SYNC_NONE/SYNC_ALL, INVALID_TIMER.
+  - IsPlayerSpawned -> AccountData[playerid][pSpawned].
+  - GetPlayerKeys tidak ada: pilihan kiri/kanan memakai
+    KEY_LOOK_LEFT / KEY_LOOK_RIGHT di OnPlayerKeyStateChange.
+  - SetTimerEx tidak mengembalikan handle: timer per pemain
+    diganti satu timer global SG_TickAll (25 ms) yang
+    memanggil SG_InternalTick untuk sesi aktif.
+  - Nama simbol >31 karakter diganti (Pawn 3.10.8
+    memotong nama -> duplicate symbol).
+  - `hook` YSI di file ini memicu tabrakan simbol internal
+    (@yHOnGameModeInit@...), jadi semua hook diubah menjadi
+    fungsi biasa SG_On... yang dipanggil dari main.pwn.
+
+Meja & kontrol:
+  - Satu meja dibuat saat startup di ruang kasino yang
+    sudah ada: world 777, interior 1,
+    (2241.5, 1601.0, 1019.3632), menghadap 180 derajat
+    (satu ruangan dengan counter chip di Y ~1595.9).
+    Koordinat bisa diubah lewat define SHELLGAME_TABLE_*.
+  - ENTER (KEY_SECONDARY_ATTACK) di dekat meja:
+    menampilkan penawaran level/taruhan/hadiah, ENTER lagi
+    untuk mulai.
+  - Command: /shellgame atau /sg bisa dipakai dari MANA
+    SAJA. Pemain dipindahkan sementara ke meja (world 777,
+    interior 1), main, lalu otomatis dikembalikan ke posisi,
+    interior, world, dan sudut semula begitu sesi selesai
+    (menang-berhenti, kalah, timeout, atau stop).
+  - Saat mengocok: kamera dikunci ke meja, animasi shell.
+  - Fase pilih: LOOK LEFT/RIGHT untuk geser pilihan,
+    ENTER untuk konfirmasi.
+  - Antar ronde: ENTER lanjut level berikutnya,
+    SPACE berhenti.
+  - Semua teks in-game masih Bahasa Inggris bawaan library;
+    bisa diterjemahkan bila diminta.
+
+Ekonomi:
+  - Taruhan/hadiah memakai uang karakter (pMoney) lewat
+    TakePlayerMoneyEx / GivePlayerMoneyEx, jadi ikut
+    tersimpan ke database.
+  - Adapter: OnShellGameCanPay / OnShellGamePay /
+    OnShellGamePayout / OnShellGameRefund.
+
+Catatan:
+  - Belum diuji in-game. Posisi/skala meja, kamera, dan
+    area ENTER mungkin perlu disesuaikan setelah tes.
+  - Tidak ada perubahan database/SQL untuk fitur ini.
+
+
+--------------------------------------------------------------
+23. SURAT TILANG SEBAGAI ITEM INVENTORY
+--------------------------------------------------------------
+File diubah:
+  core/systems/systems_traffic_citation.inc
+  core/inventory/inventory_functions.inc
+  core/inventory/inventory_drop.inc
+
+File baru:
+  sql/traffic_tickets.sql
+
+Perubahan:
+  - Item baru "Surat Tilang" (model kertas 19873, berat 5)
+    didaftarkan di g_aInventoryItems sehingga muncul di
+    inventory, bisa dilihat, dan bisa diberikan ke pemain
+    lain lewat menu Give.
+  - Surat tidak lagi hanya di memori: setiap /tilang yang
+    dibuat menyimpan satu baris ke tabel traffic_tickets
+    (tt_Holder = ID database pemegang surat) dan itemnya
+    ditambahkan otomatis ke inventory pelanggar.
+  - /tilang tanpa parameter membuka daftar surat tilang
+    milik pemain (No. Surat / Pelanggaran / Denda / Status).
+    Pilih satu untuk membuka panel surat seperti biasa.
+  - /bayartilang membayar surat yang sedang dibuka; bila
+    panel tidak terbuka, membayar surat tertua yang belum
+    dibayar. Status PAID ikut tersimpan di database dan
+    menyegarkan panel semua pemain yang sedang melihatnya.
+  - /lihattilang [playerid] menunjukkan surat yang sedang
+    dibuka (atau surat terbaru) ke pemain lain dalam jarak
+    3.5 m, sehingga pemain lain bisa melihat isi surat.
+  - Memberikan item "Surat Tilang" lewat menu Give
+    memindahkan baris ticket di database ke pemegang baru
+    (tt_Holder diganti), jadi surat benar-benar berpindah
+    tangan seperti surat biasa.
+  - Surat tilang tidak bisa dibuang ke lantai (hanya bisa
+    diberikan langsung) agar tidak lepas dari data ticket.
+
+Catatan:
+  - Perubahan memakai query blocking (mysql_query +
+    cache) pada aksi yang jarang: terbitkan surat, buka
+    daftar, bayar, dan give. Sama seperti pola /ainv yang
+    sudah ada.
+  - Belum diuji in-game.
+
+
+--------------------------------------------------------------
+24. EDITOR BOX MOTOR
+---------------------------------------------------------------
+File diubah:
+  core/vehicles/vehicle_box.inc
+  utils/utils_vehicles.inc
+  main.pwn
+
+Perubahan:
+  - Command admin /editbox (admin level 6 + duty) dapat
+    dipakai berjalan kaki di dekat sepeda motor pribadi.
+  - Menu editor menyediakan ubah model objek, edit posisi
+    dan rotasi dengan editor objek, input Offset X/Y/Z,
+    input Rotasi X/Y/Z, reset preview ke default, simpan,
+    dan batal.
+  - Selama editor terbuka, objek preview terpasang di motor
+    sebagai objek terpisah. Box asli tidak ikut berubah
+    sebelum admin menekan Simpan ke Database.
+  - Model objek divalidasi dengan membuat objek uji. Offset
+    dibatasi -10 sampai 10 dan rotasi -360 sampai 360.
+  - Penyimpanan memakai INSERT ... ON DUPLICATE KEY UPDATE ke
+    tabel vehicle_box_offsets yang sudah ada. Perubahan
+    berlaku untuk semua motor dengan model kendaraan yang
+    sama, termasuk box yang sedang terpasang.
+  - Edit drag memerlukan motor kosong dan membatalkan edit
+    bila posisi motor berubah selama editor objek aktif.
+  - Preview dan objek asli dijaga tetap satu objek oleh timer
+    sinkronisasi. Editor otomatis ditutup bila admin jauh,
+    masuk kendaraan, kehilangan duty, motor hilang, atau
+    disconnect; box asli kemudian dipasang ulang.
+  - OnPlayerEditDynamicObject di main.pwn meneruskan callback
+    editor objek ke VehicleBox_EditCallback.
+
+Catatan:
+  - Tidak ada migrasi SQL baru; memakai tabel dan kolom yang
+    sudah dibuat oleh fitur Box Motor sebelumnya.
+  - Belum diuji in-game. Compile bersih dengan 3 warning
+    baseline yang sama seperti sebelumnya.
+
+
+---------------------------------------------------------------
+CATATAN DEPLOY
+--------------------------------------------------------------
+  1. Compile ulang: main.pwn (hasil bersih, 3 warning
+     baseline).
+  2. Restart server dengan main.amx baru.
+  3. Tabel kanabis_plants perlu di-import sekali dari
+     sql/kanabis_plants.sql (auto-migrasi hanya untuk
+     kolom AmmoType di player_weapons).
+  4. Tabel billiard_tables dibuat otomatis saat startup;
+     import sql/billiard_tables.sql hanya bila ingin manual.
+  5. Import sekali sql/traffic_tickets.sql untuk fitur
+     surat tilang sebagai item inventory.
+  6. index.html hanya file preview web, tidak dipakai
+     server; boleh dibuka langsung di browser.
+==============================================================

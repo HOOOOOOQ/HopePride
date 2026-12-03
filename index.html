@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Roleplay - Loading</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+ background:#080910;
+ color:#fff;
+ font-family:Inter,system-ui,-apple-system,sans-serif;
+ min-height:100vh;
+ overflow:hidden;
+}
+.screen{
+ min-height:100vh;
+ width:100%;
+ position:relative;
+ display:grid;
+ place-items:center;
+ padding:24px;
+ background:radial-gradient(ellipse at center,#21153b 0%,#10101b 45%,#080910 100%);
+}
+.screen::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(60% 50% at 50% 45%,transparent 0%,rgba(3,4,8,.5) 100%);
+}
+.wrap{
+ position:relative;
+ width:min(380px,100%);
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+.hud{
+ padding:18px;
+ background:linear-gradient(135deg,rgba(16,15,29,.95),rgba(13,14,23,.88));
+ border:1px solid rgba(166,104,255,.3);
+ border-radius:13px;
+ box-shadow:0 10px 45px #0008,0 0 25px #974cff15;
+}
+.header{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+.logo{
+ width:51px;height:51px;
+ border-radius:12px;
+ background:linear-gradient(145deg,#b47aff,#6526c6);
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ font-weight:900;
+ box-shadow:0 0 20px #a45cff55;
+}
+.brand h1{
+ font-size:18px;
+ font-weight:900;
+ letter-spacing:1.4px;
+}
+.brand h1 span{color:#b17aff}
+.brand p{
+ color:#77758d;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:5px;
+}
+.live{
+ margin-left:auto;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ font-size:9px;
+ color:#55e6a8;
+ background:#153328;
+ padding:7px 9px;
+ border-radius:6px;
+ letter-spacing:.5px;
+}
+.live::before{
+ content:"";
+ width:5px;height:5px;
+ border-radius:50%;
+ background:#55e6a8;
+ box-shadow:0 0 8px #55e6a8;
+ animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.4;transform:scale(.75)}
+}
+.divider{
+ height:1px;
+ background:linear-gradient(90deg,#a35cff66,transparent);
+ margin:17px 0;
+}
+.info{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.item{
+ background:#ffffff07;
+ border:1px solid #ffffff0c;
+ padding:11px;
+ border-radius:8px;
+ min-width:0;
+}
+.item small{
+ color:#777f92;
+ font-size:9px;
+ letter-spacing:1px;
+ display:block;
+ margin-bottom:7px;
+ white-space:nowrap;
+}
+.item b{
+ font-size:12px;
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.purple{color:#c49aff}
+
+/* loading section */
+.loading{margin-top:15px}
+.loading-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-end;
+ margin-bottom:9px;
+ gap:10px;
+}
+.loading-head small{
+ color:#777f92;
+ font-size:9px;
+ letter-spacing:1px;
+ display:block;
+ margin-bottom:5px;
+}
+.status{
+ font-size:11px;
+ font-weight:500;
+ color:#d3d5e2;
+}
+.percent{
+ font-size:22px;
+ font-weight:800;
+ line-height:1;
+ color:#c49aff;
+ letter-spacing:.5px;
+ font-variant-numeric:tabular-nums;
+}
+.bar{
+ height:8px;
+ border-radius:99px;
+ background:#1e293b;
+ overflow:hidden;
+ position:relative;
+}
+.bar-fill{
+ height:100%;
+ width:0;
+ border-radius:inherit;
+ background:linear-gradient(90deg,#7c3aed,#b17aff 60%,#d8c2ff);
+ box-shadow:0 0 14px #a45cff88;
+ transition:width .1s linear;
+ position:relative;
+ overflow:hidden;
+}
+.bar-fill::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+ transform:translateX(-100%);
+ animation:sheen 1.6s linear infinite;
+}
+@keyframes sheen{to{transform:translateX(100%)}}
+.dots{
+ display:flex;
+ gap:7px;
+ margin-top:10px;
+}
+.dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#334155;
+ transition:background .25s,box-shadow .25s;
+}
+.dot.on{
+ background:#b17aff;
+ box-shadow:0 0 10px #a45cffaa;
+}
+.tip{
+ margin-top:12px;
+ display:flex;
+ gap:8px;
+ font-size:10px;
+ line-height:1.5;
+ color:#9994ac;
+ min-height:30px;
+}
+.tip b{
+ color:#c49aff;
+ font-weight:700;
+ letter-spacing:1px;
+ flex:0 0 auto;
+}
+.footer{
+ margin-top:14px;
+ padding:11px;
+ background:#a45cff0c;
+ border:1px solid #a45cff25;
+ border-radius:8px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.footer small{font-size:9px;color:#9994ac;letter-spacing:1px}
+.footer b{font-size:10px;color:#c49aff}
+
+.bottom{
+ display:flex;
+ gap:10px;
+}
+.bottom-card{
+ flex:1;
+ min-width:0;
+ padding:11px 15px;
+ background:#10111bdf;
+ border:1px solid #a45cff35;
+ border-radius:8px;
+}
+.bottom-card small{
+ font-size:9px;
+ color:#777f92;
+ display:block;
+ margin-bottom:5px;
+ letter-spacing:1px;
+}
+.bottom-card b{
+ font-size:12px;
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.watermark{
+ text-align:right;
+ font-size:9px;
+ color:#77758d;
+ letter-spacing:2px;
+ padding:2px 2px 0;
+}
+
+body.done .bar-fill{
+ box-shadow:0 0 20px #a45cffbb;
+}
+body.done .percent{color:#55e6a8}
+
+@media (max-height:760px){
+ .screen{padding:14px}
+ .wrap{gap:8px;width:min(360px,100%)}
+ .hud{padding:14px}
+ .logo{width:44px;height:44px;font-size:22px;border-radius:10px}
+ .header{gap:11px}
+ .brand h1{font-size:16px}
+ .divider{margin:12px 0}
+ .info{gap:8px}
+ .item{padding:9px}
+ .item small{margin-bottom:5px}
+ .item b{font-size:11.5px}
+ .loading{margin-top:12px}
+ .loading-head{margin-bottom:7px}
+ .status{font-size:10.5px}
+ .percent{font-size:20px}
+ .bar{height:7px}
+ .dots{margin-top:8px}
+ .tip{margin-top:9px;min-height:26px;font-size:9.5px}
+ .footer{margin-top:11px;padding:9px}
+ .bottom-card{padding:8px 12px}
+ .bottom-card b{font-size:11.5px}
+ .watermark{font-size:8.5px}
+}
+@media (max-height:560px){
+ .screen{padding:10px}
+ .wrap{gap:7px;width:min(350px,100%)}
+ .hud{padding:12px}
+ .logo{width:40px;height:40px;font-size:20px}
+ .brand h1{font-size:15px}
+ .brand p{font-size:8px;margin-top:3px;letter-spacing:1.5px}
+ .live{padding:6px 8px;font-size:8px}
+ .divider{margin:10px 0}
+ .item{padding:8px}
+ .item small{font-size:8px;margin-bottom:4px}
+ .item b{font-size:11px}
+ .loading{margin-top:10px}
+ .loading-head small{display:none}
+ .status{font-size:10px}
+ .percent{font-size:18px}
+ .bar{height:6px}
+ .dots{margin-top:6px}
+ .dot{width:6px;height:6px}
+ .tip{display:none}
+ .footer{margin-top:9px;padding:8px}
+ .footer small{font-size:8px}
+ .footer b{font-size:9px}
+ .bottom-card{padding:7px 10px}
+ .bottom-card small{font-size:8px;margin-bottom:3px}
+ .bottom-card b{font-size:11px}
+ .watermark{display:none}
+}
+@media (max-width:420px){
+ .watermark{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+ .live::before,.bar-fill::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+
+ <div class="wrap">
+
+  <div class="hud">
+   <div class="header">
+    <div class="logo">N</div>
+    <div class="brand">
+     <h1>NEXORA <span>RP</span></h1>
+     <p>ROLEPLAY COMMUNITY</p>
+    </div>
+    <div class="live">ONLINE</div>
+   </div>
+
+   <div class="divider"></div>
+
+   <div class="info">
+    <div class="item">
+     <small>SERVER NAME</small>
+     <b>Nexora Roleplay</b>
+    </div>
+    <div class="item">
+     <small>PLAYERS ONLINE</small>
+     <b class="purple" id="players">128 / 500</b>
+    </div>
+    <div class="item">
+     <small>CHARACTER NAME</small>
+     <b>Rapz_Akyee</b>
+    </div>
+    <div class="item">
+     <small>PLAYER ID</small>
+     <b class="purple">#024</b>
+    </div>
+   </div>
+
+   <div class="loading">
+    <div class="loading-head">
+     <div>
+      <small>CONNECTING TO SERVER</small>
+      <div class="status" id="status">Menyiapkan karakter...</div>
+     </div>
+     <div class="percent" id="percent">0%</div>
+    </div>
+
+    <div class="bar">
+     <div class="bar-fill" id="barFill"></div>
+    </div>
+
+    <div class="dots">
+     <div class="dot" data-at="25"></div>
+     <div class="dot" data-at="50"></div>
+     <div class="dot" data-at="75"></div>
+     <div class="dot" data-at="100"></div>
+    </div>
+
+    <div class="tip">
+     <b>TIPS</b>
+     <span id="tipText">Gunakan /help untuk melihat daftar perintah.</span>
+    </div>
+   </div>
+
+   <div class="footer">
+    <small>SERVER CONNECTION</small>
+    <b>CONNECTED &#10003;</b>
+   </div>
+  </div>
+
+  <div class="bottom">
+   <div class="bottom-card">
+    <small>SERVER IP</small>
+    <b>play.nexorarp.com</b>
+   </div>
+   <div class="bottom-card">
+    <small>COMMUNITY</small>
+    <b>discord.gg/nexorarp</b>
+   </div>
+  </div>
+
+  <div class="watermark">NEXORA ROLEPLAY &copy; 2026</div>
+
+ </div>
+</div>
+
+<script>
+(function(){
+ const fill    = document.getElementById('barFill');
+ const percent = document.getElementById('percent');
+ const status  = document.getElementById('status');
+ const tipText = document.getElementById('tipText');
+ const dots    = Array.prototype.slice.call(document.querySelectorAll('.dot'));
+
+ const stages = [
+  { at: 0,   text: 'Menyiapkan karakter...' },
+  { at: 25,  text: 'Memuat data akun...' },
+  { at: 50,  text: 'Menyinkronkan inventori...' },
+  { at: 75,  text: 'Menyiapkan dunia...' },
+  { at: 100, text: 'Selesai! Selamat datang.' }
+ ];
+
+ const tips = [
+  'Gunakan /help untuk melihat daftar perintah.',
+  'Tekan Y untuk berinteraksi dengan objek di dekatmu.',
+  'Jangan lupa makan dan minum agar karakter tetap sehat.',
+  'Simpan uang di bank agar aman dari perampokan.',
+  'Patuhi aturan server dan tetap In Character.',
+  'Jangan bagikan password akun kepada siapa pun.'
+ ];
+
+ let progress = 0;
+ let tick = 0;
+ let tipIndex = 0;
+ let done = false;
+
+ function currentStage(){
+  let text = stages[0].text;
+  for (let i = 0; i < stages.length; i++){
+   if (progress >= stages[i].at) text = stages[i].text;
+  }
+  return text;
+ }
+
+ function render(){
+  fill.style.width = progress + '%';
+  percent.textContent = progress + '%';
+  status.textContent = currentStage();
+  dots.forEach(function(dot){
+   dot.classList.toggle('on', progress >= Number(dot.dataset.at));
+  });
+  if (progress >= 100 && !done){
+   done = true;
+   document.body.classList.add('done');
+   clearInterval(timer);
+  }
+ }
+
+ const timer = setInterval(function(){
+  tick++;
+
+  if (tick > 8){
+   const r = Math.random();
+   if (r > 0.16) progress += (r > 0.93) ? 2 : 1;
+   if (progress > 100) progress = 100;
+  }
+
+  if (tick % 40 === 0 && progress < 100){
+   tipIndex = (tipIndex + 1) % tips.length;
+   tipText.textContent = tips[tipIndex];
+  }
+
+  render();
+ }, 60);
+
+ render();
+})();
+</script>
+</body>
+</html>

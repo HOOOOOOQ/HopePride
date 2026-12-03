@@ -1,0 +1,334 @@
+/* Spawn / loading screen setelah login - layout fullscreen */
+
+#define LOAD_TD_COUNT          40
+
+#define LOAD_TD_DIM            0
+#define LOAD_TD_GLOW_TOP       1
+#define LOAD_TD_GLOW_LEFT      2
+#define LOAD_TD_PORTRAIT_BORD  3
+#define LOAD_TD_PORTRAIT_BG    4
+#define LOAD_TD_PREVIEW        5
+#define LOAD_TD_PORTRAIT_FADE  6
+#define LOAD_TD_TAG            7
+#define LOAD_TD_TITLE          8
+#define LOAD_TD_ROLEPLAY       9
+#define LOAD_TD_DIV1           10
+#define LOAD_TD_LBL_NAME       11
+#define LOAD_TD_NAME           12
+#define LOAD_TD_LBL_LOC        13
+#define LOAD_TD_LOC            14
+#define LOAD_TD_BADGE_BG       15
+#define LOAD_TD_BADGE          16
+#define LOAD_TD_DIV2           17
+#define LOAD_TD_STATUS         18
+#define LOAD_TD_PERCENT        19
+#define LOAD_TD_BAR_BG         20
+#define LOAD_TD_BAR_FILL       21
+#define LOAD_TD_BAR_GLOW       22
+#define LOAD_TD_DOT1           23
+#define LOAD_TD_DOT2           24
+#define LOAD_TD_DOT3           25
+#define LOAD_TD_DOT4           26
+#define LOAD_TD_LBL_TIPS       27
+#define LOAD_TD_TIPS           28
+#define LOAD_TD_FOOTER         29
+#define LOAD_TD_BOT_LINE_BG    30
+#define LOAD_TD_BOT_LINE_FILL  31
+#define LOAD_TD_CR_TL_H        32
+#define LOAD_TD_CR_TL_V        33
+#define LOAD_TD_CR_TR_H        34
+#define LOAD_TD_CR_TR_V        35
+#define LOAD_TD_CR_BL_H        36
+#define LOAD_TD_CR_BL_V        37
+#define LOAD_TD_CR_BR_H        38
+#define LOAD_TD_CR_BR_V        39
+
+#define LOAD_SCREEN_TICK_MS    50
+#define LOAD_SCREEN_BAR_W      292.0
+
+#define LOAD_COLOR_TEAL        0x14B8A6FF
+#define LOAD_COLOR_TEAL_SOFT   0x5EEAD4FF
+#define LOAD_COLOR_SLATE       0x64748BFF
+#define LOAD_COLOR_DIM_DOT     0x334155FF
+
+new PlayerText:LoadTD[MAX_PLAYERS][LOAD_TD_COUNT];
+new bool:pLoadScreenActive[MAX_PLAYERS];
+new LoadScreenTimer[MAX_PLAYERS] = {-1, ...};
+new LoadScreenHideTimer[MAX_PLAYERS] = {-1, ...};
+new pLoadScreenProgress[MAX_PLAYERS];
+new pLoadScreenTick[MAX_PLAYERS];
+new pLoadScreenTip[MAX_PLAYERS];
+
+static const LoadScreenTips[][] =
+{
+	"Gunakan /help untuk melihat daftar perintah.",
+	"Tekan Y untuk berinteraksi dengan objek di dekatmu.",
+	"Jangan lupa makan dan minum agar karakter tetap sehat.",
+	"Simpan uang di bank agar aman dari perampokan.",
+	"Gunakan /stats untuk melihat kondisi karakter.",
+	"Patuhi aturan server dan tetap In Character.",
+	"Laporkan bug atau player nakal kepada admin.",
+	"Jangan bagikan password akun kepada siapa pun.",
+	"Simpan kendaraanmu di garasi agar tidak hilang.",
+	"Gunakan emotes untuk roleplay yang lebih hidup."
+};
+
+forward LoadScreen_Tick(playerid);
+forward LoadScreen_Hide(playerid);
+
+LoadScreen_CreateBox(playerid, td, Float:x, Float:y, Float:w, Float:h, color)
+{
+	LoadTD[playerid][td] = CreatePlayerTextDraw(playerid, x, y, "LD_SPAC:white");
+	PlayerTextDrawTextSize(playerid, LoadTD[playerid][td], w, h);
+	PlayerTextDrawAlignment(playerid, LoadTD[playerid][td], 1);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][td], color);
+	PlayerTextDrawSetShadow(playerid, LoadTD[playerid][td], 0);
+	PlayerTextDrawSetOutline(playerid, LoadTD[playerid][td], 0);
+	PlayerTextDrawBackgroundColor(playerid, LoadTD[playerid][td], 255);
+	PlayerTextDrawFont(playerid, LoadTD[playerid][td], 4);
+	PlayerTextDrawSetProportional(playerid, LoadTD[playerid][td], 1);
+	return 1;
+}
+
+LoadScreen_CreateText(playerid, td, Float:x, Float:y, const text[], Float:sizeX, Float:sizeY, color, font, alignment)
+{
+	LoadTD[playerid][td] = CreatePlayerTextDraw(playerid, x, y, text);
+	PlayerTextDrawLetterSize(playerid, LoadTD[playerid][td], sizeX, sizeY);
+	PlayerTextDrawAlignment(playerid, LoadTD[playerid][td], alignment);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][td], color);
+	PlayerTextDrawSetShadow(playerid, LoadTD[playerid][td], 1);
+	PlayerTextDrawSetOutline(playerid, LoadTD[playerid][td], 0);
+	PlayerTextDrawBackgroundColor(playerid, LoadTD[playerid][td], 255);
+	PlayerTextDrawFont(playerid, LoadTD[playerid][td], font);
+	PlayerTextDrawSetProportional(playerid, LoadTD[playerid][td], 1);
+	return 1;
+}
+
+CreateLoadScreenTD(playerid)
+{
+	// Latar fullscreen
+	LoadScreen_CreateBox(playerid, LOAD_TD_DIM, 0.000, 0.000, 640.000, 480.000, 0x05080FEE);
+	LoadScreen_CreateBox(playerid, LOAD_TD_GLOW_TOP, 0.000, 0.000, 640.000, 150.000, 0x0F766E1E);
+	LoadScreen_CreateBox(playerid, LOAD_TD_GLOW_LEFT, 0.000, 0.000, 300.000, 480.000, 0x14B8A60D);
+
+	// Panel preview karakter (kiri)
+	LoadScreen_CreateBox(playerid, LOAD_TD_PORTRAIT_BORD, 36.000, 54.000, 250.000, 372.000, 0x14B8A640);
+	LoadScreen_CreateBox(playerid, LOAD_TD_PORTRAIT_BG, 40.000, 58.000, 242.000, 364.000, 0x0B1220FF);
+
+	LoadTD[playerid][LOAD_TD_PREVIEW] = CreatePlayerTextDraw(playerid, 48.000, 70.000, "Preview");
+	PlayerTextDrawTextSize(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 226.000, 340.000);
+	PlayerTextDrawAlignment(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 1);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], -1);
+	PlayerTextDrawSetShadow(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 0);
+	PlayerTextDrawSetOutline(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 0);
+	PlayerTextDrawBackgroundColor(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 0);
+	PlayerTextDrawFont(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 5);
+	PlayerTextDrawSetProportional(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 0);
+
+	LoadScreen_CreateBox(playerid, LOAD_TD_PORTRAIT_FADE, 40.000, 394.000, 242.000, 28.000, 0x0B1220B0);
+
+	// Kolom info (kanan)
+	LoadScreen_CreateText(playerid, LOAD_TD_TAG, 312.000, 40.000, "01  //  CHARACTER PREVIEW", 0.090, 0.620, 0x2DD4BFBB, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_TITLE, 310.000, 52.000, "NEXORA", 0.620, 2.800, -1, 2, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_ROLEPLAY, 312.000, 80.000, "R O L E P L A Y", 0.200, 0.950, LOAD_COLOR_TEAL, 1, 1);
+	LoadScreen_CreateBox(playerid, LOAD_TD_DIV1, 312.000, 104.000, 292.000, 1.000, 0x1E293BFF);
+
+	LoadScreen_CreateText(playerid, LOAD_TD_LBL_NAME, 312.000, 112.000, "KARAKTER", 0.110, 0.700, LOAD_COLOR_SLATE, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_NAME, 312.000, 121.000, "Nama_Karakter", 0.380, 1.950, -1, 2, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_LBL_LOC, 312.000, 150.000, "LOKASI TERAKHIR", 0.110, 0.700, LOAD_COLOR_SLATE, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_LOC, 312.000, 159.000, "-", 0.160, 1.000, 0xE2E8F0FF, 1, 1);
+
+	LoadScreen_CreateBox(playerid, LOAD_TD_BADGE_BG, 312.000, 182.000, 76.000, 16.000, 0x0F766EFF);
+	LoadScreen_CreateText(playerid, LOAD_TD_BADGE, 350.000, 184.000, "LVL 1", 0.120, 0.850, -1, 1, 2);
+	LoadScreen_CreateBox(playerid, LOAD_TD_DIV2, 312.000, 210.000, 292.000, 1.000, 0x1E293BFF);
+
+	LoadScreen_CreateText(playerid, LOAD_TD_STATUS, 312.000, 218.000, "Menyiapkan karakter...", 0.140, 0.920, 0x94A3B8FF, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_PERCENT, 604.000, 212.000, "0%", 0.400, 1.900, LOAD_COLOR_TEAL_SOFT, 2, 3);
+
+	LoadScreen_CreateBox(playerid, LOAD_TD_BAR_BG, 312.000, 244.000, 292.000, 10.000, 0x1E293BFF);
+	LoadScreen_CreateBox(playerid, LOAD_TD_BAR_FILL, 312.000, 244.000, 0.000, 10.000, LOAD_COLOR_TEAL);
+	LoadScreen_CreateBox(playerid, LOAD_TD_BAR_GLOW, 312.000, 244.000, 0.000, 3.000, 0x5EEAD4CC);
+
+	LoadTD[playerid][LOAD_TD_DOT1] = CreatePlayerTextDraw(playerid, 312.000, 262.000, "LD_BEAT:chit");
+	LoadTD[playerid][LOAD_TD_DOT2] = CreatePlayerTextDraw(playerid, 326.000, 262.000, "LD_BEAT:chit");
+	LoadTD[playerid][LOAD_TD_DOT3] = CreatePlayerTextDraw(playerid, 340.000, 262.000, "LD_BEAT:chit");
+	LoadTD[playerid][LOAD_TD_DOT4] = CreatePlayerTextDraw(playerid, 354.000, 262.000, "LD_BEAT:chit");
+	for(new i = LOAD_TD_DOT1; i <= LOAD_TD_DOT4; i++)
+	{
+		PlayerTextDrawTextSize(playerid, LoadTD[playerid][i], 5.000, 5.000);
+		PlayerTextDrawAlignment(playerid, LoadTD[playerid][i], 1);
+		PlayerTextDrawColor(playerid, LoadTD[playerid][i], LOAD_COLOR_DIM_DOT);
+		PlayerTextDrawSetShadow(playerid, LoadTD[playerid][i], 0);
+		PlayerTextDrawSetOutline(playerid, LoadTD[playerid][i], 0);
+		PlayerTextDrawBackgroundColor(playerid, LoadTD[playerid][i], 255);
+		PlayerTextDrawFont(playerid, LoadTD[playerid][i], 4);
+		PlayerTextDrawSetProportional(playerid, LoadTD[playerid][i], 1);
+	}
+
+	LoadScreen_CreateText(playerid, LOAD_TD_LBL_TIPS, 312.000, 300.000, "TIPS", 0.110, 0.700, 0xF59E0BFF, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_TIPS, 340.000, 300.000, "-", 0.120, 0.820, 0xCBD5E1FF, 1, 1);
+	LoadScreen_CreateText(playerid, LOAD_TD_FOOTER, 312.000, 440.000, "NEXORA ROLEPLAY  -  nexora-roleplay", 0.090, 0.600, 0x475569FF, 1, 1);
+
+	// Garis progres tipis di tepi bawah layar
+	LoadScreen_CreateBox(playerid, LOAD_TD_BOT_LINE_BG, 0.000, 474.000, 640.000, 2.000, 0x1E293BFF);
+	LoadScreen_CreateBox(playerid, LOAD_TD_BOT_LINE_FILL, 0.000, 474.000, 0.000, 2.000, LOAD_COLOR_TEAL);
+
+	// Bracket sudut fullscreen
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_TL_H, 20.000, 20.000, 46.000, 1.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_TL_V, 20.000, 20.000, 1.000, 46.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_TR_H, 574.000, 20.000, 46.000, 1.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_TR_V, 619.000, 20.000, 1.000, 46.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_BL_H, 20.000, 459.000, 46.000, 1.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_BL_V, 20.000, 414.000, 1.000, 46.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_BR_H, 574.000, 459.000, 46.000, 1.000, 0x14B8A655);
+	LoadScreen_CreateBox(playerid, LOAD_TD_CR_BR_V, 619.000, 414.000, 1.000, 46.000, 0x14B8A655);
+	return 1;
+}
+
+UpdateLoadScreen(playerid)
+{
+	new string[64];
+	new Float:fillWidth = (float(pLoadScreenProgress[playerid]) / 100.0) * LOAD_SCREEN_BAR_W;
+	new Float:lineWidth = (float(pLoadScreenProgress[playerid]) / 100.0) * 640.0;
+
+	PlayerTextDrawTextSize(playerid, LoadTD[playerid][LOAD_TD_BAR_FILL], fillWidth, 10.000);
+	PlayerTextDrawTextSize(playerid, LoadTD[playerid][LOAD_TD_BAR_GLOW], fillWidth, 3.000);
+	PlayerTextDrawTextSize(playerid, LoadTD[playerid][LOAD_TD_BOT_LINE_FILL], lineWidth, 2.000);
+
+	format(string, sizeof(string), "%d%%", pLoadScreenProgress[playerid]);
+	PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_PERCENT], string);
+
+	PlayerTextDrawColor(playerid, LoadTD[playerid][LOAD_TD_DOT1], (pLoadScreenProgress[playerid] >= 25) ? LOAD_COLOR_TEAL : LOAD_COLOR_DIM_DOT);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][LOAD_TD_DOT2], (pLoadScreenProgress[playerid] >= 50) ? LOAD_COLOR_TEAL : LOAD_COLOR_DIM_DOT);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][LOAD_TD_DOT3], (pLoadScreenProgress[playerid] >= 75) ? LOAD_COLOR_TEAL : LOAD_COLOR_DIM_DOT);
+	PlayerTextDrawColor(playerid, LoadTD[playerid][LOAD_TD_DOT4], (pLoadScreenProgress[playerid] >= 100) ? LOAD_COLOR_TEAL : LOAD_COLOR_DIM_DOT);
+
+	if(pLoadScreenProgress[playerid] >= 100)
+	{
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_STATUS], "Selesai! Selamat datang.");
+	}
+	else if(pLoadScreenProgress[playerid] >= 75)
+	{
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_STATUS], "Menyiapkan dunia...");
+	}
+	else if(pLoadScreenProgress[playerid] >= 50)
+	{
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_STATUS], "Menyinkronkan inventori...");
+	}
+	else if(pLoadScreenProgress[playerid] >= 25)
+	{
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_STATUS], "Memuat data akun...");
+	}
+	else
+	{
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_STATUS], "Menyiapkan karakter...");
+	}
+}
+
+ShowLoadScreen(playerid)
+{
+	if(pLoadScreenActive[playerid]) HideLoadScreen(playerid);
+
+	pLoadScreenActive[playerid]   = true;
+	pLoadScreenProgress[playerid] = 0;
+	pLoadScreenTick[playerid]     = 0;
+	pLoadScreenTip[playerid]      = random(sizeof(LoadScreenTips));
+
+	new name[MAX_PLAYER_NAME + 1], location[64], badge[24];
+	format(name, sizeof(name), "%s", AccountData[playerid][pName]);
+	format(location, sizeof(location), "%s", GetLocation(AccountData[playerid][pPos][0], AccountData[playerid][pPos][1], AccountData[playerid][pPos][2]));
+	format(badge, sizeof(badge), "LVL %d", AccountData[playerid][pLevel]);
+
+	PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_NAME], name);
+	PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_LOC], location);
+	PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_BADGE], badge);
+	PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_TIPS], LoadScreenTips[pLoadScreenTip[playerid]]);
+
+	PlayerTextDrawSetPreviewModel(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], AccountData[playerid][pSkin]);
+	PlayerTextDrawSetPreviewRot(playerid, LoadTD[playerid][LOAD_TD_PREVIEW], 0.0, 0.0, -8.0, 1.0);
+
+	UpdateLoadScreen(playerid);
+
+	for(new i = 0; i < LOAD_TD_COUNT; i++)
+		PlayerTextDrawShow(playerid, LoadTD[playerid][i]);
+
+	LoadScreenTimer[playerid] = SetTimerEx("LoadScreen_Tick", LOAD_SCREEN_TICK_MS, true, "i", playerid);
+	PlayerPlaySound(playerid, 1085, 0.0, 0.0, 0.0);
+	return 1;
+}
+
+HideLoadScreen(playerid)
+{
+	if(LoadScreenTimer[playerid] != -1)
+	{
+		KillTimer(LoadScreenTimer[playerid]);
+		LoadScreenTimer[playerid] = -1;
+	}
+
+	if(LoadScreenHideTimer[playerid] != -1)
+	{
+		KillTimer(LoadScreenHideTimer[playerid]);
+		LoadScreenHideTimer[playerid] = -1;
+	}
+
+	if(pLoadScreenActive[playerid])
+	{
+		for(new i = 0; i < LOAD_TD_COUNT; i++)
+			PlayerTextDrawHide(playerid, LoadTD[playerid][i]);
+
+		pLoadScreenActive[playerid] = false;
+	}
+	return 1;
+}
+
+public LoadScreen_Tick(playerid)
+{
+	if(!pLoadScreenActive[playerid] || !IsPlayerConnected(playerid))
+	{
+		HideLoadScreen(playerid);
+		return 0;
+	}
+
+	pLoadScreenTick[playerid]++;
+
+	new step;
+	if(pLoadScreenTick[playerid] < 10)
+	{
+		step = 0; // tahan di 0 sebentar sebelum mulai naik
+	}
+	else
+	{
+		step = 1;
+		if(pLoadScreenTick[playerid] % 17 == 0) step = 0; // jeda pendek sesekali
+	}
+
+	pLoadScreenProgress[playerid] += step;
+	if(pLoadScreenProgress[playerid] > 100) pLoadScreenProgress[playerid] = 100;
+	if(pLoadScreenTick[playerid] > 140) pLoadScreenProgress[playerid] = 100;
+
+	if(pLoadScreenTick[playerid] % 40 == 0 && pLoadScreenProgress[playerid] < 100)
+	{
+		pLoadScreenTip[playerid]++;
+		if(pLoadScreenTip[playerid] >= sizeof(LoadScreenTips)) pLoadScreenTip[playerid] = 0;
+		PlayerTextDrawSetString(playerid, LoadTD[playerid][LOAD_TD_TIPS], LoadScreenTips[pLoadScreenTip[playerid]]);
+	}
+
+	UpdateLoadScreen(playerid);
+
+	if(pLoadScreenProgress[playerid] >= 100)
+	{
+		KillTimer(LoadScreenTimer[playerid]);
+		LoadScreenTimer[playerid] = -1;
+
+		LoadScreenHideTimer[playerid] = SetTimerEx("LoadScreen_Hide", 900, false, "i", playerid);
+		PlayerPlaySound(playerid, 1057, 0.0, 0.0, 0.0);
+	}
+	return 1;
+}
+
+public LoadScreen_Hide(playerid)
+{
+	LoadScreenHideTimer[playerid] = -1;
+	HideLoadScreen(playerid);
+	return 1;
+}
