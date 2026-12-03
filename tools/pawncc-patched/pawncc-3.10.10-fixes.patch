@@ -1,0 +1,95 @@
+diff --git a/source/compiler/sc1.c b/source/compiler/sc1.c
+index 04193ee..6c6a383 100644
+--- a/source/compiler/sc1.c
++++ b/source/compiler/sc1.c
+@@ -2585,7 +2585,10 @@ static void initials(int ident,int tag,cell *size,int dim[],int numdim,
+         constvalue *ld=lastdim.first;
+         int d,match;
+         for (d=0; d<dim[numdim-2]; d++) {
+-          assert(ld!=NULL);
++          if (ld==NULL)  /* final dimension not fully initialized; bail out
++                          * instead of dereferencing NULL (prevents compiler
++                          * crash on `new X[a][b][Enum];` without initializer) */
++            break;
+           assert(strtol(ld->name,NULL,16)==d);
+           if (d==0)
+             match=ld->value;
+@@ -2593,7 +2596,7 @@ static void initials(int ident,int tag,cell *size,int dim[],int numdim,
+             break;
+           ld=ld->next;
+         } /* for */
+-        if (d==dim[numdim-2])
++        if (d==dim[numdim-2] && ld!=NULL)
+           dim[numdim-1]=match;
+       } /* if */
+       /* after all arrays have been initalized, we know the (major) dimensions
+@@ -3670,13 +3673,37 @@ static void funcstub(int fnative)
+   } /* if */
+   needtoken(tTERM);
+ 
+-  /* attach the array to the function symbol */
+   if (numdim>0) {
+-    assert(sym!=NULL);
+-    sub=addvariable(symbolname,0,iARRAY,sGLOBAL,tag,dim,numdim,idxtag,0);
+-    sub->parent=sym;
+-    if (sym)
+-      sym->child=sub;
++    if (sym->child==NULL) {
++      /* attach the array to the function symbol */
++      assert(sym!=NULL);
++      assert(curfunc==NULL);
++      curfunc=sym;
++      sub=addvariable(symbolname,0,iREFARRAY,sGLOBAL,tag,dim,numdim,idxtag,0);
++      curfunc=NULL;
++      sub->parent=sym;
++      if (sym!=NULL)
++        sym->child=sub;
++    } else {
++      /* the array is already created and attached to the function (which means
++       * this is not the first compilation pass), but we need to make sure the
++       * current dimensions match the dimensions declared at the first pass, as
++       * we can't rely on the code being the same on all passes (mainly because
++       * of conditional compilation, e.g. '#if defined <function name>') */
++      if (numdim!=sym->child->dim.array.level+1) {
++        error(25);              /* function heading differs from prototype */
++      } else {
++        unsigned int i=0;
++        sub=sym->child;
++        do {
++          if (dim[i]!=sub->dim.array.length) {
++            error(25);          /* function heading differs from prototype */
++            break;
++          } /* if */
++          sub=sub->child;
++        } while (++i<numdim);
++      } /* if */
++    } /* if */
+   } /* if */
+ 
+   litidx=0;                     /* clear the literal pool */
+diff --git a/source/compiler/sc2.c b/source/compiler/sc2.c
+index 62aa12b..25eac62 100644
+--- a/source/compiler/sc2.c
++++ b/source/compiler/sc2.c
+@@ -2990,12 +2990,18 @@ SC_FUNC void delete_symbols(symbol *root,int level,int delete_labels,int delete_
+        * this only if "globals" must be deleted; other iREFARRAY instances
+        * (locals) are also deleted
+        */
+-      mustdelete=delete_functions;
++      mustdelete=(sym->vclass==sGLOBAL) ? delete_functions : TRUE;
+       for (parent_sym=sym->parent; parent_sym!=NULL && parent_sym->ident!=iFUNCTN; parent_sym=parent_sym->parent)
+         assert(parent_sym->ident==iREFARRAY);
+       assert(parent_sym==NULL || (parent_sym->ident==iFUNCTN && parent_sym->parent==NULL));
+-      if (parent_sym==NULL || parent_sym->ident!=iFUNCTN)
+-        mustdelete=TRUE;
++      if (sym->vclass==sGLOBAL) {
++        assert(parent_sym!=NULL && parent_sym->ident==iFUNCTN);
++        if ((parent_sym->usage & uNATIVE)!=0) {
++          /* native functions aren't preserved (see the comment under the
++           * 'iFUNCTN' case below), so the array must be deleted as well */
++          mustdelete=TRUE;
++        } /* if */
++      } /* if */
+       break;
+     case iCONSTEXPR:
+       /* delete constants, except predefined constants */

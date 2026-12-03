@@ -4,11 +4,38 @@
  *
  */
 
-#if defined _objects_included
+#if defined _INC_a_objects
 	#endinput
 #endif
+#define _INC_a_objects
 #define _objects_included
-#pragma library objects
+
+#define SAMP_CONST_CORRECT
+
+#pragma tabsize 4
+
+// --------------------------------------------------
+// Defines
+// --------------------------------------------------
+
+#define OBJECT_MATERIAL_SIZE_32x32             (10)
+#define OBJECT_MATERIAL_SIZE_64x32             (20)
+#define OBJECT_MATERIAL_SIZE_64x64             (30)
+#define OBJECT_MATERIAL_SIZE_128x32            (40)
+#define OBJECT_MATERIAL_SIZE_128x64            (50)
+#define OBJECT_MATERIAL_SIZE_128x128           (60)
+#define OBJECT_MATERIAL_SIZE_256x32            (70)
+#define OBJECT_MATERIAL_SIZE_256x64            (80)
+#define OBJECT_MATERIAL_SIZE_256x128           (90)
+#define OBJECT_MATERIAL_SIZE_256x256           (100)
+#define OBJECT_MATERIAL_SIZE_512x64            (110)
+#define OBJECT_MATERIAL_SIZE_512x128           (120)
+#define OBJECT_MATERIAL_SIZE_512x256           (130)
+#define OBJECT_MATERIAL_SIZE_512x512           (140)
+
+#define OBJECT_MATERIAL_TEXT_ALIGN_LEFT        (0)
+#define OBJECT_MATERIAL_TEXT_ALIGN_CENTER      (1)
+#define OBJECT_MATERIAL_TEXT_ALIGN_RIGHT       (2)
 
 // Objects
 
@@ -80,8 +107,8 @@ native AttachObjectToVehicle(objectid, vehicleid, Float:OffsetX, Float:OffsetY, 
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. This means the first object (<paramref name="objectid"/>) does not exist. There are no internal checks to verify that the second object (<paramref name="attachtoid"/>) exists.
+/// <b><c>1</c></b>: The function executed successfully.<p/>
+/// <b><c>0</c></b>: The function failed to execute. This means the first object (<paramref name="objectid"/>) does not exist. There are no internal checks to verify that the second object (<paramref name="attachtoid"/>) exists.
 /// </returns>
 native AttachObjectToObject(objectid, attachtoid, Float:OffsetX, Float:OffsetY, Float:OffsetZ, Float:RotX, Float:RotY, Float:RotZ, SyncRotation = 1);
 
@@ -112,7 +139,6 @@ native AttachObjectToPlayer(objectid, playerid, Float:OffsetX, Float:OffsetY, Fl
 /// <seealso name="SetObjectRot"/>
 /// <seealso name="GetPlayerObjectPos"/>
 /// <seealso name="CreateObject"/>
-/// <remarks>Calling this while the object is moving will put the object at the given position and it will move from there to the target position that was used in the earlier <a href="#MoveObject">MoveObject</a> call.</remarks>
 /// <returns>This function always returns <b><c>1</c></b>, even if the object specified does not exist.</returns>
 native SetObjectPos(objectid, Float:X, Float:Y, Float:Z);
 
@@ -125,9 +151,8 @@ native SetObjectPos(objectid, Float:X, Float:Y, Float:Z);
 /// <seealso name="GetObjectRot"/>
 /// <seealso name="SetPlayerObjectPos"/>
 /// <seealso name="CreateObject"/>
-/// <remarks>This function also returns the correct position while the object is moving. If <a href="#SetObjectPos">SetObjectPos</a> is called while the object is moving, the returned value may be desynchronized from what players see in their game, as the server-calculated movement seems to be lagging behind the client-calculated movement when that happens.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The specified object does not exist.
 /// </returns>
 native GetObjectPos(objectid, &Float:X, &Float:Y, &Float:Z);
@@ -137,11 +162,10 @@ native GetObjectPos(objectid, &Float:X, &Float:Y, &Float:Z);
 /// <param name="RotX">The X rotation</param>
 /// <param name="RotY">The Y rotation</param>
 /// <param name="RotZ">The Z rotation</param>
-/// <seealso name="SetObjectPos"/>
 /// <seealso name="GetObjectRot"/>
+/// <seealso name="GetObjectPos"/>
 /// <seealso name="CreateObject"/>
 /// <seealso name="SetPlayerObjectRot"/>
-/// <remarks>Calling this while the object is moving will put the object at the given rotation and it will move from there to the target rotation that was used in the earlier <a href="#MoveObject">MoveObject</a> call. However, the server will from now on think the object is rotated using these values, while on the player's games it will be rotated as given by the MoveObject parameters. If new players join, their object will be rotated differently from the players that were connected during the <a href="#MoveObject">MoveObject</a> call.</remarks>
 /// <returns>This function always returns <b><c>1</c></b>, even if the object doesn't exist.</returns>
 native SetObjectRot(objectid, Float:RotX, Float:RotY, Float:RotZ);
 
@@ -154,8 +178,6 @@ native SetObjectRot(objectid, Float:RotX, Float:RotY, Float:RotZ);
 /// <seealso name="SetObjectPos"/>
 /// <seealso name="SetPlayerObjectRot"/>
 /// <seealso name="CreateObject"/>
-/// <remarks>If the object is currently moving, this function returns the target rotations that the object is moving to. It does not update like <a href="#GetObjectPos">GetObjectPos</a> does.</remarks>
-/// <remarks>If <a href="#SetObjectRot">SetObjectRot</a> was called while the object is moving, then this function will return those rotations even though the object in the player's clients will move towards the original target rotations. The server-reported rotations will not correspond with the rotations of the object in the players their game. Players that joined the server after this will see the object with these rotations, while players that were connected during the move will see the rotations that were used in the <a href="#MoveObject">MoveObject</a> call.</remarks>
 /// <returns>The object's rotation is stored in the referenced variables, not in the return value.</returns>
 native GetObjectRot(objectid, &Float:RotX, &Float:RotY, &Float:RotZ);
 
@@ -174,7 +196,7 @@ native GetObjectModel(objectid);
 /// <remarks>This function was added in <b>SA-MP 0.3.7</b> and will not work in earlier versions! </remarks>
 /// <remarks>This only works outside the map boundaries (past <b><c>-3000</c></b>/<b><c>3000</c></b> units on the x and/or y axis).</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The object specified does not exist.
 /// </returns>
 native SetObjectNoCameraCol(objectid);
@@ -211,12 +233,8 @@ native DestroyObject(objectid);
 /// <seealso name="SetObjectPos"/>
 /// <seealso name="SetObjectRot"/>
 /// <seealso name="CreateObject"/>
-/// <remarks>The object will not be rotated if all rotation values are <b><c>-999</c></b> or less.</remarks>
 /// <remarks>This function can be used to make objects rotate smoothly. In order to achieve this however, the object must also be <b>moved</b>. The specified rotation is the rotation the object will have after the movement. Hence the object will not rotate when no movement is applied. For a script example take a look at the ferriswheel.pwn filterscript made by Kye included in the server package (SA-MP 0.3d and above). </remarks>
 /// <remarks>To fully understand the above note, you can (but not limited to) increase the z position by <b><c>(+0.001</c></b>) and then (<b><c>-0.001</c></b>) after moving it again, as not changing the X, Y or Z will not rotate the object. </remarks>
-/// <remarks>If a player joins while an object is moving, that object for them will be located at the current calculated location and will stay there instead of moving to the target position. The object's rotation will be the final rotation.</remarks>
-/// <remarks>Calling <a href="#SetObjectPos">SetObjectPos</a> while an object is moving, will put the object at that given position and it will move towards the original target position. From then onwards, the server-calculated position may lag behind the actual position that players will see in their game, and <a href="#OnObjectMoved">OnObjectMoved</a> may be called later than when the object actually reached its target location in the players' games.</remarks>
-/// <remarks>Calling <a href="#SetObjectRot">SetObjectRot</a> while an object is moving will put the object at that given rotation and it will rotate towards the original target rotation. However, the server will incorrectly mark the object's rotation as the given rotation. From that point onwards, the rotation of the object in the players' games will be different from what the server thinks it is. If new players join, they will see the object with the rotation given by <a href="#SetObjectRot">SetObjectRot</a> while existing players will have the object at the rotation given by the MoveObject rotation values</remarks>
 /// <returns>The time it will take for the object to move in milliseconds.</returns>
 native MoveObject(objectid, Float:X, Float:Y, Float:Z, Float:Speed, Float:RotX = -1000.0, Float:RotY = -1000.0, Float:RotZ = -1000.0);
 
@@ -248,7 +266,7 @@ native IsObjectMoving(objectid);
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>You can move the camera while editing by pressing and holding the <b>spacebar</b> (or <b>W</b> in vehicle) and moving your mouse.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully. Success is reported when a non-existent object is specified, but nothing will happen.<br/>
+///   <b><c>1</c></b>: The function executed successfully. Success is reported when a non-existent object is specified, but nothing will happen.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. The player is not connected.
 /// </returns>
 native EditObject(playerid, objectid);
@@ -263,7 +281,7 @@ native EditObject(playerid, objectid);
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>You can move the camera while editing by pressing and holding the <b>spacebar</b> (or <b>W</b> in vehicle) and moving your mouse.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Player or object not valid.
 /// </returns>
 native EditPlayerObject(playerid, objectid);
@@ -340,9 +358,8 @@ native AttachPlayerObjectToVehicle(playerid, objectid, vehicleid, Float:fOffsetX
 /// <seealso name="SetPlayerObjectRot"/>
 /// <seealso name="SetObjectPos"/>
 /// <seealso name="CreatePlayerObject"/>
-/// <remarks>Calling this while the object is moving will put the object at the given position and it will move from there to the target position that was used in the earlier <a href="#MovePlayerObject">MovePlayerObject</a> call.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute. Player and/or object do not exist.
 /// </returns>
 native SetPlayerObjectPos(playerid, objectid, Float:X, Float:Y, Float:Z);
@@ -358,10 +375,9 @@ native SetPlayerObjectPos(playerid, objectid, Float:X, Float:Y, Float:Z);
 /// <seealso name="GetPlayerObjectRot"/>
 /// <seealso name="GetObjectPos"/>
 /// <seealso name="CreatePlayerObject"/>
-/// <remarks>This function also returns the correct position while the object is moving. If <a href="#SetPlayerObjectPos">SetPlayerObjectPos</a> is called while the object is moving, the returned value may be desynchronized from what players see in their game, as the server-calculated movement seems to be lagging behind the client-calculated movement when that happens.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
-///   <b><c>0</c></b>: The function failed to execute. The player and/or the object don't exist.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
+///   <b><c>0</c></b>: The function failed to execute. The player and/or the object don't exist.<p/>
 ///   The object's position is stored in the specified variables.
 /// </returns>
 native GetPlayerObjectPos(playerid, objectid, &Float:X, &Float:Y, &Float:Z);
@@ -377,9 +393,8 @@ native GetPlayerObjectPos(playerid, objectid, &Float:X, &Float:Y, &Float:Z);
 /// <seealso name="SetObjectRot"/>
 /// <seealso name="CreatePlayerObject"/>
 /// <remarks>To smoothly rotate an object, see <a href="#MovePlayerObject">MovePlayerObject</a>.</remarks>
-/// <remarks>Calling this while the object is moving will put the object at the given rotation and it will move from there to the target rotation that was used in the earlier <a href="#MovePlayerObject">MovePlayerObject</a> call. However, the server will from now on think the object is rotated using these values, while on the player's game it will be rotated as given by the MovePlayerObject parameters.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
 native SetPlayerObjectRot(playerid, objectid, Float:RotX, Float:RotY, Float:RotZ);
@@ -394,8 +409,6 @@ native SetPlayerObjectRot(playerid, objectid, Float:RotX, Float:RotY, Float:RotZ
 /// <seealso name="GetPlayerObjectPos"/>
 /// <seealso name="GetObjectRot"/>
 /// <seealso name="CreatePlayerObject"/>
-/// <remarks>If the object is currently moving, this function returns the target rotations that the object is moving to. It does not update like <a href="#GetPlayerObjectPos">GetPlayerObjectPos</a> does.</remarks>
-/// <remarks>If <a href="#SetPlayerObjectRot">SetPlayerObjectRot</a> was called while the object is moving, then this function will return those rotations even though the object in the player's client will move towards the original target rotations. The server-reported rotations will not correspond to the rotations of the object in the player their game.</remarks>
 /// <returns>The object's rotation is stored in the specified variables.</returns>
 native GetPlayerObjectRot(playerid, objectid, &Float:RotX, &Float:RotY, &Float:RotZ);
 
@@ -452,7 +465,6 @@ native DestroyPlayerObject(playerid, objectid);
 /// <seealso name="SetPlayerObjectPos"/>
 /// <seealso name="SetPlayerObjectRot"/>
 /// <seealso name="CreatePlayerObject"/>
-/// <remarks>The object will not be rotated if all rotation values are <b><c>-999</c></b> or less.</remarks>
 /// <remarks><b>0.3d R2</b> and older versions do not have the rotational parameters.</remarks>
 /// <returns>The time it will take for the object to move in milliseconds.</returns>
 native MovePlayerObject(playerid, objectid, Float:X, Float:Y, Float:Z, Float:Speed, Float:RotX = -1000.0, Float:RotY = -1000.0, Float:RotZ = -1000.0);
@@ -494,26 +506,6 @@ native IsPlayerObjectMoving(playerid, objectid);
 /// <remarks><b>This function was removed in SA-MP 0.3.</b></remarks>
 native AttachPlayerObjectToPlayer(objectplayer, objectid, attachplayer, Float:OffsetX, Float:OffsetY, Float:OffsetZ, Float:rX, Float:rY, Float:rZ);
 
-#define OBJECT_MATERIAL_SIZE_32x32		10
-#define OBJECT_MATERIAL_SIZE_64x32		20
-#define OBJECT_MATERIAL_SIZE_64x64		30
-#define OBJECT_MATERIAL_SIZE_128x32		40
-#define OBJECT_MATERIAL_SIZE_128x64		50
-#define OBJECT_MATERIAL_SIZE_128x128	60
-#define OBJECT_MATERIAL_SIZE_256x32		70
-#define OBJECT_MATERIAL_SIZE_256x64		80
-#define OBJECT_MATERIAL_SIZE_256x128	90
-#define OBJECT_MATERIAL_SIZE_256x256	100
-#define OBJECT_MATERIAL_SIZE_512x64		110
-#define OBJECT_MATERIAL_SIZE_512x128	120
-#define OBJECT_MATERIAL_SIZE_512x256	130
-#define OBJECT_MATERIAL_SIZE_512x512	140
-
-#define OBJECT_MATERIAL_TEXT_ALIGN_LEFT		0
-#define OBJECT_MATERIAL_TEXT_ALIGN_CENTER	1
-#define OBJECT_MATERIAL_TEXT_ALIGN_RIGHT	2
-
-
 /// <summary>Replace the texture of an object with the texture from another model in the game.</summary>
 /// <param name="objectid">The ID of the object to change the texture of</param>
 /// <param name="materialindex">The material index on the object to change (<b><c>0</c></b> to <b><c>15</c></b>)</param>
@@ -526,10 +518,10 @@ native AttachPlayerObjectToPlayer(objectplayer, objectid, attachplayer, Float:Of
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>Vertex lightning of the object will disappear if material color is changed.</remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
-native SetObjectMaterial(objectid, materialindex, modelid, txdname[], texturename[], materialcolor=0);
+native SetObjectMaterial(objectid, materialindex, modelid, const txdname[], const texturename[], materialcolor=0);
 
 /// <summary>Replace the texture of a player-object with the texture from another model in the game.</summary>
 /// <param name="playerid">The ID of the player the object is associated to</param>
@@ -543,7 +535,7 @@ native SetObjectMaterial(objectid, materialindex, modelid, txdname[], texturenam
 /// <seealso name="SetPlayerObjectMaterialText"/>
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>Vertex lightning of the object will disappear if material color is changed.</remarks>
-native SetPlayerObjectMaterial(playerid, objectid, materialindex, modelid, txdname[], texturename[], materialcolor=0);
+native SetPlayerObjectMaterial(playerid, objectid, materialindex, modelid, const txdname[], const texturename[], materialcolor=0);
 
 
 /// <summary>Replace the texture of an object with text.</summary>
@@ -562,7 +554,7 @@ native SetPlayerObjectMaterial(playerid, objectid, materialindex, modelid, txdna
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>Color embedding can be used for multiple colors in the text.</remarks>
 /// <remarks>
-///   <b>Alignment:</b>
+///   <b>Alignment:</b><p/>
 ///   <ul>
 ///     <li><b><c>OBJECT_MATERIAL_TEXT_ALIGN_LEFT</c></b> 0</li>
 ///     <li><b><c>OBJECT_MATERIAL_TEXT_ALIGN_CENTER</c></b> 1</li>
@@ -570,7 +562,7 @@ native SetPlayerObjectMaterial(playerid, objectid, materialindex, modelid, txdna
 ///   </ul>
 /// </remarks>
 /// <remarks>
-///   <b>Sizes:</b>
+///   <b>Sizes:</b><p/>
 ///   <ul>
 ///     <li><b><c>OBJECT_MATERIAL_SIZE_32x32</c></b> 10</li>
 ///     <li><b><c>OBJECT_MATERIAL_SIZE_64x32</c></b> 20</li>
@@ -589,10 +581,10 @@ native SetPlayerObjectMaterial(playerid, objectid, materialindex, modelid, txdna
 ///   </ul>
 /// </remarks>
 /// <returns>
-///   <b><c>1</c></b>: The function executed successfully.<br/>
+///   <b><c>1</c></b>: The function executed successfully.<p/>
 ///   <b><c>0</c></b>: The function failed to execute.
 /// </returns>
-native SetObjectMaterialText(objectid, text[], materialindex = 0, materialsize = OBJECT_MATERIAL_SIZE_256x128, fontface[] = "Arial", fontsize = 24, bold = 1, fontcolor = 0xFFFFFFFF, backcolor = 0, textalignment = 0);
+native SetObjectMaterialText(objectid, const text[], materialindex = 0, materialsize = OBJECT_MATERIAL_SIZE_256x128, const fontface[] = "Arial", fontsize = 24, bold = 1, fontcolor = 0xFFFFFFFF, backcolor = 0, textalignment = 0);
 
 /// <summary>Replace the texture of a player object with text.</summary>
 /// <param name="playerid">The ID of the player whose player object to set the text of</param>
@@ -611,7 +603,7 @@ native SetObjectMaterialText(objectid, text[], materialindex = 0, materialsize =
 /// <remarks>This function was added in <b>SA-MP 0.3e</b> and will not work in earlier versions!</remarks>
 /// <remarks>Color embedding can be used for multiple colors in the text.</remarks>
 /// <remarks>
-///   <b>Alignment:</b>
+///   <b>Alignment:</b><p/>
 ///   <ul>
 ///     <li><b><c>OBJECT_MATERIAL_TEXT_ALIGN_LEFT</c></b> 0</li>
 ///     <li><b><c>OBJECT_MATERIAL_TEXT_ALIGN_CENTER</c></b> 1</li>
@@ -619,7 +611,7 @@ native SetObjectMaterialText(objectid, text[], materialindex = 0, materialsize =
 ///   </ul>
 /// </remarks>
 /// <remarks>
-///   <b>Sizes:</b>
+///   <b>Sizes:</b><p/>
 ///   <ul>
 ///     <li><b><c>OBJECT_MATERIAL_SIZE_32x32</c></b> 10</li>
 ///     <li><b><c>OBJECT_MATERIAL_SIZE_64x32</c></b> 20</li>
@@ -637,7 +629,7 @@ native SetObjectMaterialText(objectid, text[], materialindex = 0, materialsize =
 ///     <li><b><c>OBJECT_MATERIAL_SIZE_512x512</c></b> 140</li>
 ///   </ul>
 /// </remarks>
-native SetPlayerObjectMaterialText(playerid, objectid, text[], materialindex = 0, materialsize = OBJECT_MATERIAL_SIZE_256x128, fontface[] = "Arial", fontsize = 24, bold = 1, fontcolor = 0xFFFFFFFF, backcolor = 0, textalignment = 0);
+native SetPlayerObjectMaterialText(playerid, objectid, const text[], materialindex = 0, materialsize = OBJECT_MATERIAL_SIZE_256x128, const fontface[] = "Arial", fontsize = 24, bold = 1, fontcolor = 0xFFFFFFFF, backcolor = 0, textalignment = 0);
 
 
 /// <summary>Allows camera collisions with newly created objects to be disabled by default.</summary>
@@ -648,3 +640,4 @@ native SetPlayerObjectMaterialText(playerid, objectid, text[], materialindex = 0
 /// <remarks>This function only affects the camera collision of objects created AFTER its use - it does not toggle existing objects' camera collisions.</remarks>
 /// <remarks>This only works outside the map boundaries (past <b><c>-3000</c></b>/<b><c>3000</c></b> units on the x and/or y axis).</remarks>
 native SetObjectsDefaultCameraCol(disable);
+
